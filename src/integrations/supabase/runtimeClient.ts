@@ -3,7 +3,10 @@ import type { Database } from './types';
 import { brokeredPreviewStorage } from './previewAuthStorage';
 import { getBackendConfig } from './runtimeConfig';
 
-const { url, publishableKey } = getBackendConfig(import.meta.env);
+const { url, publishableKey } = getBackendConfig({
+  VITE_SUPABASE_URL: import.meta.env.VITE_SUPABASE_URL,
+  VITE_SUPABASE_PUBLISHABLE_KEY: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+});
 
 export const supabase = createClient<Database>(url, publishableKey, {
   auth: {
