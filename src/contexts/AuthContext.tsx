@@ -76,19 +76,21 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      async (_event, session) => {
-        try {
-          setSession(session);
-          setUser(session?.user ?? null);
-          if (session?.user) {
-            await loadUserContext(session.user.id);
-          } else {
-            setProfile(null);
-            setIsAdmin(false);
-            setAllowedModules([]);
-          }
-        } catch (error) {
-          console.error('Falha ao carregar contexto do usuário:', error);
+      (_event, session) => {
+        setSession(session);
+        setUser(session?.user ?? null);
+        if (session?.user) {
+          // Auth callbacks run inside the session lock; query only after it releases.
+          const userId = session.user.id;
+          setTimeout(() => {
+            void loadUserContext(userId).catch((error) => {
+              console.error('Falha ao carregar contexto do usuário:', error);
+            });
+          }, 0);
+        } else {
+          setProfile(null);
+          setIsAdmin(false);
+          setAllowedModules([]);
         }
       }
     );
