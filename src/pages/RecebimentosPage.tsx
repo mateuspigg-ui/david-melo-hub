@@ -1160,10 +1160,10 @@ export default function RecebimentosPage() {
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <div className="view-mode-toggle-container">
-            <Button type="button" size="sm" variant={viewMode === "bloco" ? "default" : "ghost"} onClick={() => setViewMode("bloco")} className={cn("h-10 px-4 rounded-xl font-black uppercase text-[10px] tracking-widest transition-all", viewMode === "bloco" && "bg-white text-gold shadow-sm border border-gold/10") }>
+            <Button type="button" size="sm" variant={viewMode === "bloco" ? "default" : "ghost"} onClick={() => setViewMode("bloco")} className={cn("h-10 px-4 rounded-xl font-semibold uppercase text-[11px] tracking-wide transition-all", viewMode === "bloco" && "bg-white text-gold shadow-sm border border-gold/10") }>
               <LayoutGrid className="w-4 h-4 mr-2" /> Blocos
             </Button>
-            <Button type="button" size="sm" variant={viewMode === "lista" ? "default" : "ghost"} onClick={() => setViewMode("lista")} className={cn("h-10 px-4 rounded-xl font-black uppercase text-[10px] tracking-widest transition-all", viewMode === "lista" && "bg-white text-gold shadow-sm border border-gold/10") }>
+            <Button type="button" size="sm" variant={viewMode === "lista" ? "default" : "ghost"} onClick={() => setViewMode("lista")} className={cn("h-10 px-4 rounded-xl font-semibold uppercase text-[11px] tracking-wide transition-all", viewMode === "lista" && "bg-white text-gold shadow-sm border border-gold/10") }>
               <List className="w-4 h-4 mr-2" /> Lista
             </Button>
           </div>
@@ -1176,22 +1176,22 @@ export default function RecebimentosPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white premium-shadow rounded-2xl p-6 border border-border/30 relative overflow-hidden">
           <div className="absolute left-0 top-0 h-full w-1.5 bg-gold/50" />
-          <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">A Receber</p>
+          <p className="text-[11px] uppercase tracking-wide text-muted-foreground font-bold">A Receber</p>
           <p className="text-3xl font-display mt-1 tracking-tight">{currencyFmt(totals.pending)}</p>
         </div>
         <div className="bg-white premium-shadow rounded-2xl p-6 border border-border/30 relative overflow-hidden">
           <div className="absolute left-0 top-0 h-full w-1.5 bg-emerald-500/50" />
-          <p className="text-[10px] uppercase tracking-widest text-emerald-600 font-bold">Recebido</p>
+          <p className="text-[11px] uppercase tracking-wide text-emerald-600 font-bold">Recebido</p>
           <p className="text-3xl font-display mt-1 tracking-tight">{currencyFmt(totals.received)}</p>
         </div>
         <div className="bg-white premium-shadow rounded-2xl p-6 border border-border/30 relative overflow-hidden">
           <div className="absolute left-0 top-0 h-full w-1.5 bg-sky-500/40" />
-          <p className="text-[10px] uppercase tracking-widest text-sky-700 font-bold">Clientes filtrados</p>
+          <p className="text-[11px] uppercase tracking-wide text-sky-700 font-bold">Clientes filtrados</p>
           <p className="text-3xl font-display mt-1 tracking-tight">{groupedByClient.length}</p>
         </div>
         <div className="bg-white premium-shadow rounded-2xl p-6 border border-border/30 relative overflow-hidden">
           <div className="absolute left-0 top-0 h-full w-1.5 bg-amber-500/40" />
-          <p className="text-[10px] uppercase tracking-widest text-amber-700 font-bold">Contratos filtrados</p>
+          <p className="text-[11px] uppercase tracking-wide text-amber-700 font-bold">Contratos filtrados</p>
           <p className="text-3xl font-display mt-1 tracking-tight">{filteredPayments.length}</p>
         </div>
       </div>
@@ -1200,12 +1200,12 @@ export default function RecebimentosPage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <SlidersHorizontal className="w-4 h-4 text-muted-foreground" />
-            <p className="text-[11px] font-black uppercase tracking-widest text-muted-foreground">Filtros e organização</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Filtros e organização</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <Button type="button" size="sm" variant={statusFilter === "overdue" ? "default" : "outline"} className={cn("h-8 rounded-lg text-[10px] uppercase tracking-wider", statusFilter === "overdue" && "bg-destructive text-white hover:bg-destructive/90")} onClick={() => setStatusFilter(statusFilter === "overdue" ? "all" : "overdue")}>Atrasados</Button>
-            <Button type="button" size="sm" variant={statusFilter === "due_today" ? "default" : "outline"} className={cn("h-8 rounded-lg text-[10px] uppercase tracking-wider", statusFilter === "due_today" && "bg-gold text-white hover:bg-gold")} onClick={() => setStatusFilter(statusFilter === "due_today" ? "all" : "due_today")}>Vencem hoje</Button>
-            <Button type="button" size="sm" variant="ghost" className="h-8 rounded-lg text-[10px] uppercase tracking-wider" disabled={!hasActiveFilters} onClick={resetFilters}>Limpar filtros</Button>
+            <Button type="button" size="sm" variant={statusFilter === "overdue" ? "default" : "outline"} className={cn("h-8 rounded-lg text-[11px] uppercase tracking-wider", statusFilter === "overdue" && "bg-destructive text-white hover:bg-destructive/90")} onClick={() => setStatusFilter(statusFilter === "overdue" ? "all" : "overdue")}>Atrasados</Button>
+            <Button type="button" size="sm" variant={statusFilter === "due_today" ? "default" : "outline"} className={cn("h-8 rounded-lg text-[11px] uppercase tracking-wider", statusFilter === "due_today" && "bg-gold text-white hover:bg-gold")} onClick={() => setStatusFilter(statusFilter === "due_today" ? "all" : "due_today")}>Vencem hoje</Button>
+            <Button type="button" size="sm" variant="ghost" className="h-8 rounded-lg text-[11px] uppercase tracking-wider" disabled={!hasActiveFilters} onClick={resetFilters}>Limpar filtros</Button>
           </div>
         </div>
 
@@ -1221,7 +1221,7 @@ export default function RecebimentosPage() {
         </div>
 
         <div className="space-y-1 xl:col-span-2">
-          <Label className="text-[10px] uppercase tracking-widest text-muted-foreground">Situação</Label>
+          <Label className="text-[11px] uppercase tracking-wide text-muted-foreground">Situação</Label>
           <Select value={statusFilter} onValueChange={(v: any) => setStatusFilter(v)}>
             <SelectTrigger className="h-12 rounded-xl bg-white border-border/30"><SelectValue /></SelectTrigger>
             <SelectContent>
@@ -1235,7 +1235,7 @@ export default function RecebimentosPage() {
         </div>
 
         <div className="space-y-1 xl:col-span-2">
-          <Label className="text-[10px] uppercase tracking-widest text-muted-foreground">Período</Label>
+          <Label className="text-[11px] uppercase tracking-wide text-muted-foreground">Período</Label>
           <Select value={dateFilterMode} onValueChange={(v: any) => setDateFilterMode(v)}>
             <SelectTrigger className="h-12 rounded-xl bg-white border-border/30"><SelectValue /></SelectTrigger>
             <SelectContent>
@@ -1248,7 +1248,7 @@ export default function RecebimentosPage() {
 
         {companies.length > 0 && (
           <div className="space-y-1 xl:col-span-2">
-            <Label className="text-[10px] uppercase tracking-widest text-muted-foreground">Empresa / CNPJ</Label>
+            <Label className="text-[11px] uppercase tracking-wide text-muted-foreground">Empresa / CNPJ</Label>
             <Select value={companyFilter} onValueChange={setCompanyFilter}>
               <SelectTrigger className="h-12 rounded-xl bg-white border-border/30"><SelectValue /></SelectTrigger>
               <SelectContent>
@@ -1262,7 +1262,7 @@ export default function RecebimentosPage() {
         )}
 
         <div className="space-y-1 xl:col-span-1">
-          <Label className="text-[10px] uppercase tracking-widest text-muted-foreground">Ordenar por</Label>
+          <Label className="text-[11px] uppercase tracking-wide text-muted-foreground">Ordenar por</Label>
           <Select value={sortMode} onValueChange={(v: any) => setSortMode(v)}>
             <SelectTrigger className="h-12 rounded-xl bg-white border-border/30"><SelectValue /></SelectTrigger>
             <SelectContent>
@@ -1274,12 +1274,12 @@ export default function RecebimentosPage() {
         </div>
 
         <div className="space-y-1 xl:col-span-1">
-          <Label className="text-[10px] uppercase tracking-widest text-muted-foreground">De</Label>
+          <Label className="text-[11px] uppercase tracking-wide text-muted-foreground">De</Label>
           <Input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} disabled={dateFilterMode !== "custom"} className="h-12 rounded-xl bg-white border-border/30" />
         </div>
 
         <div className="space-y-1 xl:col-span-1">
-          <Label className="text-[10px] uppercase tracking-widest text-muted-foreground">Até</Label>
+          <Label className="text-[11px] uppercase tracking-wide text-muted-foreground">Até</Label>
           <Input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} disabled={dateFilterMode !== "custom"} className="h-12 rounded-xl bg-white border-border/30" />
         </div>
       </div>
@@ -1329,13 +1329,13 @@ export default function RecebimentosPage() {
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-start gap-3 min-w-0">
-                      <div className="h-12 w-12 rounded-xl bg-gold/15 text-gold flex items-center justify-center font-black text-sm shrink-0">{getInitials(group.clientName || "C")}</div>
+                      <div className="h-12 w-12 rounded-xl bg-gold/15 text-gold flex items-center justify-center font-semibold text-sm shrink-0">{getInitials(group.clientName || "C")}</div>
                       <div className="space-y-2 min-w-0">
                         <h3 className="text-xl font-display uppercase truncate">{group.clientName}</h3>
                         <div className="flex flex-wrap gap-2">
-                          <span className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">{group.payments.length} contrato{group.payments.length > 1 ? "s" : ""}</span>
-                          <span className="text-[10px] uppercase tracking-widest text-gold font-bold">A receber {currencyFmt(clientPending)}</span>
-                          <span className="text-[10px] uppercase tracking-widest text-emerald-600 font-bold">Recebido {currencyFmt(clientReceived)}</span>
+                          <span className="text-[11px] uppercase tracking-wide text-muted-foreground font-bold">{group.payments.length} contrato{group.payments.length > 1 ? "s" : ""}</span>
+                          <span className="text-[11px] uppercase tracking-wide text-gold font-bold">A receber {currencyFmt(clientPending)}</span>
+                          <span className="text-[11px] uppercase tracking-wide text-emerald-600 font-bold">Recebido {currencyFmt(clientReceived)}</span>
                         </div>
                       </div>
                     </div>
@@ -1363,7 +1363,7 @@ export default function RecebimentosPage() {
                     <div className="h-2 rounded-full bg-secondary/60 overflow-hidden">
                       <div className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-400" style={{ width: `${receivedPct}%` }} />
                     </div>
-                    <p className="mt-2 text-[10px] uppercase tracking-wider text-muted-foreground font-bold">{receivedPct.toFixed(1)}% do cliente já recebido</p>
+                    <p className="mt-2 text-[11px] uppercase tracking-wider text-muted-foreground font-bold">{receivedPct.toFixed(1)}% do cliente já recebido</p>
                   </div>
                 </button>
               </div>
@@ -1379,15 +1379,15 @@ export default function RecebimentosPage() {
           </DialogHeader>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pb-2">
             <div className="rounded-xl border border-border/30 bg-secondary/10 p-4 transition-all hover:-translate-y-0.5">
-              <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Contratos</p>
+              <p className="text-[11px] uppercase tracking-wide text-muted-foreground font-bold">Contratos</p>
               <p className="text-2xl font-display mt-1">{selectedClientStats.contracts}</p>
             </div>
             <div className="rounded-xl border border-border/30 bg-amber-50 p-4 transition-all hover:-translate-y-0.5">
-              <p className="text-[10px] uppercase tracking-widest text-amber-700 font-bold">A receber</p>
+              <p className="text-[11px] uppercase tracking-wide text-amber-700 font-bold">A receber</p>
               <p className="text-2xl font-display mt-1">{currencyFmt(selectedClientStats.pending)}</p>
             </div>
             <div className="rounded-xl border border-border/30 bg-emerald-50 p-4 transition-all hover:-translate-y-0.5">
-              <p className="text-[10px] uppercase tracking-widest text-emerald-700 font-bold">Recebido</p>
+              <p className="text-[11px] uppercase tracking-wide text-emerald-700 font-bold">Recebido</p>
               <p className="text-2xl font-display mt-1">{currencyFmt(selectedClientStats.received)}</p>
             </div>
           </div>
@@ -1406,22 +1406,22 @@ export default function RecebimentosPage() {
                   >
                     <div>
                       <p className="text-sm font-bold uppercase">{payment.events?.title || "Evento sem título"}</p>
-                      <p className="text-[10px] uppercase tracking-wider text-muted-foreground mt-1">Total {currencyFmt(payment.total_event_value)}{Number(payment.additional_value || 0) > 0 && <span className="text-purple-600 font-bold"> + Aditivo {currencyFmt(Number(payment.additional_value || 0))} = {currencyFmt(payment.total_event_value + Number(payment.additional_value || 0))}</span>}</p>
+                      <p className="text-[11px] uppercase tracking-wider text-muted-foreground mt-1">Total {currencyFmt(payment.total_event_value)}{Number(payment.additional_value || 0) > 0 && <span className="text-purple-600 font-bold"> + Aditivo {currencyFmt(Number(payment.additional_value || 0))} = {currencyFmt(payment.total_event_value + Number(payment.additional_value || 0))}</span>}</p>
                       <div className="mt-2 flex items-center gap-2 flex-wrap">
-                        <span className={cn("inline-flex items-center rounded-full border px-2.5 py-1 text-[9px] uppercase tracking-wider font-black", getInvoiceStatusClass(invoice?.status))}>
+                        <span className={cn("inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] uppercase tracking-wider font-semibold", getInvoiceStatusClass(invoice?.status))}>
                           <FileText className="w-3 h-3 mr-1" /> NF {getInvoiceStatusLabel(invoice?.status)}
                         </span>
-                        {invoice?.invoice_number && <span className="text-[9px] uppercase tracking-wider text-muted-foreground font-bold">Nº {invoice.invoice_number}</span>}
-                        {invoice?.status === "rejected" && invoice?.error_message && <span className="text-[9px] font-bold text-destructive/80 uppercase tracking-wider">Motivo: {invoice.error_message}</span>}
+                        {invoice?.invoice_number && <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-bold">Nº {invoice.invoice_number}</span>}
+                        {invoice?.status === "rejected" && invoice?.error_message && <span className="text-[11px] font-bold text-destructive/80 uppercase tracking-wider">Motivo: {invoice.error_message}</span>}
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Button type="button" size="sm" variant="outline" disabled={issueInvoiceMutation.isPending || !canIssueInvoice} className="h-8 px-3 rounded-lg text-[9px] font-black uppercase tracking-wider border-gold/30 text-gold hover:bg-gold hover:text-white" onClick={(e) => { e.stopPropagation(); issueInvoiceMutation.mutate(payment); }}>
+                      <Button type="button" size="sm" variant="outline" disabled={issueInvoiceMutation.isPending || !canIssueInvoice} className="h-8 px-3 rounded-lg text-[11px] font-semibold uppercase tracking-wider border-gold/30 text-gold hover:bg-gold hover:text-white" onClick={(e) => { e.stopPropagation(); issueInvoiceMutation.mutate(payment); }}>
                         {invoice?.status === "rejected" || invoice?.status === "cancelled" ? "Reemitir NF" : "Emitir NF"}
                       </Button>
-                      {invoice?.status === "authorized" && invoice?.pdf_url && <Button type="button" size="sm" variant="outline" className="h-8 px-3 rounded-lg text-[9px] font-black uppercase tracking-wider" onClick={(e) => { e.stopPropagation(); window.open(invoice.pdf_url!, "_blank", "noopener,noreferrer"); }}>PDF</Button>}
-                      {invoice?.status === "authorized" && invoice?.xml_url && <Button type="button" size="sm" variant="outline" className="h-8 px-3 rounded-lg text-[9px] font-black uppercase tracking-wider" onClick={(e) => { e.stopPropagation(); window.open(invoice.xml_url!, "_blank", "noopener,noreferrer"); }}>XML</Button>}
-                      {invoice?.status === "authorized" && <Button type="button" size="sm" variant="outline" disabled={cancelInvoiceMutation.isPending} className="h-8 px-3 rounded-lg text-[9px] font-black uppercase tracking-wider border-destructive/30 text-destructive hover:bg-destructive hover:text-white" onClick={(e) => { e.stopPropagation(); const reason = window.prompt("Informe o motivo do cancelamento:", "Cancelamento solicitado pelo cliente") || ""; if (!reason.trim()) return; if (!window.confirm("Confirmar cancelamento desta NF?")) return; cancelInvoiceMutation.mutate({ invoice, reason: reason.trim() }); }}>Cancelar NF</Button>}
+                      {invoice?.status === "authorized" && invoice?.pdf_url && <Button type="button" size="sm" variant="outline" className="h-8 px-3 rounded-lg text-[11px] font-semibold uppercase tracking-wider" onClick={(e) => { e.stopPropagation(); window.open(invoice.pdf_url!, "_blank", "noopener,noreferrer"); }}>PDF</Button>}
+                      {invoice?.status === "authorized" && invoice?.xml_url && <Button type="button" size="sm" variant="outline" className="h-8 px-3 rounded-lg text-[11px] font-semibold uppercase tracking-wider" onClick={(e) => { e.stopPropagation(); window.open(invoice.xml_url!, "_blank", "noopener,noreferrer"); }}>XML</Button>}
+                      {invoice?.status === "authorized" && <Button type="button" size="sm" variant="outline" disabled={cancelInvoiceMutation.isPending} className="h-8 px-3 rounded-lg text-[11px] font-semibold uppercase tracking-wider border-destructive/30 text-destructive hover:bg-destructive hover:text-white" onClick={(e) => { e.stopPropagation(); const reason = window.prompt("Informe o motivo do cancelamento:", "Cancelamento solicitado pelo cliente") || ""; if (!reason.trim()) return; if (!window.confirm("Confirmar cancelamento desta NF?")) return; cancelInvoiceMutation.mutate({ invoice, reason: reason.trim() }); }}>Cancelar NF</Button>}
                       <Button type="button" size="sm" variant="ghost" className="h-9 w-9 p-0 text-muted-foreground hover:text-gold" onClick={(e) => { e.stopPropagation(); openEditPayment(payment); }}><Pencil className="w-4 h-4" /></Button>
                       <Button type="button" size="sm" variant="ghost" className="h-9 w-9 p-0 text-muted-foreground hover:text-destructive" onClick={(e) => { e.stopPropagation(); if (window.confirm(`Excluir recebimento de ${payment.events?.title || "evento"}?`)) { deletePaymentMutation.mutate(payment.id); } }}><Trash2 className="w-4 h-4" /></Button>
                       <ChevronDown className={cn("w-4 h-4 transition-transform", paymentExpanded && "rotate-180")} />
@@ -1432,8 +1432,8 @@ export default function RecebimentosPage() {
                     <div className="border-t border-border/20 p-4 space-y-3">
                       {payment.has_entry_payment && Number(payment.entry_amount || 0) > 0 && (
                         <div className="flex items-center justify-between p-4 rounded-xl bg-emerald-50 border border-emerald-100">
-                          <div className="flex items-center gap-3"><Calendar className="w-4 h-4 text-emerald-600" /><div className="flex-1 min-w-0"><p className="text-[10px] uppercase tracking-wider font-bold">Entrada</p><p className="text-xs text-muted-foreground">{payment.entry_date ? format(new Date(payment.entry_date + "T12:00:00"), "dd/MM/yyyy") : "-"}</p>{payment.entry_paid_at && <p className="text-[11px] text-emerald-700 font-semibold mt-1">Baixado em {format(new Date(payment.entry_paid_at), "dd/MM/yyyy")}</p>}{payment.entry_paid_at && (() => { const accId = (payment as any).entry_bank_account_id; if (accId) { const acc = bankAccounts.find((b: any) => b.id === accId); return acc ? <p className="text-[10px] text-muted-foreground mt-1 flex items-center gap-1"><Landmark size={10} className="text-gold shrink-0" />{acc.bank_name} {acc.account_number}{acc.account_digit ? `-${acc.account_digit}` : ''}</p> : null; } return <p className="text-[10px] text-amber-600 mt-1 font-semibold cursor-pointer hover:underline" onClick={() => setLinkInstallmentsOpen(true)}>Conta nao vinculada</p>; })()}</div></div>
-                          <div className="flex items-center gap-3"><p className="font-display">{currencyFmt(Number(payment.entry_amount || 0))}</p><Button size="sm" variant="outline" disabled={!supportsEntryPaidAt} className={cn("h-8 border-none font-black uppercase text-[9px] tracking-[0.15em] rounded-xl transition-all shadow-sm", payment.entry_paid_at ? "bg-emerald-600 text-white hover:bg-emerald-700" : "bg-white text-emerald-700 hover:bg-emerald-50")} onClick={() => { if (payment.entry_paid_at) { toggleEntryMutation.mutate({ paymentId: payment.id, currentPaidAt: payment.entry_paid_at }); return; } openEntryAccountPicker(payment); }}>{!supportsEntryPaidAt ? "Indisponível" : payment.entry_paid_at ? "Baixado" : "Validar"}</Button></div>
+                          <div className="flex items-center gap-3"><Calendar className="w-4 h-4 text-emerald-600" /><div className="flex-1 min-w-0"><p className="text-[11px] uppercase tracking-wider font-bold">Entrada</p><p className="text-xs text-muted-foreground">{payment.entry_date ? format(new Date(payment.entry_date + "T12:00:00"), "dd/MM/yyyy") : "-"}</p>{payment.entry_paid_at && <p className="text-[11px] text-emerald-700 font-semibold mt-1">Baixado em {format(new Date(payment.entry_paid_at), "dd/MM/yyyy")}</p>}{payment.entry_paid_at && (() => { const accId = (payment as any).entry_bank_account_id; if (accId) { const acc = bankAccounts.find((b: any) => b.id === accId); return acc ? <p className="text-[11px] text-muted-foreground mt-1 flex items-center gap-1"><Landmark size={10} className="text-gold shrink-0" />{acc.bank_name} {acc.account_number}{acc.account_digit ? `-${acc.account_digit}` : ''}</p> : null; } return <p className="text-[11px] text-amber-600 mt-1 font-semibold cursor-pointer hover:underline" onClick={() => setLinkInstallmentsOpen(true)}>Conta nao vinculada</p>; })()}</div></div>
+                          <div className="flex items-center gap-3"><p className="font-display">{currencyFmt(Number(payment.entry_amount || 0))}</p><Button size="sm" variant="outline" disabled={!supportsEntryPaidAt} className={cn("h-8 border-none font-semibold uppercase text-[11px] tracking-wide rounded-xl transition-all shadow-sm", payment.entry_paid_at ? "bg-emerald-600 text-white hover:bg-emerald-700" : "bg-white text-emerald-700 hover:bg-emerald-50")} onClick={() => { if (payment.entry_paid_at) { toggleEntryMutation.mutate({ paymentId: payment.id, currentPaidAt: payment.entry_paid_at }); return; } openEntryAccountPicker(payment); }}>{!supportsEntryPaidAt ? "Indisponível" : payment.entry_paid_at ? "Baixado" : "Validar"}</Button></div>
                         </div>
                       )}
 
@@ -1444,8 +1444,8 @@ export default function RecebimentosPage() {
                         return (
                           <div key={inst.id} className={cn("relative flex items-center justify-between p-4 rounded-xl border pl-8", overdue ? "border-destructive/30 bg-destructive/[0.03]" : dueToday ? "border-gold/40 bg-gold/5" : "border-border/30") }>
                             <div className={cn("absolute left-3 top-1/2 -translate-y-1/2 h-2.5 w-2.5 rounded-full", paid ? "bg-emerald-500" : overdue ? "bg-destructive" : dueToday ? "bg-gold" : "bg-slate-300")} />
-                            <div className="flex-1 min-w-0"><p className="text-[11px] font-bold uppercase tracking-wider">Parcela {String(inst.installment_number).padStart(2, "0")}</p><p className="text-xs text-muted-foreground">Vencimento {format(new Date(inst.due_date + "T12:00:00"), "dd/MM/yyyy")}</p>{paid && inst.paid_at && <p className="text-[11px] text-emerald-700 font-semibold mt-1">Baixado em {format(new Date(inst.paid_at), "dd/MM/yyyy")}</p>}{paid && (() => { if (inst.bank_account_id) { const acc = bankAccounts.find((b: any) => b.id === inst.bank_account_id); return acc ? <p className="text-[10px] text-muted-foreground mt-1 flex items-center gap-1"><Landmark size={10} className="text-gold shrink-0" />{acc.bank_name} {acc.account_number}{acc.account_digit ? `-${acc.account_digit}` : ''}</p> : null; } return <p className="text-[10px] text-amber-600 mt-1 font-semibold cursor-pointer hover:underline" onClick={() => setLinkInstallmentsOpen(true)}>Conta nao vinculada</p>; })()}</div>
-                            <div className="flex flex-col items-end gap-1"><p className="font-display">{currencyFmt(paid && inst.paid_amount ? inst.paid_amount : inst.amount)}</p><Button size="sm" variant="outline" className={cn("h-8 border-none font-black uppercase text-[9px] tracking-[0.15em] rounded-xl transition-all shadow-sm", paid ? "bg-emerald-600 text-white hover:bg-emerald-700" : "bg-secondary text-foreground/80 hover:bg-gold hover:text-white")} onClick={() => { setPendingInstallment(inst); setSelectedBankAccountId(inst.bank_account_id || ""); setSelectedInstallmentPaidDate(toDateInputValue(inst.paid_at || new Date().toISOString())); setSelectedInstallmentPaidAmount(formatCurrencyInput(inst.paid_amount ?? inst.amount ?? 0)); setSelectedInstallmentPaymentMethod(inst.payment_method || ""); setAccountPickerOpen(true); }}>{paid ? "Baixado" : <><Check className="w-3 h-3 mr-1" /> Baixar</>}</Button>{paid && <button type="button" className="text-[9px] text-destructive/60 hover:text-destructive font-bold uppercase tracking-wider cursor-pointer" onClick={() => unpayInstallmentMutation.mutate(inst)}>Desfazer</button>}</div>
+                            <div className="flex-1 min-w-0"><p className="text-[11px] font-bold uppercase tracking-wider">Parcela {String(inst.installment_number).padStart(2, "0")}</p><p className="text-xs text-muted-foreground">Vencimento {format(new Date(inst.due_date + "T12:00:00"), "dd/MM/yyyy")}</p>{paid && inst.paid_at && <p className="text-[11px] text-emerald-700 font-semibold mt-1">Baixado em {format(new Date(inst.paid_at), "dd/MM/yyyy")}</p>}{paid && (() => { if (inst.bank_account_id) { const acc = bankAccounts.find((b: any) => b.id === inst.bank_account_id); return acc ? <p className="text-[11px] text-muted-foreground mt-1 flex items-center gap-1"><Landmark size={10} className="text-gold shrink-0" />{acc.bank_name} {acc.account_number}{acc.account_digit ? `-${acc.account_digit}` : ''}</p> : null; } return <p className="text-[11px] text-amber-600 mt-1 font-semibold cursor-pointer hover:underline" onClick={() => setLinkInstallmentsOpen(true)}>Conta nao vinculada</p>; })()}</div>
+                            <div className="flex flex-col items-end gap-1"><p className="font-display">{currencyFmt(paid && inst.paid_amount ? inst.paid_amount : inst.amount)}</p><Button size="sm" variant="outline" className={cn("h-8 border-none font-semibold uppercase text-[11px] tracking-wide rounded-xl transition-all shadow-sm", paid ? "bg-emerald-600 text-white hover:bg-emerald-700" : "bg-secondary text-foreground/80 hover:bg-gold hover:text-white")} onClick={() => { setPendingInstallment(inst); setSelectedBankAccountId(inst.bank_account_id || ""); setSelectedInstallmentPaidDate(toDateInputValue(inst.paid_at || new Date().toISOString())); setSelectedInstallmentPaidAmount(formatCurrencyInput(inst.paid_amount ?? inst.amount ?? 0)); setSelectedInstallmentPaymentMethod(inst.payment_method || ""); setAccountPickerOpen(true); }}>{paid ? "Baixado" : <><Check className="w-3 h-3 mr-1" /> Baixar</>}</Button>{paid && <button type="button" className="text-[11px] text-destructive/60 hover:text-destructive font-bold uppercase tracking-wider cursor-pointer" onClick={() => unpayInstallmentMutation.mutate(inst)}>Desfazer</button>}</div>
                           </div>
                         );
                       })}
@@ -1458,18 +1458,18 @@ export default function RecebimentosPage() {
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-2">
                                 <p className="text-[11px] font-bold uppercase tracking-wider text-purple-700">Aditivo de Valor</p>
-                                <span className="text-[9px] font-bold uppercase tracking-wider bg-purple-100 text-purple-600 px-2 py-0.5 rounded-full border border-purple-200">Aditivo</span>
+                                <span className="text-[11px] font-bold uppercase tracking-wider bg-purple-100 text-purple-600 px-2 py-0.5 rounded-full border border-purple-200">Aditivo</span>
                               </div>
                               {payment.additional_description && <p className="text-xs text-muted-foreground mt-1">{payment.additional_description}</p>}
                               {additionalPaid && payment.additional_paid_at && <p className="text-[11px] text-purple-700 font-semibold mt-1">Baixado em {format(new Date(payment.additional_paid_at), "dd/MM/yyyy")}</p>}
-                              {additionalPaid && (() => { const accId = (payment as any).additional_bank_account_id; if (accId) { const acc = bankAccounts.find((b: any) => b.id === accId); return acc ? <p className="text-[10px] text-muted-foreground mt-1 flex items-center gap-1"><Landmark size={10} className="text-gold shrink-0" />{acc.bank_name} {acc.account_number}{acc.account_digit ? `-${acc.account_digit}` : ''}</p> : null; } return <p className="text-[10px] text-amber-600 mt-1 font-semibold cursor-pointer hover:underline" onClick={() => setLinkInstallmentsOpen(true)}>Conta nao vinculada</p>; })()}
+                              {additionalPaid && (() => { const accId = (payment as any).additional_bank_account_id; if (accId) { const acc = bankAccounts.find((b: any) => b.id === accId); return acc ? <p className="text-[11px] text-muted-foreground mt-1 flex items-center gap-1"><Landmark size={10} className="text-gold shrink-0" />{acc.bank_name} {acc.account_number}{acc.account_digit ? `-${acc.account_digit}` : ''}</p> : null; } return <p className="text-[11px] text-amber-600 mt-1 font-semibold cursor-pointer hover:underline" onClick={() => setLinkInstallmentsOpen(true)}>Conta nao vinculada</p>; })()}
                             </div>
                             <div className="flex flex-col items-end gap-1">
                               <p className="font-display text-purple-700">{currencyFmt(payment.additional_paid_amount ? payment.additional_paid_amount : Number(payment.additional_value || 0))}</p>
-                              <Button size="sm" variant="outline" className={cn("h-8 border-none font-black uppercase text-[9px] tracking-[0.15em] rounded-xl transition-all shadow-sm", additionalPaid ? "bg-purple-600 text-white hover:bg-purple-700" : "bg-white text-purple-700 hover:bg-purple-50 border-purple-200")} onClick={() => { if (additionalPaid) { toggleAdditionalMutation.mutate({ payment, bankAccountId: null, paidDate: undefined, paidAmount: null, paymentMethod: null }); return; } openAdditionalAccountPicker(payment); }}>
+                              <Button size="sm" variant="outline" className={cn("h-8 border-none font-semibold uppercase text-[11px] tracking-wide rounded-xl transition-all shadow-sm", additionalPaid ? "bg-purple-600 text-white hover:bg-purple-700" : "bg-white text-purple-700 hover:bg-purple-50 border-purple-200")} onClick={() => { if (additionalPaid) { toggleAdditionalMutation.mutate({ payment, bankAccountId: null, paidDate: undefined, paidAmount: null, paymentMethod: null }); return; } openAdditionalAccountPicker(payment); }}>
                                 {additionalPaid ? "Baixado" : <><Check className="w-3 h-3 mr-1" /> Baixar</>}
                               </Button>
-                              {additionalPaid && <button type="button" className="text-[9px] text-destructive/60 hover:text-destructive font-bold uppercase tracking-wider cursor-pointer" onClick={() => toggleAdditionalMutation.mutate({ payment, bankAccountId: null, paidDate: undefined, paidAmount: null, paymentMethod: null })}>Desfazer</button>}
+                              {additionalPaid && <button type="button" className="text-[11px] text-destructive/60 hover:text-destructive font-bold uppercase tracking-wider cursor-pointer" onClick={() => toggleAdditionalMutation.mutate({ payment, bankAccountId: null, paidDate: undefined, paidAmount: null, paymentMethod: null })}>Desfazer</button>}
                             </div>
                           </div>
                         );
@@ -1482,17 +1482,17 @@ export default function RecebimentosPage() {
             </div>
 
             <aside className="hidden lg:flex flex-col gap-3 rounded-2xl border border-border/30 bg-secondary/10 p-4 h-fit sticky top-0">
-              <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Visao rapida</p>
+              <p className="text-[11px] uppercase tracking-wide text-muted-foreground font-bold">Visao rapida</p>
               <div className="rounded-xl bg-white border border-border/20 p-4">
-                <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Saldo do cliente</p>
+                <p className="text-[11px] uppercase tracking-wide text-muted-foreground font-bold">Saldo do cliente</p>
                 <p className="text-2xl font-display mt-1 text-gold">{currencyFmt(selectedClientStats.pending)}</p>
               </div>
               <div className="rounded-xl bg-white border border-border/20 p-4">
-                <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Contratos ativos</p>
+                <p className="text-[11px] uppercase tracking-wide text-muted-foreground font-bold">Contratos ativos</p>
                 <p className="text-2xl font-display mt-1">{selectedClientStats.contracts}</p>
               </div>
               <div className="rounded-xl border border-dashed border-border/50 p-4 bg-white/70">
-                <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Dica de operacao</p>
+                <p className="text-[11px] uppercase tracking-wide text-muted-foreground font-bold">Dica de operacao</p>
                 <p className="text-xs text-muted-foreground mt-2 leading-relaxed">Use o botao de baixa para registrar conta, data, valor e forma de pagamento. As proximas parcelas serao recalculadas automaticamente pelo saldo restante.</p>
               </div>
             </aside>
@@ -1569,7 +1569,7 @@ export default function RecebimentosPage() {
 
             <div className="rounded-xl border border-gold/20 overflow-hidden">
               <div className="px-4 py-2 bg-gold/5 border-b border-gold/20">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-gold">Adicional (pós-contrato)</span>
+                <span className="text-[11px] font-bold uppercase tracking-wide text-gold">Adicional (pós-contrato)</span>
               </div>
               <div className="p-4 space-y-3">
                 <div className="space-y-1">
@@ -1582,7 +1582,7 @@ export default function RecebimentosPage() {
                 </div>
                 {Number(parseCurrencyInput(contractForm.additional_value) || 0) > 0 && (
                   <div className="flex items-center justify-between p-2 bg-gold/5 rounded-lg border border-gold/10">
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Valor final do contrato</span>
+                    <span className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Valor final do contrato</span>
                     <span className="text-sm font-bold text-gold">{currencyFmt((parseCurrencyInput(contractForm.total_event_value) || 0) + (parseCurrencyInput(contractForm.additional_value) || 0))}</span>
                   </div>
                 )}
@@ -1592,13 +1592,13 @@ export default function RecebimentosPage() {
             {installmentPlan.length > 0 && (
               <div className="space-y-3 p-4 bg-secondary/10 rounded-xl border border-border/10">
                 <div className="flex items-center justify-between">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Parcelas (edite data e valor)</Label>
-                  <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">{installmentPlan.length} parcela{installmentPlan.length > 1 ? "s" : ""}</span>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Parcelas (edite data e valor)</Label>
+                  <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">{installmentPlan.length} parcela{installmentPlan.length > 1 ? "s" : ""}</span>
                 </div>
                 <div className="space-y-2 max-h-[260px] overflow-y-auto pr-1">
                   {installmentPlan.map((item, index) => (
                     <div key={item.installment_number} className="grid grid-cols-1 md:grid-cols-[120px_1fr_180px] gap-2 items-center bg-white border border-border/20 rounded-lg p-3">
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Parcela {String(item.installment_number).padStart(2, "0")}</span>
+                      <span className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Parcela {String(item.installment_number).padStart(2, "0")}</span>
                       <Input
                         type="date"
                         value={item.due_date}
@@ -1640,7 +1640,7 @@ export default function RecebimentosPage() {
           <DialogHeader className="shrink-0"><DialogTitle className="flex items-center gap-2"><Check size={18} className="text-gold" /> Baixar Parcela</DialogTitle><p className="text-xs text-muted-foreground mt-1">Selecione a conta bancaria para vincular o recebimento automaticamente.</p></DialogHeader>
           <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar space-y-3 pr-1">
             <div className="space-y-1">
-              <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Conta bancaria</Label>
+              <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Conta bancaria</Label>
               <Select value={selectedBankAccountId} onValueChange={setSelectedBankAccountId}>
                 <SelectTrigger className={cn("h-11", selectedBankAccountId ? "border-emerald-300 bg-emerald-50/50" : "")}><SelectValue placeholder="Escolher conta para vincular" /></SelectTrigger>
                 <SelectContent>
@@ -1652,11 +1652,11 @@ export default function RecebimentosPage() {
               </Select>
             </div>
             <div className="space-y-1">
-              <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Data do pagamento</Label>
+              <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Data do pagamento</Label>
               <Input type="date" value={selectedInstallmentPaidDate} onChange={(e) => setSelectedInstallmentPaidDate(e.target.value)} className="h-10" />
             </div>
             <div className="space-y-1">
-              <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Valor pago</Label>
+              <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Valor pago</Label>
               <Input value={selectedInstallmentPaidAmount} onChange={(e) => setSelectedInstallmentPaidAmount(maskCurrencyInput(e.target.value))} placeholder="0,00" inputMode="numeric" className="h-10" />
             </div>
             {(() => {
@@ -1666,7 +1666,7 @@ export default function RecebimentosPage() {
               if (!(remaining > 0) || !(paidVal > 0)) return null;
               return (
                 <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 space-y-2">
-                  <p className="text-[10px] font-black uppercase tracking-widest text-amber-700">Saldo devedor restante</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-amber-700">Saldo devedor restante</p>
                   <p className="text-lg font-display text-amber-800">{currencyFmt(remaining)}</p>
                   <label className="flex items-center gap-2 text-xs text-amber-900 cursor-pointer">
                     <input type="checkbox" checked={createRemainderInstallment} onChange={(e) => setCreateRemainderInstallment(e.target.checked)} />
@@ -1674,7 +1674,7 @@ export default function RecebimentosPage() {
                   </label>
                   {createRemainderInstallment && (
                     <div className="space-y-1">
-                      <Label className="text-[10px] font-black uppercase tracking-widest text-amber-700">Vencimento da nova parcela</Label>
+                      <Label className="text-[11px] font-semibold uppercase tracking-wide text-amber-700">Vencimento da nova parcela</Label>
                       <Input type="date" value={remainderDueDate} onChange={(e) => setRemainderDueDate(e.target.value)} className="h-10 bg-background" />
                     </div>
                   )}
@@ -1683,7 +1683,7 @@ export default function RecebimentosPage() {
               );
             })()}
             <div className="space-y-1">
-              <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Forma de pagamento</Label>
+              <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Forma de pagamento</Label>
               <Select value={selectedInstallmentPaymentMethod} onValueChange={setSelectedInstallmentPaymentMethod}>
                 <SelectTrigger className="h-10"><SelectValue placeholder="Escolher forma" /></SelectTrigger>
                 <SelectContent>

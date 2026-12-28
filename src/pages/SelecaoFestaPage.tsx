@@ -574,15 +574,15 @@ const SelecaoFestaPage = () => {
       </div>
 
       <div className="px-2 grid grid-cols-1 lg:grid-cols-[360px,1fr] gap-6">
-        <div className="bg-white rounded-[30px] border border-border/30 premium-shadow p-4 space-y-3">
-          <div className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground">Reservas de eventos</div>
+        <div className="bg-white rounded-xl border border-border/30 premium-shadow p-4 space-y-3">
+          <div className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Reservas de eventos</div>
           {reservations.map((reservation) => (
             <div key={reservation.id} onClick={() => setSelectedReservationId(reservation.id)} className={`w-full text-left rounded-2xl border p-3 transition cursor-pointer ${selectedReservationId === reservation.id ? 'border-gold bg-gold/5' : 'border-border/40 hover:border-gold/30'}`}>
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <p className="font-semibold text-sm">{reservation.events?.title || 'Evento sem título'}</p>
                   <p className="text-xs text-muted-foreground">{reservation.events?.event_date ? formatEventDate(reservation.events.event_date) : 'Sem data'} • {reservation.events?.location || 'Sem local'}</p>
-                  <p className="text-[10px] text-gold font-bold uppercase tracking-wider mt-1">{statusLabel(reservation.reservation_status)}</p>
+                  <p className="text-[11px] text-gold font-bold uppercase tracking-wider mt-1">{statusLabel(reservation.reservation_status)}</p>
                 </div>
                 <Button
                   type="button"
@@ -610,7 +610,7 @@ const SelecaoFestaPage = () => {
         </div>
 
         <div className="space-y-5">
-          <div className="bg-white rounded-[30px] border border-border/30 premium-shadow p-5">
+          <div className="bg-white rounded-xl border border-border/30 premium-shadow p-5">
             {selectedReservation ? (
               <>
                 <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5">
@@ -640,7 +640,7 @@ const SelecaoFestaPage = () => {
                 </div>
 
                 <div className="mt-4 max-w-[260px]">
-                  <Label className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">Filtrar itens reservados</Label>
+                  <Label className="text-[11px] uppercase tracking-wide text-muted-foreground">Filtrar itens reservados</Label>
                   <Select value={reservationTypeFilter} onValueChange={(v: any) => setReservationTypeFilter(v)}>
                     <SelectTrigger className="mt-2"><SelectValue /></SelectTrigger>
                     <SelectContent>
@@ -657,9 +657,9 @@ const SelecaoFestaPage = () => {
             )}
           </div>
 
-          <div className="bg-white rounded-[30px] border border-border/30 premium-shadow overflow-auto">
+          <div className="bg-white rounded-xl border border-border/30 premium-shadow overflow-auto">
             <table className="w-full min-w-[1000px]">
-              <thead className="bg-secondary/30 text-[10px] uppercase tracking-[0.16em] text-muted-foreground/80">
+              <thead className="bg-secondary/30 text-[11px] uppercase tracking-wide text-muted-foreground/80">
                 <tr>
                   <th className="text-left p-4">Item</th>
                   <th className="text-left p-4">Categoria</th>
@@ -709,7 +709,7 @@ const SelecaoFestaPage = () => {
       </div>
 
       <Dialog open={newReservationOpen} onOpenChange={setNewReservationOpen}>
-        <DialogContent className="max-w-xl rounded-[28px]">
+        <DialogContent className="max-w-xl rounded-xl">
           <DialogHeader><DialogTitle className="font-display text-2xl">Nova reserva por festa</DialogTitle></DialogHeader>
           <div className="space-y-2">
             <Label>Evento</Label>
@@ -727,7 +727,7 @@ const SelecaoFestaPage = () => {
       </Dialog>
 
       <Dialog open={addOpen} onOpenChange={setAddOpen}>
-        <DialogContent className="max-w-2xl h-[88vh] rounded-[28px] p-0 overflow-hidden flex flex-col">
+        <DialogContent className="max-w-2xl h-[88vh] rounded-xl p-0 overflow-hidden flex flex-col">
           <div className="px-6 pt-6 pb-4 border-b border-border/20 bg-white">
           <DialogHeader><DialogTitle className="font-display text-2xl">Adicionar item à reserva</DialogTitle></DialogHeader>
           </div>
@@ -855,7 +855,7 @@ const SelecaoFestaPage = () => {
           )}
           <div className="rounded-xl border border-border/40 p-3 mt-3">
             <div className="flex items-center justify-between mb-2">
-              <p className="text-[11px] uppercase tracking-[0.14em] font-bold text-muted-foreground">Itens adicionados ao pedido</p>
+              <p className="text-[11px] uppercase tracking-wide font-bold text-muted-foreground">Itens adicionados ao pedido</p>
               <span className="text-xs font-semibold text-foreground/70">{pendingItems.length} item(ns)</span>
             </div>
             <div className="max-h-44 overflow-y-auto space-y-2">
@@ -888,7 +888,7 @@ const SelecaoFestaPage = () => {
       </Dialog>
 
       <Dialog open={editOpen} onOpenChange={setEditOpen}>
-        <DialogContent className="max-w-lg rounded-[28px]">
+        <DialogContent className="max-w-lg rounded-xl">
           <DialogHeader><DialogTitle className="font-display text-2xl">Editar item reservado</DialogTitle></DialogHeader>
           <div className="space-y-3">
             <div className="space-y-2"><Label>Quantidade</Label><Input type="number" min={1} value={editItemForm.quantity} onChange={(e) => setEditItemForm((p) => ({ ...p, quantity: Number(e.target.value || 1) }))} /></div>

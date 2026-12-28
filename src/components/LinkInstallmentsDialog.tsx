@@ -197,7 +197,7 @@ export const LinkInstallmentsDialog = ({ open, onOpenChange }: Props) => {
           ) : (
             <>
               <div className="flex items-center gap-3 p-4 bg-secondary/30 rounded-xl border border-border/30">
-                <span className="text-xs font-black uppercase tracking-widest text-muted-foreground">Atribuicao em massa:</span>
+                <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Atribuicao em massa:</span>
                 <Select value={bulkAccountId} onValueChange={setBulkAccountId}>
                   <SelectTrigger className="flex-1 h-10 bg-white border-border/40">
                     <SelectValue placeholder="Selecionar conta para todas..." />
@@ -216,7 +216,7 @@ export const LinkInstallmentsDialog = ({ open, onOpenChange }: Props) => {
                   size="sm"
                   onClick={handleBulkAssign}
                   disabled={!bulkAccountId}
-                  className="border-gold/40 text-gold hover:bg-gold hover:text-white uppercase text-[10px] tracking-widest font-black"
+                  className="border-gold/40 text-gold hover:bg-gold hover:text-white uppercase text-[11px] tracking-wide font-semibold"
                 >
                   Aplicar a Todas
                 </Button>
@@ -226,13 +226,13 @@ export const LinkInstallmentsDialog = ({ open, onOpenChange }: Props) => {
                 <table className="w-full text-sm">
                   <thead className="sticky top-0 bg-white z-10">
                     <tr className="border-b border-border/20">
-                      <th className="text-left py-3 px-4 text-muted-foreground font-black text-[10px] uppercase tracking-[0.2em]">Cliente</th>
-                      <th className="text-left py-3 px-4 text-muted-foreground font-black text-[10px] uppercase tracking-[0.2em]">Evento</th>
-                      <th className="text-center py-3 px-4 text-muted-foreground font-black text-[10px] uppercase tracking-[0.2em]">Parcela</th>
-                      <th className="text-left py-3 px-4 text-muted-foreground font-black text-[10px] uppercase tracking-[0.2em]">Vencimento</th>
-                      <th className="text-left py-3 px-4 text-muted-foreground font-black text-[10px] uppercase tracking-[0.2em]">Pgto</th>
-                      <th className="text-right py-3 px-4 text-muted-foreground font-black text-[10px] uppercase tracking-[0.2em]">Valor</th>
-                      <th className="text-left py-3 px-4 text-muted-foreground font-black text-[10px] uppercase tracking-[0.2em] min-w-[200px]">Conta Bancaria</th>
+                      <th className="text-left py-3 px-4 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Cliente</th>
+                      <th className="text-left py-3 px-4 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Evento</th>
+                      <th className="text-center py-3 px-4 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Parcela</th>
+                      <th className="text-left py-3 px-4 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Vencimento</th>
+                      <th className="text-left py-3 px-4 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Pgto</th>
+                      <th className="text-right py-3 px-4 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Valor</th>
+                      <th className="text-left py-3 px-4 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide min-w-[200px]">Conta Bancaria</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/10">
@@ -243,7 +243,7 @@ export const LinkInstallmentsDialog = ({ open, onOpenChange }: Props) => {
                           <td className="py-3 px-4 font-bold text-xs">{inst.client_name}</td>
                           <td className="py-3 px-4 text-xs text-muted-foreground">{inst.event_name}</td>
                           <td className="py-3 px-4 text-center">
-                            <Badge variant="outline" className="text-[10px] border-gold/30 text-gold bg-gold/5">
+                            <Badge variant="outline" className="text-[11px] border-gold/30 text-gold bg-gold/5">
                               {inst.installment_number}{inst.installment_count ? `/${inst.installment_count}` : ''}
                             </Badge>
                           </td>
@@ -290,13 +290,13 @@ export const LinkInstallmentsDialog = ({ open, onOpenChange }: Props) => {
         </div>
 
         <DialogFooter className="border-t border-border/20 pt-4">
-          <Button variant="ghost" onClick={() => onOpenChange(false)} className="text-muted-foreground uppercase text-[10px] tracking-widest font-black">
+          <Button variant="ghost" onClick={() => onOpenChange(false)} className="text-muted-foreground uppercase text-[11px] tracking-wide font-semibold">
             Cancelar
           </Button>
           <Button
             onClick={() => saveMutation.mutate()}
             disabled={changedCount === 0 || saveMutation.isPending}
-            className="bg-gradient-gold hover:opacity-90 text-white font-bold h-10 px-8 rounded-xl shadow-gold uppercase text-[11px] tracking-widest"
+            className="bg-gradient-gold hover:opacity-90 text-white font-bold h-10 px-8 rounded-xl shadow-gold uppercase text-[11px] tracking-wide"
           >
             {saveMutation.isPending ? (
               <><Loader2 className="animate-spin mr-2" size={14} /> Salvando...</>

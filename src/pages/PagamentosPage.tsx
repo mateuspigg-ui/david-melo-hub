@@ -672,20 +672,20 @@ export default function PagamentosPage() {
             <div className="h-8 w-1 bg-gold rounded-full" />
             <h1 className="text-4xl md:text-5xl font-display text-foreground tracking-tighter uppercase leading-none">Gestão Financeira</h1>
           </div>
-          <p className="text-[11px] font-black uppercase tracking-[0.4em] text-gold/80 pl-4">David Melo Produções • Fluxo de Recebíveis e Contratos</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 pl-4">David Melo Produções • Fluxo de Recebíveis e Contratos</p>
         </div>
         <div className="flex items-center gap-3">
           <Button
             variant="outline"
             onClick={handleExportPaymentsCsv}
             disabled={isExportingCsv || isLoading || filtered.length === 0}
-            className="h-14 px-6 rounded-2xl uppercase text-[11px] tracking-[0.16em] font-black"
+            className="h-14 px-6 rounded-2xl uppercase text-[11px] tracking-wide font-semibold"
           >
             <FileSpreadsheet className="w-4 h-4 mr-2" /> {isExportingCsv ? "Exportando..." : "Exportar CSV"}
           </Button>
           <Button 
             onClick={() => { resetForm(); setDialogOpen(true); }} 
-            className="bg-gradient-gold hover:opacity-90 text-white font-bold h-14 px-8 rounded-2xl shadow-gold uppercase text-[11px] tracking-[0.2em] transition-all hover:scale-[1.02] active:scale-[0.98]"
+            className="bg-gradient-gold hover:opacity-90 text-white font-bold h-14 px-8 rounded-2xl shadow-gold uppercase text-[11px] tracking-wide transition-all hover:scale-[1.02] active:scale-[0.98]"
           >
             <Plus className="w-5 h-5 mr-2" /> Novo Contrato
           </Button>
@@ -707,16 +707,16 @@ export default function PagamentosPage() {
       {isLoading ? (
         <div className="grid gap-6 px-2">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-32 bg-white/40 rounded-[32px] animate-pulse border border-border/20 shadow-sm" />
+            <div key={i} className="h-32 bg-white/40 rounded-xl animate-pulse border border-border/20 shadow-sm" />
           ))}
         </div>
       ) : filtered.length === 0 ? (
-        <div className="mx-2 bg-white/40 backdrop-blur-md rounded-[40px] p-24 border border-border/20 text-center flex flex-col items-center justify-center premium-shadow">
-          <div className="w-20 h-20 rounded-3xl bg-secondary/30 flex items-center justify-center mb-6">
+        <div className="mx-2 bg-white/40 backdrop-blur-md rounded-xl p-24 border border-border/20 text-center flex flex-col items-center justify-center premium-shadow">
+          <div className="w-20 h-20 rounded-xl bg-secondary/30 flex items-center justify-center mb-6">
             <DollarSign className="w-10 h-10 text-muted-foreground/30" />
           </div>
           <h3 className="text-2xl font-display text-foreground uppercase tracking-tight">Nenhum contrato ativo</h3>
-          <p className="text-xs text-muted-foreground/60 mt-2 font-black uppercase tracking-widest max-w-xs leading-relaxed">
+          <p className="text-xs text-muted-foreground/60 mt-2 font-semibold uppercase tracking-wide max-w-xs leading-relaxed">
             Sua base de recebíveis está limpa. Comece gerando um novo contrato para seus clientes.
           </p>
         </div>
@@ -735,7 +735,7 @@ export default function PagamentosPage() {
             const clientName = p.clients ? `${p.clients.first_name} ${p.clients.last_name}` : "Cliente não identificado";
             return (
               <div key={p.id} className={cn(
-                "group bg-white rounded-[32px] border transition-all duration-500 relative overflow-hidden",
+                "group bg-white rounded-xl border transition-all duration-500 relative overflow-hidden",
                 expanded ? 'premium-shadow-lg border-gold/20' : 'premium-shadow border-border/30 hover:border-gold/20'
               )}>
                 <div className="absolute inset-0 bg-gradient-to-br from-gold/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
@@ -749,20 +749,20 @@ export default function PagamentosPage() {
                       "w-16 h-16 rounded-2xl flex flex-col items-center justify-center transition-all duration-500 shadow-sm shrink-0",
                       expanded ? 'bg-gold text-white rotate-3' : 'bg-gold/10 text-gold'
                     )}>
-                      <span className="text-sm font-black leading-none">{getInitials(clientName || "C")}</span>
-                      <span className={cn("text-[8px] uppercase tracking-wider mt-1", expanded ? "text-white/80" : "text-gold/70")}>CLI</span>
+                      <span className="text-sm font-semibold leading-none">{getInitials(clientName || "C")}</span>
+                      <span className={cn("text-[11px] uppercase tracking-wider mt-1", expanded ? "text-white/80" : "text-gold/70")}>CLI</span>
                     </div>
                     <div className="space-y-2 min-w-0">
                       <h4 className="text-xl font-display text-foreground tracking-tight leading-none uppercase">
                         {clientName}
                       </h4>
                       <div className="flex flex-wrap items-center gap-3">
-                        <span className="text-[10px] font-black text-gold uppercase tracking-[0.15em] bg-gold/5 px-2.5 py-1 rounded-lg border border-gold/10">
+                        <span className="text-[11px] font-semibold text-gold uppercase tracking-wide bg-gold/5 px-2.5 py-1 rounded-lg border border-gold/10">
                           {p.events?.title || "Evento sem título"}
                         </span>
                         <div className="flex items-center gap-2">
                           <div className="w-1.5 h-1.5 rounded-full bg-border" />
-                          <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest opacity-60">
+                          <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wide opacity-60">
                             {p.installment_count} {p.installment_count === 1 ? 'parcela' : 'parcelas'} programada{p.installment_count === 1 ? '' : 's'}
                           </span>
                         </div>
@@ -771,7 +771,7 @@ export default function PagamentosPage() {
                         <div className="h-2 rounded-full bg-secondary/70 overflow-hidden">
                           <div className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-400" style={{ width: `${paidPct}%` }} />
                         </div>
-                        <div className="mt-2 flex items-center gap-3 text-[10px] uppercase tracking-wider font-bold">
+                        <div className="mt-2 flex items-center gap-3 text-[11px] uppercase tracking-wider font-bold">
                           <span className="text-emerald-700">Recebido {currencyFmt(paidTotal)}</span>
                           <span className="text-gold">Pendente {currencyFmt(pendingTotal)}</span>
                         </div>
@@ -781,11 +781,11 @@ export default function PagamentosPage() {
                   
                   <div className="flex items-center justify-between lg:justify-end gap-10">
                     <div className="text-right">
-                      <p className="text-[10px] font-black text-muted-foreground/50 uppercase tracking-[0.2em] mb-1">Valor Total</p>
+                      <p className="text-[11px] font-semibold text-muted-foreground/50 uppercase tracking-wide mb-1">Valor Total</p>
                       <p className="text-3xl font-display text-foreground tracking-tighter leading-none">{currencyFmt(p.total_event_value)}</p>
                       {p.has_entry_payment && p.entry_amount && (
                         <div className="mt-3 flex items-center justify-end gap-2 text-emerald-600">
-                          <span className="text-[9px] font-black uppercase tracking-widest">Entrada: {currencyFmt(p.entry_amount)}</span>
+                          <span className="text-[11px] font-semibold uppercase tracking-wide">Entrada: {currencyFmt(p.entry_amount)}</span>
                           <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                         </div>
                       )}
@@ -821,18 +821,18 @@ export default function PagamentosPage() {
                   <div className="relative z-10 bg-secondary/20 border-t border-border/10 p-8 animate-in slide-in-from-top-4 duration-500">
                     <div className="flex items-center gap-2 mb-8">
                       <div className="h-4 w-1 bg-gold rounded-full" />
-                      <h5 className="text-[10px] font-black text-foreground/40 uppercase tracking-[0.25em]">Cronograma de Liquidação</h5>
+                      <h5 className="text-[11px] font-semibold text-foreground/40 uppercase tracking-wide">Cronograma de Liquidação</h5>
                     </div>
                     
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                       {p.has_entry_payment && p.entry_amount && (
-                        <div className="col-span-1 md:col-span-2 lg:col-span-1 flex items-center justify-between p-6 rounded-[24px] bg-emerald-50/50 border border-emerald-200/50 shadow-sm hover:shadow-md transition-all group/entry">
+                        <div className="col-span-1 md:col-span-2 lg:col-span-1 flex items-center justify-between p-6 rounded-xl bg-emerald-50/50 border border-emerald-200/50 shadow-sm hover:shadow-md transition-all group/entry">
                           <div className="flex items-center gap-4">
                             <div className="w-12 h-12 rounded-2xl bg-emerald-100 flex items-center justify-center shadow-sm group-hover/entry:scale-110 transition-transform">
                               <Calendar className="w-5 h-5 text-emerald-600" />
                             </div>
                             <div>
-                              <p className="text-[10px] font-black text-emerald-700 uppercase tracking-widest mb-1">Entrada</p>
+                              <p className="text-[11px] font-semibold text-emerald-700 uppercase tracking-wide mb-1">Entrada</p>
                               <p className="text-sm font-bold text-emerald-900">
                                 {p.entry_date ? format(new Date(p.entry_date + "T12:00:00"), "dd 'de' MMMM", { locale: ptBR }) : 'Pendente'}
                               </p>
@@ -844,7 +844,7 @@ export default function PagamentosPage() {
                               size="sm"
                               variant="outline"
                               className={cn(
-                                "h-8 border-none font-black uppercase text-[9px] tracking-[0.15em] rounded-xl transition-all shadow-sm",
+                                "h-8 border-none font-semibold uppercase text-[11px] tracking-wide rounded-xl transition-all shadow-sm",
                                 p.entry_paid_at 
                                   ? 'bg-emerald-600 text-white hover:bg-emerald-700' 
                                   : 'bg-white text-emerald-600 hover:bg-emerald-50'
@@ -862,7 +862,7 @@ export default function PagamentosPage() {
                         const paid = isInstallmentPaid(inst.status, inst.paid_at);
                         return (
                           <div key={inst.id} className={cn(
-                            "flex items-center justify-between p-6 rounded-[24px] bg-white border transition-all group/inst",
+                            "flex items-center justify-between p-6 rounded-xl bg-white border transition-all group/inst",
                             paid ? 'border-emerald-100' : 'border-border/30 hover:border-gold/30'
                           )}>
                             <div className="flex items-center gap-4">
@@ -874,7 +874,7 @@ export default function PagamentosPage() {
                               </div>
                               <div>
                                 <p className={cn(
-                                  "text-[10px] font-black uppercase tracking-widest mb-1",
+                                  "text-[11px] font-semibold uppercase tracking-wide mb-1",
                                   paid ? 'text-emerald-700' : 'text-muted-foreground/60'
                                 )}>Parcela {inst.installment_number.toString().padStart(2, '0')}</p>
                                 <p className="text-sm font-bold text-foreground">
@@ -891,7 +891,7 @@ export default function PagamentosPage() {
                                 size="sm"
                                 variant="outline"
                                 className={cn(
-                                  "h-8 border-none font-black uppercase text-[9px] tracking-[0.15em] rounded-xl transition-all shadow-sm",
+                                  "h-8 border-none font-semibold uppercase text-[11px] tracking-wide rounded-xl transition-all shadow-sm",
                                   paid 
                                     ? 'bg-emerald-600 text-white hover:bg-emerald-700' 
                                     : 'bg-secondary text-foreground/70 hover:bg-gold hover:text-white'
@@ -907,7 +907,7 @@ export default function PagamentosPage() {
                                 {paid ? 'Pago' : 'Baixar'}
                               </Button>
                               {paid && !!inst.bank_account_id && bankAccountById.has(inst.bank_account_id) && (
-                                <p className="text-[9px] font-black uppercase tracking-wider text-emerald-700/80">
+                                <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700/80">
                                   {formatBankAccountLabel(inst.bank_account_id)}
                                 </p>
                               )}
@@ -935,7 +935,7 @@ export default function PagamentosPage() {
           </div>
           <div className="p-6 md:p-8 space-y-6 overflow-y-auto min-h-0">
             <div className="space-y-2">
-              <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Titular do Contrato</Label>
+              <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Titular do Contrato</Label>
               <Select value={form.client_id} onValueChange={handleClientSelect}>
                 <SelectTrigger className="bg-secondary/30 border-border/40 h-11 rounded-lg">
                   <SelectValue placeholder="Selecionar cliente" />
@@ -949,7 +949,7 @@ export default function PagamentosPage() {
             </div>
 
             <div className="space-y-2">
-              <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Evento Relacionado</Label>
+              <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Evento Relacionado</Label>
               <Select value={form.event_id} onValueChange={(v) => autoApplyEvent(v, form.client_id)}>
                 <SelectTrigger className="bg-secondary/30 border-border/40 h-11 rounded-lg">
                   <SelectValue placeholder={form.client_id ? "Vincular evento do cliente" : "Selecione o cliente primeiro"} />
@@ -964,7 +964,7 @@ export default function PagamentosPage() {
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Valor Total *</Label>
+                <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Valor Total *</Label>
                 <Input 
                   type="text"
                   inputMode="numeric"
@@ -975,7 +975,7 @@ export default function PagamentosPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Parcelas Máx.</Label>
+                <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Parcelas Máx.</Label>
                 <Input 
                   type="number" 
                   min="1" 
@@ -994,7 +994,7 @@ export default function PagamentosPage() {
             {form.has_entry_payment && (
               <div className="grid grid-cols-2 gap-4 animate-in slide-in-from-top-2 p-4 bg-secondary/10 rounded-xl border border-border/10">
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Valor Entrada</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Valor Entrada</Label>
                   <Input 
                     type="text"
                     inputMode="numeric"
@@ -1005,7 +1005,7 @@ export default function PagamentosPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Data Entrada</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Data Entrada</Label>
                   <Input 
                     type="date" 
                     value={form.entry_date} 
@@ -1018,11 +1018,11 @@ export default function PagamentosPage() {
 
             <div className="rounded-xl border border-gold/20 overflow-hidden">
               <div className="px-4 py-2 bg-gold/5 border-b border-gold/20">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-gold">Adicional (pós-contrato)</span>
+                <span className="text-[11px] font-bold uppercase tracking-wide text-gold">Adicional (pós-contrato)</span>
               </div>
               <div className="p-4 space-y-3">
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Valor Adicional (R$)</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Valor Adicional (R$)</Label>
                   <Input 
                     type="text"
                     inputMode="numeric"
@@ -1033,7 +1033,7 @@ export default function PagamentosPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Descrição do Adicional</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Descrição do Adicional</Label>
                   <Input 
                     value={form.additional_description} 
                     onChange={(e) => setForm({ ...form, additional_description: e.target.value })} 
@@ -1043,7 +1043,7 @@ export default function PagamentosPage() {
                 </div>
                 {Number(parseCurrencyInput(form.additional_value) || 0) > 0 && (
                   <div className="flex items-center justify-between p-2 bg-gold/5 rounded-lg border border-gold/10">
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Valor final do contrato</span>
+                    <span className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Valor final do contrato</span>
                     <span className="text-sm font-bold text-gold">{currencyFmt((parseCurrencyInput(form.total_event_value) || 0) + (parseCurrencyInput(form.additional_value) || 0))}</span>
                   </div>
                 )}
@@ -1053,13 +1053,13 @@ export default function PagamentosPage() {
             {installmentPlan.length > 0 && (
               <div className="space-y-3 p-4 bg-secondary/10 rounded-xl border border-border/10">
                 <div className="flex items-center justify-between">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Plano de Parcelas (Editar Data e Valor)</Label>
-                  <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">{installmentPlan.length} parcela{installmentPlan.length > 1 ? 's' : ''}</span>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Plano de Parcelas (Editar Data e Valor)</Label>
+                  <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">{installmentPlan.length} parcela{installmentPlan.length > 1 ? 's' : ''}</span>
                 </div>
                 <div className="space-y-2 max-h-[260px] overflow-y-auto pr-1">
                   {installmentPlan.map((item, index) => (
                     <div key={item.installment_number} className="grid grid-cols-1 md:grid-cols-[120px_1fr_180px] gap-2 items-center bg-white border border-border/20 rounded-lg p-3">
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Parcela {item.installment_number.toString().padStart(2, '0')}</span>
+                      <span className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Parcela {item.installment_number.toString().padStart(2, '0')}</span>
                       <Input
                         type="date"
                         value={item.due_date}
@@ -1081,11 +1081,11 @@ export default function PagamentosPage() {
             )}
 
             <div className="flex justify-end gap-3 pt-6 border-t border-border/10">
-              <Button variant="ghost" onClick={() => setDialogOpen(false)} className="text-muted-foreground font-bold uppercase text-[10px] tracking-widest">Cancelar</Button>
+              <Button variant="ghost" onClick={() => setDialogOpen(false)} className="text-muted-foreground font-bold uppercase text-[11px] tracking-wide">Cancelar</Button>
               <Button
                 onClick={() => saveMutation.mutate()}
                 disabled={!form.total_event_value || saveMutation.isPending || (form.has_entry_payment && (!form.entry_amount || !form.entry_date))}
-                className="bg-gold hover:bg-gold-light text-white font-bold h-11 px-10 rounded-lg shadow-gold uppercase text-[11px] tracking-widest transition-all"
+                className="bg-gold hover:bg-gold-light text-white font-bold h-11 px-10 rounded-lg shadow-gold uppercase text-[11px] tracking-wide transition-all"
               >
                 {editingPayment ? 'Salvar Alterações' : 'Gerar Contrato'}
               </Button>
@@ -1106,7 +1106,7 @@ export default function PagamentosPage() {
             <DialogTitle className="text-xl font-display">Conta de recebimento</DialogTitle>
           </DialogHeader>
           <div className="space-y-3">
-            <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Selecione a conta bancária</Label>
+            <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Selecione a conta bancária</Label>
             <Select value={selectedBankAccountId} onValueChange={setSelectedBankAccountId}>
               <SelectTrigger className="bg-secondary/30 border-border/40 h-11 rounded-lg">
                 <SelectValue placeholder={bankAccounts.length ? "Escolher conta" : "Nenhuma conta ativa cadastrada"} />
@@ -1122,11 +1122,11 @@ export default function PagamentosPage() {
             </Select>
           </div>
           <DialogFooter className="sticky bottom-0 z-10 pt-3 border-t border-border/20 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-            <Button variant="ghost" onClick={() => setAccountPickerOpen(false)} className="font-bold uppercase text-[10px] tracking-widest">Cancelar</Button>
+            <Button variant="ghost" onClick={() => setAccountPickerOpen(false)} className="font-bold uppercase text-[11px] tracking-wide">Cancelar</Button>
             <Button
               onClick={confirmInstallmentPayment}
               disabled={togglePaidMutation.isPending || (bankAccounts.length > 0 && selectedBankAccountId !== '__cash__' && !selectedBankAccountId)}
-              className="bg-gold hover:bg-gold-light text-white font-bold uppercase text-[11px] tracking-widest"
+              className="bg-gold hover:bg-gold-light text-white font-bold uppercase text-[11px] tracking-wide"
             >
               Confirmar Baixa
             </Button>

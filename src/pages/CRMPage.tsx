@@ -492,7 +492,7 @@ export default function CRMPage() {
           <Button
             onClick={() => { setEditingColumn(null); setColumnFormOpen(true); }}
             variant="outline"
-            className="h-11 px-5 rounded-xl border-gold/30 text-gold hover:bg-gold hover:text-white font-black uppercase text-[10px] tracking-widest transition-all"
+            className="h-11 px-5 rounded-xl border-gold/30 text-gold hover:bg-gold hover:text-white font-semibold uppercase text-[11px] tracking-wide transition-all"
           >
             <Columns3 className="w-4 h-4 mr-2" /> Nova Coluna
           </Button>
@@ -519,13 +519,13 @@ export default function CRMPage() {
           <div className="flex items-center gap-3 bg-white/50 border border-border/30 rounded-2xl px-4 h-14 group focus-within:border-gold/50 transition-all">
             <Filter className="w-4 h-4 text-gold" />
             <Select value={filterType} onValueChange={setFilterType}>
-              <SelectTrigger className="w-[200px] border-none bg-transparent h-full focus:ring-0 font-black uppercase text-[10px] tracking-widest text-foreground/70">
+              <SelectTrigger className="w-[200px] border-none bg-transparent h-full focus:ring-0 font-semibold uppercase text-[11px] tracking-wide text-foreground/70">
                 <SelectValue placeholder="Tipo de evento" />
               </SelectTrigger>
               <SelectContent className="bg-white/95 backdrop-blur-xl border-border/40 rounded-2xl shadow-2xl p-2">
-                <SelectItem value="all" className="font-black text-[10px] uppercase tracking-widest rounded-xl mb-1">Todos os tipos</SelectItem>
+                <SelectItem value="all" className="font-semibold text-[11px] uppercase tracking-wide rounded-xl mb-1">Todos os tipos</SelectItem>
                 {EVENT_TYPES.map(t => (
-                  <SelectItem key={t.value} value={t.value} className="font-black text-[10px] uppercase tracking-widest rounded-xl">{t.label}</SelectItem>
+                  <SelectItem key={t.value} value={t.value} className="font-semibold text-[11px] uppercase tracking-wide rounded-xl">{t.label}</SelectItem>
                 ))}
               </SelectContent>
             </Select>
@@ -535,10 +535,10 @@ export default function CRMPage() {
               type="date"
               value={filterEventDate}
               onChange={(e) => setFilterEventDate(e.target.value)}
-              className="w-[200px] border-none bg-transparent h-full focus-visible:ring-0 font-black uppercase text-[10px] tracking-widest text-foreground/70"
+              className="w-[200px] border-none bg-transparent h-full focus-visible:ring-0 font-semibold uppercase text-[11px] tracking-wide text-foreground/70"
             />
             {filterEventDate && (
-              <Button type="button" variant="ghost" className="h-9 px-3 text-[10px] font-black uppercase tracking-widest" onClick={() => setFilterEventDate('')}>
+              <Button type="button" variant="ghost" className="h-9 px-3 text-[11px] font-semibold uppercase tracking-wide" onClick={() => setFilterEventDate('')}>
                 Limpar
               </Button>
             )}
@@ -548,10 +548,10 @@ export default function CRMPage() {
 
       {isLoading || isLoadingStages ? (
         <div className="px-2">
-            <div className="rounded-[32px] border border-border/30 bg-secondary/10 p-4 h-[calc(100vh-260px)] min-h-[520px]">
+            <div className="rounded-xl border border-border/30 bg-secondary/10 p-4 h-[calc(100vh-260px)] min-h-[520px]">
               <div className="flex gap-5 overflow-x-auto overflow-y-hidden pb-2 h-full">
               {DEFAULT_STAGES.map(s => (
-                <div key={s.id} className="min-w-[340px] flex-1 bg-white/40 rounded-[28px] p-6 border border-border/20 animate-pulse h-[600px] shadow-sm" />
+                <div key={s.id} className="min-w-[340px] flex-1 bg-white/40 rounded-xl p-6 border border-border/20 animate-pulse h-[600px] shadow-sm" />
               ))}
             </div>
           </div>
@@ -559,7 +559,7 @@ export default function CRMPage() {
       ) : (
         <DndContext sensors={sensors} collisionDetection={collisionDetectionStrategy} autoScroll={false} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
           <div className="px-2">
-            <div className="rounded-[32px] border border-border/30 bg-secondary/10 p-4 relative overflow-hidden group h-[calc(100vh-260px)] min-h-[520px]">
+            <div className="rounded-xl border border-border/30 bg-secondary/10 p-4 relative overflow-hidden group h-[calc(100vh-260px)] min-h-[520px]">
               <div className="absolute inset-0 bg-gradient-to-br from-gold/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
               <div className="flex gap-4 overflow-x-auto overflow-y-hidden pb-2 h-full relative z-10">
                 {stages.map(stage => (
@@ -580,10 +580,10 @@ export default function CRMPage() {
                 <button
                   type="button"
                   onClick={() => { setEditingColumn(null); setColumnFormOpen(true); }}
-                  className="min-w-[340px] shrink-0 rounded-[28px] border-2 border-dashed border-border/30 flex flex-col items-center justify-center gap-3 text-muted-foreground/40 hover:border-gold/50 hover:text-gold hover:bg-gold/[0.02] transition-all cursor-pointer h-[200px] self-start mt-4"
+                  className="min-w-[340px] shrink-0 rounded-xl border-2 border-dashed border-border/30 flex flex-col items-center justify-center gap-3 text-muted-foreground/40 hover:border-gold/50 hover:text-gold hover:bg-gold/[0.02] transition-all cursor-pointer h-[200px] self-start mt-4"
                 >
                   <Plus className="w-8 h-8" />
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em]">Nova Coluna</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-wide">Nova Coluna</p>
                 </button>
               </div>
             </div>

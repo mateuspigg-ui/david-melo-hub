@@ -133,33 +133,39 @@ const AppSidebar = ({ collapsed, mobile = false, onNavigate }: Props) => {
 
   return (
     <aside className={cn(
-      "shrink-0 bg-gradient-to-b from-[#FFF9EE] via-white to-[#F6F8FC] backdrop-blur-xl flex flex-col border-r border-gold/20 shadow-[8px_0_28px_-20px_rgba(197,160,89,0.55)] transition-all duration-500 z-20",
+      "shrink-0 bg-white flex flex-col border-r border-border/70 transition-all duration-300 z-20",
       mobile ? "h-full w-full" : "h-screen",
-      mobile ? "w-[86vw] max-w-[340px]" : collapsed ? "w-24" : "w-80"
+      mobile ? "w-[86vw] max-w-[340px]" : collapsed ? "w-[76px]" : "w-72"
     )}>
-      <div className={cn("flex items-center justify-center bg-gradient-to-b from-gold/10 to-transparent border-b border-gold/15 p-10", mobile ? "p-6" : collapsed ? "p-4" : "p-10")}>
-        <NavLink to="/" onClick={onNavigate} className="inline-flex" title="Ir para a página inicial">
-          <img src={logo} alt="David Melo" className={cn("transition-all duration-700 hover:scale-105", mobile ? "h-20" : collapsed ? "h-12 grayscale brightness-110" : "h-32")} />
+      <div className={cn("flex items-center border-b border-border/70", mobile ? "px-6 py-5" : collapsed ? "px-4 py-5 justify-center" : "px-6 py-5")}>
+        <NavLink to="/" onClick={onNavigate} className="inline-flex items-center gap-3 min-w-0" title="Ir para a página inicial">
+          <img src={logo} alt="David Melo" className={cn("transition-all", mobile ? "h-11" : collapsed ? "h-9" : "h-11")} />
+          {!collapsed && (
+            <span className="hidden sm:flex flex-col min-w-0">
+              <span className="text-sm font-semibold text-foreground leading-tight truncate">David Melo Hub</span>
+              <span className="text-[11px] text-muted-foreground leading-tight truncate">Gestão integrada</span>
+            </span>
+          )}
         </NavLink>
       </div>
 
-      <nav className="flex-1 overflow-y-auto py-6 px-6 space-y-10 scrollbar-hide">
+      <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-6 scrollbar-hide">
         {sections.map((section) => (
-          <div key={section.label} className="space-y-4">
+          <div key={section.label} className="space-y-1.5">
             {!collapsed && (
               <button
                 onClick={() => toggleSection(section.label)}
-                className="w-full flex items-center justify-between px-2 py-1.5 text-[11px] font-semibold tracking-[0.18em] text-gold/80 hover:text-gold-dark transition-colors font-display"
+                className="w-full flex items-center justify-between px-2.5 py-1.5 text-[11px] font-semibold text-muted-foreground/80 hover:text-foreground transition-colors"
               >
                 {section.label}
                 <ChevronDown className={cn(
-                  "w-3 h-3 transition-transform duration-500",
+                  "w-3.5 h-3.5 transition-transform duration-300",
                   !openSections[section.label] && "-rotate-90"
                 )} />
               </button>
             )}
             {(collapsed || openSections[section.label]) && (
-              <div className="space-y-1.5">
+              <div className="space-y-1">
                 {section.items.map((item) => {
                   const Icon = item.icon;
                   const isActive = location.pathname === item.path;
@@ -169,14 +175,14 @@ const AppSidebar = ({ collapsed, mobile = false, onNavigate }: Props) => {
                     return (
                       <div
                         key={item.path}
-                        className="flex items-center gap-4 px-4 py-3 rounded-2xl text-[11px] font-medium tracking-wide text-amber-900/40 cursor-not-allowed opacity-60"
+                        className="flex items-center gap-3 px-2.5 py-2 rounded-lg text-sm font-medium text-muted-foreground/50 cursor-not-allowed"
                         title={collapsed ? `${item.label} (sem acesso)` : undefined}
                       >
-                        <div className="w-8 h-8 rounded-xl bg-amber-100/50 border border-amber-200/60 flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 rounded-md bg-muted flex items-center justify-center shrink-0">
                           <Icon size={16} />
                         </div>
-                        {!collapsed && <span className="flex-1">{item.label}</span>}
-                        {!collapsed && <Lock size={12} className="opacity-40" />}
+                        {!collapsed && <span className="flex-1 truncate">{item.label}</span>}
+                        {!collapsed && <Lock size={12} className="opacity-50" />}
                       </div>
                     );
                   }
@@ -187,33 +193,29 @@ const AppSidebar = ({ collapsed, mobile = false, onNavigate }: Props) => {
                       to={item.path}
                       onClick={onNavigate}
                       className={cn(
-                        "flex items-center gap-4 px-4 py-3 rounded-[20px] text-[12px] font-semibold tracking-wide transition-all duration-500 group relative overflow-hidden",
+                        "flex items-center gap-3 px-2.5 py-2 rounded-lg text-sm font-medium transition-colors duration-150 group",
                         isActive
-                          ? "bg-gradient-gold text-white shadow-gold-sm scale-[1.02] border-t border-white/20"
-                          : "text-foreground/80 hover:bg-white/85 hover:text-gold-dark border border-transparent hover:border-gold/25 hover:shadow-sm"
+                          ? "bg-gold/10 text-gold-dark font-semibold"
+                          : "text-muted-foreground hover:bg-muted hover:text-foreground"
                       )}
                       title={collapsed ? item.label : undefined}
                     >
                       <div className={cn(
-                        "w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-all duration-500",
-                        isActive ? "bg-white/20 shadow-inner" : "bg-amber-50 border border-amber-100 group-hover:bg-gold/12 group-hover:border-gold/30"
+                        "w-8 h-8 rounded-md flex items-center justify-center shrink-0 transition-colors",
+                        isActive ? "bg-white shadow-sm text-gold-dark" : "bg-transparent group-hover:bg-white"
                       )}>
-                        <Icon size={16} className={cn("transition-transform duration-500", isActive ? "scale-110" : "group-hover:scale-110")} />
+                        <Icon size={16} />
                       </div>
-                      
-                      {!collapsed && <span className="flex-1 transition-colors duration-300">{item.label}</span>}
-                      
+
+                      {!collapsed && <span className="flex-1 truncate">{item.label}</span>}
+
                       {item.path === '/mensagens' && unreadChats > 0 && (
                         <span className={cn(
-                          "ml-auto text-[9px] font-black rounded-full px-2 py-0.5 min-w-[20px] text-center shadow-sm",
-                          isActive ? "bg-white text-gold" : "bg-gold text-white"
+                          "ml-auto text-[11px] font-semibold rounded-full px-1.5 py-0.5 min-w-[18px] text-center",
+                          isActive ? "bg-gold text-white" : "bg-gold/15 text-gold-dark"
                         )}>
                           {unreadChats > 99 ? '99+' : unreadChats}
                         </span>
-                      )}
-                      
-                      {isActive && !collapsed && (
-                        <div className="absolute right-0 top-0 h-full w-1 bg-white/40 blur-[2px]" />
                       )}
                     </NavLink>
                   );
@@ -224,20 +226,20 @@ const AppSidebar = ({ collapsed, mobile = false, onNavigate }: Props) => {
         ))}
       </nav>
 
-      <div className={cn("bg-gradient-to-t from-gold/10 to-transparent border-t border-gold/15", mobile ? "p-5" : collapsed ? "p-4 flex flex-col items-center" : "p-8")}>
+      <div className={cn("border-t border-border/70", mobile ? "p-4" : collapsed ? "p-3 flex justify-center" : "p-4")}>
          {!collapsed ? (
-           <div className="flex items-center gap-4 p-2 rounded-[24px] bg-white/75 border border-gold/20 premium-shadow">
-             <div className="w-12 h-12 rounded-2xl bg-gradient-gold flex items-center justify-center text-white font-black shadow-gold-sm text-sm border-t border-white/20">{initials}</div>
+           <div className="flex items-center gap-3 rounded-lg bg-muted/70 p-2.5">
+             <div className="w-9 h-9 rounded-md bg-primary flex items-center justify-center text-primary-foreground font-semibold text-xs shrink-0">{initials}</div>
              <div className="min-w-0">
-               <p className="text-[14px] font-semibold tracking-tight text-foreground leading-none font-display">{profile?.full_name?.split(' ')[0] || 'Usuário'}</p>
-               <div className="flex items-center gap-1.5 mt-1.5">
-                 <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                 <p className="text-[10px] font-semibold text-foreground/55 tracking-wide truncate">{profile?.role || 'Acesso Ativo'}</p>
-                </div>
-              </div>
-            </div>
+               <p className="text-sm font-medium text-foreground leading-tight truncate">{profile?.full_name?.split(' ')[0] || 'Usuário'}</p>
+               <div className="flex items-center gap-1.5 mt-1">
+                 <div className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                 <p className="text-[11px] text-muted-foreground truncate">{profile?.role || 'Acesso Ativo'}</p>
+               </div>
+             </div>
+           </div>
          ) : (
-           <div className="w-12 h-12 rounded-2xl bg-gradient-gold flex items-center justify-center text-white font-black shadow-gold-sm text-sm border-t border-white/20">{initials}</div>
+           <div className="w-9 h-9 rounded-md bg-primary flex items-center justify-center text-primary-foreground font-semibold text-xs">{initials}</div>
          )}
       </div>
     </aside>

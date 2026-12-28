@@ -130,7 +130,7 @@ export default function EditRecebimentoDialog({ open, onOpenChange, paymentId, o
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl max-h-[92vh] p-0 rounded-3xl shadow-[0_25px_60px_-12px_rgba(0,0,0,0.25)] border border-border/30 bg-background overflow-hidden flex flex-col">
+      <DialogContent className="max-w-4xl max-h-[92vh] p-0 rounded-xl shadow-[0_25px_60px_-12px_rgba(0,0,0,0.25)] border border-border/30 bg-background overflow-hidden flex flex-col">
         <div className="relative bg-gradient-to-r from-gold via-gold-light to-gold p-8 text-white overflow-hidden">
           <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0djZoNnYtNmgtNnptMC0zMHY2aDZ2LTZoLTZ6Ii8+PC9nPjwvZz48L3N2Zz4=')] opacity-30" />
           <div className="relative flex items-center justify-between">
@@ -144,7 +144,7 @@ export default function EditRecebimentoDialog({ open, onOpenChange, paymentId, o
         <div className="p-6 overflow-y-auto min-h-0 space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="space-y-2">
-              <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Cliente</Label>
+              <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Cliente</Label>
               <Select value={clientId || "none"} onValueChange={(v) => { setClientId(v === "none" ? "" : v); setEventId(""); }}>
                 <SelectTrigger className="h-11 rounded-xl"><SelectValue placeholder="Selecionar" /></SelectTrigger>
                 <SelectContent>
@@ -154,7 +154,7 @@ export default function EditRecebimentoDialog({ open, onOpenChange, paymentId, o
               </Select>
             </div>
             <div className="space-y-2">
-              <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Evento</Label>
+              <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Evento</Label>
               <Select value={eventId || "none"} onValueChange={(v) => setEventId(v === "none" ? "" : v)}>
                 <SelectTrigger className="h-11 rounded-xl"><SelectValue placeholder="Selecionar" /></SelectTrigger>
                 <SelectContent>
@@ -165,7 +165,7 @@ export default function EditRecebimentoDialog({ open, onOpenChange, paymentId, o
             </div>
             {companies.length > 0 && (
               <div className="space-y-2">
-                <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Empresa</Label>
+                <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Empresa</Label>
                 <Select value={companyId || "none"} onValueChange={(v) => setCompanyId(v === "none" ? "" : v)}>
                   <SelectTrigger className="h-11 rounded-xl"><SelectValue placeholder="Selecionar" /></SelectTrigger>
                   <SelectContent>
@@ -179,14 +179,14 @@ export default function EditRecebimentoDialog({ open, onOpenChange, paymentId, o
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Valor Total (R$)</Label>
+              <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Valor Total (R$)</Label>
               <div className="relative">
                 <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gold font-bold text-sm">R$</span>
                 <Input value={totalEventValue} onChange={(e) => setTotalEventValue(maskCurrencyInput(e.target.value))} className="h-11 rounded-xl pl-10 font-bold text-gold" placeholder="0,00" />
               </div>
             </div>
             <div className="space-y-2">
-              <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Parcelas</Label>
+              <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Parcelas</Label>
               <Input type="number" min="1" value={installmentCount} onChange={(e) => setInstallmentCount(e.target.value)} className="h-11 rounded-xl" />
             </div>
           </div>
@@ -199,11 +199,11 @@ export default function EditRecebimentoDialog({ open, onOpenChange, paymentId, o
           {hasEntry && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-gold/5 rounded-xl border border-gold/20">
               <div className="space-y-2">
-                <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Valor Entrada</Label>
+                <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Valor Entrada</Label>
                 <Input value={entryAmount} onChange={(e) => setEntryAmount(maskCurrencyInput(e.target.value))} className="h-11 rounded-xl" placeholder="0,00" />
               </div>
               <div className="space-y-2">
-                <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Data Entrada</Label>
+                <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Data Entrada</Label>
                 <Input type="date" value={entryDate} onChange={(e) => setEntryDate(e.target.value)} className="h-11 rounded-xl" />
               </div>
             </div>
@@ -211,23 +211,23 @@ export default function EditRecebimentoDialog({ open, onOpenChange, paymentId, o
 
           <div className="rounded-2xl border border-gold/20 overflow-hidden">
             <div className="px-4 py-3 bg-gold/5 border-b border-gold/20">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-gold">Adicional (pós-contrato)</span>
+              <span className="text-[11px] font-bold uppercase tracking-wide text-gold">Adicional (pós-contrato)</span>
             </div>
             <div className="p-4 space-y-4">
               <div className="space-y-2">
-                <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Valor Adicional (R$)</Label>
+                <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Valor Adicional (R$)</Label>
                 <div className="relative">
                   <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gold font-bold text-sm">R$</span>
                   <Input value={additionalValue} onChange={(e) => setAdditionalValue(maskCurrencyInput(e.target.value))} className="h-11 rounded-xl pl-10 font-bold text-gold" placeholder="0,00" />
                 </div>
               </div>
               <div className="space-y-2">
-                <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Descrição do Adicional</Label>
+                <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Descrição do Adicional</Label>
                 <Input value={additionalDescription} onChange={(e) => setAdditionalDescription(e.target.value)} className="h-11 rounded-xl" placeholder="Ex: Acréscimo de serviço, item adicional..." />
               </div>
               {Number(parseCurrencyInput(additionalValue) || 0) > 0 && (
                 <div className="flex items-center justify-between p-3 bg-gold/5 rounded-xl border border-gold/10">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Valor Final do Contrato</span>
+                  <span className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Valor Final do Contrato</span>
                   <span className="text-lg font-bold text-gold">{currencyFmt((parseCurrencyInput(totalEventValue) || 0) + (parseCurrencyInput(additionalValue) || 0))}</span>
                 </div>
               )}
@@ -237,7 +237,7 @@ export default function EditRecebimentoDialog({ open, onOpenChange, paymentId, o
           {installmentPlan.length > 0 && (
             <div className="rounded-2xl border border-gold/20 overflow-hidden">
               <div className="px-4 py-3 bg-gold/5 border-b border-gold/20 flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-gold">Parcelamento</span>
+                <span className="text-[11px] font-bold uppercase tracking-wide text-gold">Parcelamento</span>
                 <span className="text-xs font-bold text-gold">{installmentPlan.length}x parcelas</span>
               </div>
               <div className="overflow-x-auto">
@@ -272,7 +272,7 @@ export default function EditRecebimentoDialog({ open, onOpenChange, paymentId, o
                 </table>
               </div>
               <div className="px-4 py-3 bg-gold/5 border-t border-gold/20 flex justify-between items-center">
-                <Button variant="outline" size="sm" onClick={() => setInstallmentPlan((prev) => [...prev, { installment_number: prev.length + 1, due_date: "", amount: "", status: "pending" }])} className="rounded-xl text-[10px] font-bold uppercase tracking-widest border-gold/30 text-gold hover:bg-gold/5">
+                <Button variant="outline" size="sm" onClick={() => setInstallmentPlan((prev) => [...prev, { installment_number: prev.length + 1, due_date: "", amount: "", status: "pending" }])} className="rounded-xl text-[11px] font-bold uppercase tracking-wide border-gold/30 text-gold hover:bg-gold/5">
                   <Plus size={12} className="mr-1" /> Adicionar parcela
                 </Button>
                 <span className="text-xs font-bold text-gold">
@@ -283,8 +283,8 @@ export default function EditRecebimentoDialog({ open, onOpenChange, paymentId, o
           )}
 
           <div className="flex justify-end gap-3 pt-4 border-t border-border/10">
-            <Button variant="ghost" onClick={() => onOpenChange(false)} className="text-muted-foreground uppercase text-[10px] font-bold tracking-widest">Cancelar</Button>
-            <Button onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending} className="bg-gradient-to-r from-gold to-gold-light text-white font-bold h-11 px-10 rounded-xl uppercase text-[11px] tracking-widest">
+            <Button variant="ghost" onClick={() => onOpenChange(false)} className="text-muted-foreground uppercase text-[11px] font-bold tracking-wide">Cancelar</Button>
+            <Button onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending} className="bg-gradient-to-r from-gold to-gold-light text-white font-bold h-11 px-10 rounded-xl uppercase text-[11px] tracking-wide">
               {saveMutation.isPending ? "Salvando..." : "Salvar"}
             </Button>
           </div>

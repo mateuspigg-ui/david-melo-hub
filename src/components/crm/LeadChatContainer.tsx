@@ -30,9 +30,7 @@ export default function LeadChatContainer({ leadId, chatToken, isAdminView = fal
   const [newMessage, setNewMessage] = useState('');
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
-  const [uploading, setUploading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const formatSafeTime = (value?: string | null) => {
     if (!value) return '--:--';
@@ -130,18 +128,18 @@ export default function LeadChatContainer({ leadId, chatToken, isAdminView = fal
     }
   }, [messages]);
 
-  const handleSendMessage = async (e?: React.FormEvent, attachment?: { url: string, type: string }) => {
+  const handleSendMessage = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    if (!newMessage.trim() && !attachment) return;
+    if (!newMessage.trim()) return;
 
     setSending(true);
     try {
       if (chatToken) {
         const { error } = await (supabase as any).rpc('send_client_message', {
           p_token: chatToken,
-          p_content: newMessage.trim() || null,
-          p_attachment_url: attachment?.url || null,
-          p_attachment_type: attachment?.type || null
+          p_content: newMessage.trim(),
+          p_attachment_url: null,
+          p_attachment_type: null
         });
         if (error) throw error;
       } else if (leadId) {
@@ -153,9 +151,9 @@ export default function LeadChatContainer({ leadId, chatToken, isAdminView = fal
           lead_id: leadId,
           sender_id: user?.id,
           sender_name: profile?.full_name || 'Equipe David Melo',
-          content: newMessage.trim() || null,
-          attachment_url: attachment?.url || null,
-          attachment_type: attachment?.type || null
+          content: newMessage.trim(),
+          attachment_url: null,
+          attachment_type: null
         });
         if (error) throw error;
       }
@@ -167,60 +165,17 @@ export default function LeadChatContainer({ leadId, chatToken, isAdminView = fal
     }
   };
 
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    if (file.size > 25 * 1024 * 1024) {
-      toast({ title: 'Arquivo muito grande', description: 'O limite é de 25MB.', variant: 'destructive' });
-      return;
-    }
-
-    setUploading(true);
-    try {
-      const fileExt = file.name.split('.').pop();
-      const fileName = `${Math.random().toString(36).substring(2)}_${Date.now()}.${fileExt}`;
-      const filePath = `${leadId || 'client'}/${fileName}`;
-
-      const { error: uploadError } = await supabase.storage
-        .from('lead-attachments')
-        .upload(filePath, file);
-
-      if (uploadError) throw uploadError;
-
-      const { data: { publicUrl } } = supabase.storage
-        .from('lead-attachments')
-        .getPublicUrl(filePath);
-
-      let type = 'other';
-      if (file.type.startsWith('image/')) type = 'image';
-      else if (file.type.startsWith('video/')) type = 'video';
-      else if (file.type === 'application/pdf') type = 'pdf';
-
-      await handleSendMessage(undefined, { url: publicUrl, type });
-      // Pequeno delay para garantir que o realtime processe antes de tirar o loading visual
-      setTimeout(() => {
-        setUploading(false);
-        if (fileInputRef.current) fileInputRef.current.value = '';
-        toast({ title: 'Arquivo enviado com sucesso!' });
-      }, 1000);
-    } catch (error: any) {
-      toast({ title: 'Erro no upload', description: error.message, variant: 'destructive' });
-      setUploading(false);
-    }
-  };
-
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center p-12 opacity-40">
         <Loader2 className="w-8 h-8 animate-spin text-gold mb-4" />
-        <p className="text-[10px] font-black uppercase tracking-widest">Sincronizando Conversa...</p>
+        <p className="text-[11px] font-semibold uppercase tracking-wide">Sincronizando Conversa...</p>
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col h-full bg-white/40 backdrop-blur-sm rounded-3xl border border-border/10 overflow-hidden shadow-inner">
+    <div className="flex flex-col h-full bg-white/40 backdrop-blur-sm rounded-xl border border-border/10 overflow-hidden shadow-inner">
       {/* Messages area */}
       <div 
         ref={scrollRef}
@@ -228,10 +183,10 @@ export default function LeadChatContainer({ leadId, chatToken, isAdminView = fal
       >
         {messages.length === 0 && (
           <div className="text-center py-12 flex flex-col items-center opacity-20">
-            <div className="w-16 h-16 rounded-3xl border-2 border-dashed border-gold flex items-center justify-center mb-4">
+            <div className="w-16 h-16 rounded-xl border-2 border-dashed border-gold flex items-center justify-center mb-4">
               <User className="w-8 h-8 text-gold" />
             </div>
-            <p className="text-[10px] font-black uppercase tracking-[0.2em]">Inicie o contato direto</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wide">Inicie o contato direto</p>
           </div>
         )}
         
@@ -246,7 +201,7 @@ export default function LeadChatContainer({ leadId, chatToken, isAdminView = fal
                 : 'bg-white text-foreground rounded-tl-none border border-border/10'
             }`}>
               {!msg.is_from_me && (
-                <span className="block text-[9px] font-black uppercase tracking-widest opacity-50 mb-1.5">
+                <span className="block text-[11px] font-semibold uppercase tracking-wide opacity-50 mb-1.5">
                   {msg.sender_name}
                 </span>
               )}
@@ -271,7 +226,7 @@ export default function LeadChatContainer({ leadId, chatToken, isAdminView = fal
                       {msg.attachment_type === 'pdf' ? <FileText size={20} /> : <Paperclip size={20} />}
                       <div className="flex-1 min-w-0">
                         <p className="text-xs font-bold truncate">Documento anexo</p>
-                        <p className="text-[9px] opacity-60 uppercase font-black">Clique para abrir</p>
+                        <p className="text-[11px] opacity-60 uppercase font-semibold">Clique para abrir</p>
                       </div>
                       <Download size={16} className="shrink-0" />
                     </a>
@@ -280,44 +235,18 @@ export default function LeadChatContainer({ leadId, chatToken, isAdminView = fal
               )}
 
               <div className={`mt-1.5 flex items-center gap-1.5 ${msg.is_from_me ? 'justify-end' : 'justify-start'}`}>
-                <span className="text-[8px] font-bold opacity-60 uppercase">
+                <span className="text-[11px] font-bold opacity-60 uppercase">
                   {formatSafeTime(msg.created_at)}
                 </span>
               </div>
             </div>
           </div>
         ))}
-        {uploading && (
-          <div className="flex flex-col items-end animate-pulse">
-            <div className="bg-gold/10 border border-gold/20 rounded-2xl p-4 flex items-center gap-3">
-              <Loader2 className="w-4 h-4 animate-spin text-gold" />
-              <p className="text-[10px] font-black uppercase tracking-widest text-gold text-right">David Melo Hub<br />Enviando arquivo...</p>
-            </div>
-          </div>
-        )}
       </div>
 
       {/* Input area */}
       <div className="p-4 bg-white/80 border-t border-border/10">
         <form onSubmit={handleSendMessage} className="flex items-center gap-2">
-          <input 
-            type="file" 
-            ref={fileInputRef} 
-            onChange={handleFileUpload} 
-            className="hidden" 
-            accept="image/*,video/*,application/pdf"
-          />
-          <Button 
-            type="button" 
-            variant="ghost" 
-            size="icon" 
-            disabled={uploading || sending}
-            onClick={() => fileInputRef.current?.click()}
-            className="rounded-xl h-11 w-11 text-muted-foreground hover:text-gold hover:bg-gold/10 transition-all shrink-0"
-          >
-            {uploading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Paperclip size={20} />}
-          </Button>
-
           <Input 
             value={newMessage}
             onChange={e => setNewMessage(e.target.value)}
@@ -328,13 +257,13 @@ export default function LeadChatContainer({ leadId, chatToken, isAdminView = fal
 
           <Button 
             type="submit" 
-            disabled={sending || (!newMessage.trim() && !uploading)}
+            disabled={sending || !newMessage.trim()}
             className="rounded-xl h-11 w-11 bg-gradient-gold text-white shadow-gold hover:opacity-90 transition-all shrink-0 p-0"
           >
             <Send size={18} className={sending ? 'animate-pulse' : ''} />
           </Button>
         </form>
-        <p className="text-[8px] text-center mt-3 text-muted-foreground/40 font-black uppercase tracking-[0.2em]">David Melo Produções • Hub de Inspirações</p>
+        <p className="text-[11px] text-center mt-3 text-muted-foreground/40 font-semibold uppercase tracking-wide">David Melo Produções • Hub de Inspirações</p>
       </div>
     </div>
   );

@@ -102,7 +102,7 @@ const EventosPage = () => {
             variant="ghost"
             onClick={() => setViewMode('cards')}
             className={cn(
-              "h-10 px-4 rounded-xl font-black uppercase text-[10px] tracking-widest transition-all",
+              "h-10 px-4 rounded-xl font-semibold uppercase text-[11px] tracking-wide transition-all",
               viewMode === 'cards' ? 'bg-white text-gold shadow-sm border border-gold/10' : 'text-muted-foreground/60 hover:text-gold hover:bg-gold/5'
             )}
           >
@@ -113,7 +113,7 @@ const EventosPage = () => {
             variant="ghost"
             onClick={() => setViewMode('list')}
             className={cn(
-              "h-10 px-4 rounded-xl font-black uppercase text-[10px] tracking-widest transition-all",
+              "h-10 px-4 rounded-xl font-semibold uppercase text-[11px] tracking-wide transition-all",
               viewMode === 'list' ? 'bg-white text-gold shadow-sm border border-gold/10' : 'text-muted-foreground/60 hover:text-gold hover:bg-gold/5'
             )}
           >
@@ -124,19 +124,19 @@ const EventosPage = () => {
 
       {/* Content Area */}
       {isLoading ? (
-        <div className="flex justify-center items-center py-32 bg-white/30 backdrop-blur-md rounded-[40px] border border-border/10 mx-2">
+        <div className="flex justify-center items-center py-32 bg-white/30 backdrop-blur-md rounded-xl border border-border/10 mx-2">
           <div className="flex flex-col items-center gap-4">
             <Loader2 className="w-12 h-12 animate-spin text-gold/40" />
-            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-gold/40">Sincronizando Agenda...</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-gold/40">Sincronizando Agenda...</p>
           </div>
         </div>
       ) : filteredEvents?.length === 0 ? (
-        <div className="mx-2 bg-white/40 backdrop-blur-md rounded-[40px] p-24 border border-border/20 text-center flex flex-col items-center justify-center premium-shadow">
-          <div className="w-20 h-20 rounded-3xl bg-secondary/30 flex items-center justify-center mb-6">
+        <div className="mx-2 bg-white/40 backdrop-blur-md rounded-xl p-24 border border-border/20 text-center flex flex-col items-center justify-center premium-shadow">
+          <div className="w-20 h-20 rounded-xl bg-secondary/30 flex items-center justify-center mb-6">
             <CalendarHeart size={40} className="text-muted-foreground/30" />
           </div>
           <h3 className="text-2xl font-display text-foreground uppercase tracking-tight">Nenhum evento agendado</h3>
-          <p className="text-xs text-muted-foreground/60 mt-2 font-black uppercase tracking-widest max-w-xs leading-relaxed">
+          <p className="text-xs text-muted-foreground/60 mt-2 font-semibold uppercase tracking-wide max-w-xs leading-relaxed">
             {search ? 'Nenhum resultado para sua busca. Tente novos termos.' : 'Sua agenda está livre. Comece a planejar seu próximo grande evento.'}
           </p>
         </div>
@@ -151,16 +151,16 @@ const EventosPage = () => {
           ))}
         </div>
       ) : (
-        <div className="mx-2 bg-white rounded-[32px] border border-border/30 premium-shadow overflow-hidden">
+        <div className="mx-2 bg-white rounded-xl border border-border/30 premium-shadow overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="bg-secondary/20 border-b border-border/10">
-                  <th className="text-left py-6 px-8 text-muted-foreground font-black text-[10px] uppercase tracking-[0.3em]">Descrição do Evento</th>
-                  <th className="text-left py-6 px-8 text-muted-foreground font-black text-[10px] uppercase tracking-[0.3em]">Tipo / Categoria</th>
-                  <th className="text-left py-6 px-8 text-muted-foreground font-black text-[10px] uppercase tracking-[0.3em]">Cliente Vinculado</th>
-                  <th className="text-left py-6 px-8 text-muted-foreground font-black text-[10px] uppercase tracking-[0.3em]">Cronograma</th>
-                  <th className="text-right py-6 px-8 text-muted-foreground font-black text-[10px] uppercase tracking-[0.3em]">Gestão</th>
+                  <th className="text-left py-6 px-8 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Descrição do Evento</th>
+                  <th className="text-left py-6 px-8 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Tipo / Categoria</th>
+                  <th className="text-left py-6 px-8 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Cliente Vinculado</th>
+                  <th className="text-left py-6 px-8 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Cronograma</th>
+                  <th className="text-right py-6 px-8 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Gestão</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/5">
@@ -170,13 +170,13 @@ const EventosPage = () => {
                       <p className="font-bold text-foreground text-base tracking-tight uppercase group-hover:text-gold transition-colors">{evt.title}</p>
                     </td>
                     <td className="py-6 px-8">
-                      <span className="px-3 py-1 rounded-full bg-secondary/50 border border-border/10 text-[9px] font-black uppercase tracking-widest text-muted-foreground/70">
+                      <span className="px-3 py-1 rounded-full bg-secondary/50 border border-border/10 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/70">
                         {evt.event_type || 'Social'}
                       </span>
                     </td>
                     <td className="py-6 px-8">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-lg bg-gold/5 flex items-center justify-center text-gold text-[10px] font-black border border-gold/10">
+                        <div className="w-8 h-8 rounded-lg bg-gold/5 flex items-center justify-center text-gold text-[11px] font-semibold border border-gold/10">
                           {evt.clients ? evt.clients.first_name[0] : (evt.leads?.title[0] || 'E')}
                         </div>
                         <span className="text-xs font-bold text-foreground/80 tracking-wide">
@@ -186,10 +186,10 @@ const EventosPage = () => {
                     </td>
                     <td className="py-6 px-8">
                       <div className="space-y-1">
-                        <p className="text-xs font-bold text-foreground tracking-widest uppercase">
+                        <p className="text-xs font-bold text-foreground tracking-wide uppercase">
                           {evt.event_date ? formatEventDate(evt.event_date) : '—'}
                         </p>
-                        {evt.event_time && <p className="text-[9px] text-muted-foreground/50 font-black uppercase tracking-[0.2em]">{evt.event_time.substring(0, 5)}h</p>}
+                        {evt.event_time && <p className="text-[11px] text-muted-foreground/50 font-semibold uppercase tracking-wide">{evt.event_time.substring(0, 5)}h</p>}
                       </div>
                     </td>
                     <td className="py-6 px-8">
@@ -198,7 +198,7 @@ const EventosPage = () => {
                           variant="ghost" 
                           size="sm" 
                           onClick={() => { setEditingEvent(evt as any); setDialogOpen(true); }} 
-                          className="h-9 px-4 text-[10px] font-black uppercase tracking-widest text-gold hover:bg-gold/10 rounded-xl"
+                          className="h-9 px-4 text-[11px] font-semibold uppercase tracking-wide text-gold hover:bg-gold/10 rounded-xl"
                         >
                           Configurar
                         </Button>

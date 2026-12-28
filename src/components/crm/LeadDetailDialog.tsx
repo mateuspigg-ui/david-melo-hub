@@ -311,11 +311,11 @@ export default function LeadDetailDialog({ lead, onClose, onOpenLeadCard, onEdit
         description: (
           <div className="space-y-1.5">
             <p>
-              <span className="font-black uppercase tracking-wide text-[10px] text-foreground/60">Responsável</span>
+              <span className="font-semibold uppercase tracking-wide text-[11px] text-foreground/60">Responsável</span>
               <span className="block font-bold text-foreground">{assigneeName}</span>
             </p>
             <p>
-              <span className="font-black uppercase tracking-wide text-[10px] text-foreground/60">Cliente</span>
+              <span className="font-semibold uppercase tracking-wide text-[11px] text-foreground/60">Cliente</span>
               <span className="block font-bold text-foreground">{targetClientName}</span>
             </p>
           </div>
@@ -532,14 +532,13 @@ export default function LeadDetailDialog({ lead, onClose, onOpenLeadCard, onEdit
 
   return (
     <Dialog open={!!lead} onOpenChange={() => onClose()}>
-      <DialogContent className="max-w-2xl h-[92vh] flex flex-col p-0 rounded-[28px] shadow-[0_25px_50px_-12px_rgba(218,165,32,0.15)] border-border/40 bg-background overflow-hidden font-body">
+      <DialogContent className="max-w-2xl h-[92vh] flex flex-col p-0 rounded-xl shadow-[0_25px_50px_-12px_rgba(218,165,32,0.15)] border-border/40 bg-background overflow-hidden font-body">
         {/* Header - Fixed */}
         <div className="bg-gradient-gold p-5 md:p-6 text-white flex-none relative">
-          <div className="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-full -mr-12 -mt-12 blur-3xl opacity-50" />
           <DialogHeader>
             <div className="flex items-start justify-between">
               <div className="relative z-10">
-                <p className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.2em] md:tracking-[0.25em] text-white/70 mb-1.5">Dossiê da Oportunidade</p>
+                <p className="text-[11px] md:text-[11px] font-semibold uppercase tracking-wide md:tracking-wide text-white/70 mb-1.5">Dossiê da Oportunidade</p>
                 <DialogTitle className="text-2xl md:text-3xl font-display text-white tracking-tight leading-none mb-1">{lead.title}</DialogTitle>
                 {displayName && <p className="text-base md:text-lg font-bold text-white/90 mt-1 capitalize tracking-tight">{displayName}</p>}
                 {lead.phone && (
@@ -554,23 +553,23 @@ export default function LeadDetailDialog({ lead, onClose, onOpenLeadCard, onEdit
 
           <div className="flex items-center gap-2 mt-6 flex-wrap relative z-10">
             {stageInfo && (
-              <Badge className="bg-white/20 text-white border-white/30 font-black uppercase text-[9px] tracking-widest px-4 py-1.5 rounded-full">
+              <Badge className="bg-white/20 text-white border-white/30 font-semibold uppercase text-[11px] tracking-wide px-4 py-1.5 rounded-full">
                 {stageInfo.label}
               </Badge>
             )}
             {eventTypeLabel && (
-              <Badge className="bg-black/20 text-white border-none font-black uppercase text-[9px] tracking-widest px-4 py-1.5 rounded-full">
+              <Badge className="bg-black/20 text-white border-none font-semibold uppercase text-[11px] tracking-wide px-4 py-1.5 rounded-full">
                 {eventTypeLabel}
               </Badge>
             )}
             {/* Alertas de prazo no header */}
             {overdueTasks.length > 0 && (
-              <Badge className="bg-red-500/90 text-white border-none font-black uppercase text-[9px] tracking-widest px-4 py-1.5 rounded-full animate-pulse">
+              <Badge className="bg-red-500/90 text-white border-none font-semibold uppercase text-[11px] tracking-wide px-4 py-1.5 rounded-full animate-pulse">
                 ⚠ {overdueTasks.length} tarefa{overdueTasks.length > 1 ? 's' : ''} em atraso
               </Badge>
             )}
             {todayTasks.length > 0 && overdueTasks.length === 0 && (
-              <Badge className="bg-orange-400/90 text-white border-none font-black uppercase text-[9px] tracking-widest px-4 py-1.5 rounded-full">
+              <Badge className="bg-orange-400/90 text-white border-none font-semibold uppercase text-[11px] tracking-wide px-4 py-1.5 rounded-full">
                 🔔 {todayTasks.length} tarefa{todayTasks.length > 1 ? 's' : ''} vence hoje
               </Badge>
             )}
@@ -581,10 +580,10 @@ export default function LeadDetailDialog({ lead, onClose, onOpenLeadCard, onEdit
         <Tabs defaultValue="detalhes" className="flex-1 flex flex-col min-h-0 bg-white/50 backdrop-blur-sm">
           <div className="px-4 md:px-6 pt-3 md:pt-4 border-b border-border/20 bg-white/60 sticky top-0 z-10">
             <TabsList className="bg-secondary/40 rounded-xl">
-              <TabsTrigger value="detalhes" className="rounded-lg font-black uppercase text-[10px] tracking-widest data-[state=active]:bg-white data-[state=active]:text-gold">
+              <TabsTrigger value="detalhes" className="rounded-lg font-semibold uppercase text-[11px] tracking-wide data-[state=active]:bg-white data-[state=active]:text-gold">
                 Detalhes
               </TabsTrigger>
-              <TabsTrigger value="chat" className="rounded-lg font-black uppercase text-[10px] tracking-widest data-[state=active]:bg-white data-[state=active]:text-gold">
+              <TabsTrigger value="chat" className="rounded-lg font-semibold uppercase text-[11px] tracking-wide data-[state=active]:bg-white data-[state=active]:text-gold">
                 <MessageCircle className="w-3.5 h-3.5 mr-1.5" /> Chat com cliente
               </TabsTrigger>
             </TabsList>
@@ -613,7 +612,7 @@ export default function LeadDetailDialog({ lead, onClose, onOpenLeadCard, onEdit
 
             <div className="space-y-4">
               {lead.total_budget && (
-                <div className="flex items-center gap-4 text-sm font-black text-gold">
+                <div className="flex items-center gap-4 text-sm font-semibold text-gold">
                   <div className="w-10 h-10 rounded-xl bg-gold/10 flex items-center justify-center shadow-sm">
                     <DollarSign className="w-5 h-5" />
                   </div>
@@ -640,7 +639,7 @@ export default function LeadDetailDialog({ lead, onClose, onOpenLeadCard, onEdit
 
           {lead.notes && (
             <div className="space-y-3">
-              <h4 className="text-[10px] font-black text-gold/80 uppercase tracking-[0.25em] ml-1">Resumo comercial</h4>
+              <h4 className="text-[11px] font-semibold text-gold/80 uppercase tracking-wide ml-1">Resumo comercial</h4>
               <div className="p-5 bg-white rounded-2xl border border-border/10 shadow-sm italic">
                 <p className="text-sm text-foreground/80 leading-relaxed font-medium whitespace-pre-wrap">"{lead.notes}"</p>
               </div>
@@ -649,8 +648,8 @@ export default function LeadDetailDialog({ lead, onClose, onOpenLeadCard, onEdit
 
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h4 className="text-[10px] font-black text-gold/80 uppercase tracking-[0.25em] ml-1">Arquivos do cliente</h4>
-              <label className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-gold/30 bg-gold/5 text-gold text-[10px] font-black uppercase tracking-widest cursor-pointer hover:bg-gold/10 transition">
+              <h4 className="text-[11px] font-semibold text-gold/80 uppercase tracking-wide ml-1">Arquivos do cliente</h4>
+              <label className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-gold/30 bg-gold/5 text-gold text-[11px] font-semibold uppercase tracking-wide cursor-pointer hover:bg-gold/10 transition">
                 <Upload className="w-3.5 h-3.5" />
                 {uploadFilesMutation.isPending ? 'Enviando...' : 'Enviar arquivos'}
                 <input
@@ -687,7 +686,7 @@ export default function LeadDetailDialog({ lead, onClose, onOpenLeadCard, onEdit
                       <div className="p-2.5 flex items-center justify-between gap-2">
                         <div className="min-w-0">
                           <p className="text-[11px] font-bold text-foreground truncate">{file.file_name}</p>
-                          <p className="text-[10px] text-muted-foreground">{formatFileSize(file.file_size)}</p>
+                          <p className="text-[11px] text-muted-foreground">{formatFileSize(file.file_size)}</p>
                         </div>
                         <button
                           type="button"
@@ -714,11 +713,11 @@ export default function LeadDetailDialog({ lead, onClose, onOpenLeadCard, onEdit
                         </div>
                         <div className="min-w-0">
                           <p className="text-xs font-bold text-foreground truncate">{file.file_name}</p>
-                          <p className="text-[10px] text-muted-foreground">{formatFileSize(file.file_size)}</p>
+                          <p className="text-[11px] text-muted-foreground">{formatFileSize(file.file_size)}</p>
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
-                        <a href={file.file_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-widest text-gold hover:text-gold-dark">
+                        <a href={file.file_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-gold hover:text-gold-dark">
                           <ExternalLink className="w-3.5 h-3.5" /> Abrir
                         </a>
                         <button
@@ -741,27 +740,27 @@ export default function LeadDetailDialog({ lead, onClose, onOpenLeadCard, onEdit
           </div>
 
           {/* Tarefas */}
-          <div className="space-y-5 bg-secondary/10 p-6 rounded-[28px] border border-border/10 shadow-inner">
-            <h4 className="text-[10px] font-black text-foreground/40 uppercase tracking-[0.25em] flex items-center justify-between ml-1">
+          <div className="space-y-5 bg-secondary/10 p-6 rounded-xl border border-border/10 shadow-inner">
+            <h4 className="text-[11px] font-semibold text-foreground/40 uppercase tracking-wide flex items-center justify-between ml-1">
               Plano de Ação / Tarefas
               <div className="flex items-center gap-2">
                 {overdueTasks.length > 0 && (
-                  <span className="flex items-center gap-1 text-red-500 text-[9px] font-black">
+                  <span className="flex items-center gap-1 text-red-500 text-[11px] font-semibold">
                     <AlertTriangle className="w-3 h-3" /> {overdueTasks.length} em atraso
                   </span>
                 )}
-                <Badge variant="secondary" className="bg-foreground/5 text-foreground/60 rounded-full font-black text-[9px]">{tasks.length}</Badge>
+                <Badge variant="secondary" className="bg-foreground/5 text-foreground/60 rounded-full font-semibold text-[11px]">{tasks.length}</Badge>
               </div>
             </h4>
 
             <div className="space-y-3 max-h-[250px] overflow-y-auto no-scrollbar">
               {isLeadTasksUnavailable && (
                 <div className="rounded-xl border border-destructive/30 bg-destructive/[0.06] p-4">
-                  <p className="text-[10px] font-black uppercase tracking-widest text-destructive">Tarefas indisponíveis</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-destructive">Tarefas indisponíveis</p>
                   <p className="text-xs text-destructive/80 mt-1 font-medium">A tabela `lead_tasks` não foi encontrada no banco. Rode as migrations do Supabase para habilitar este recurso.</p>
                 </div>
               )}
-              {tasks.length === 0 && <p className="text-center py-6 text-[10px] font-bold text-muted-foreground/40 uppercase tracking-widest italic">Nenhuma tarefa agendada</p>}
+              {tasks.length === 0 && <p className="text-center py-6 text-[11px] font-bold text-muted-foreground/40 uppercase tracking-wide italic">Nenhuma tarefa agendada</p>}
               {tasks.map(task => {
                 const dueStatus = getTaskDueStatus(task);
                 return (
@@ -786,7 +785,7 @@ export default function LeadDetailDialog({ lead, onClose, onOpenLeadCard, onEdit
                         {task.title}
                       </span>
                       {task.due_date && parseValidDate(task.due_date) && (
-                        <span className={`text-[9px] font-black uppercase tracking-widest flex items-center gap-1 mt-1 ${
+                        <span className={`text-[11px] font-semibold uppercase tracking-wide flex items-center gap-1 mt-1 ${
                           dueStatus === 'overdue' ? 'text-red-500' :
                           dueStatus === 'today' ? 'text-orange-500' :
                           'text-muted-foreground/40'
@@ -797,7 +796,7 @@ export default function LeadDetailDialog({ lead, onClose, onOpenLeadCard, onEdit
                         </span>
                       )}
                       {task.assignee?.full_name && (
-                        <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/50 mt-1 block">
+                        <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/50 mt-1 block">
                           Responsavel: {task.assignee.full_name}
                         </span>
                       )}
@@ -849,7 +848,7 @@ export default function LeadDetailDialog({ lead, onClose, onOpenLeadCard, onEdit
               />
               <div className="flex gap-2 items-center">
                 <div className="flex-1 space-y-1">
-                  <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/50 ml-1">Prazo da tarefa (opcional)</label>
+                  <label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/50 ml-1">Prazo da tarefa (opcional)</label>
                   <Input
                     type="date"
                     value={newTaskDueDate}
@@ -858,7 +857,7 @@ export default function LeadDetailDialog({ lead, onClose, onOpenLeadCard, onEdit
                   />
                 </div>
                 <div className="flex-1 space-y-1">
-                  <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/50 ml-1">Responsavel</label>
+                  <label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/50 ml-1">Responsavel</label>
                   <select
                     value={registeredTeamMembers.some((member) => member.id === newTaskAssignee) ? newTaskAssignee : ''}
                     onChange={(e) => setNewTaskAssignee(e.target.value)}
@@ -873,7 +872,7 @@ export default function LeadDetailDialog({ lead, onClose, onOpenLeadCard, onEdit
                   </select>
                 </div>
                 <div className="w-32 space-y-1">
-                  <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/50 ml-1">Horário</label>
+                  <label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/50 ml-1">Horário</label>
                   <Input
                     type="time"
                     value={newTaskDueTime}
@@ -884,7 +883,7 @@ export default function LeadDetailDialog({ lead, onClose, onOpenLeadCard, onEdit
                 <Button
                   type="submit"
                   disabled={addTaskMutation.isPending}
-                  className="h-10 shrink-0 bg-gradient-gold text-white hover:opacity-90 rounded-xl shadow-gold self-end font-black uppercase text-[10px] tracking-widest px-4"
+                  className="h-10 shrink-0 bg-gradient-gold text-white hover:opacity-90 rounded-xl shadow-gold self-end font-semibold uppercase text-[11px] tracking-wide px-4"
                 >
                   {addTaskMutation.isPending ? <Loader2 className="w-4 h-4 mr-1.5 animate-spin" /> : <CheckCircle2 className="w-4 h-4 mr-1.5" />} OK
                 </Button>
@@ -964,18 +963,18 @@ export default function LeadDetailDialog({ lead, onClose, onOpenLeadCard, onEdit
         <div className="p-4 md:p-5 bg-white border-t border-border/10 flex-none flex flex-wrap justify-end items-center gap-2 md:gap-3">
           <AlertDialog>
             <AlertDialogTrigger asChild>
-              <Button variant="ghost" size="sm" className="h-10 px-4 text-destructive/40 hover:text-white hover:bg-destructive font-black uppercase text-[10px] tracking-widest rounded-xl transition-all">
+              <Button variant="ghost" size="sm" className="h-10 px-4 text-destructive/40 hover:text-white hover:bg-destructive font-semibold uppercase text-[11px] tracking-wide rounded-xl transition-all">
                 <Trash2 className="w-4 h-4 mr-2" /> Excluir Oportunidade
               </Button>
             </AlertDialogTrigger>
-            <AlertDialogContent className="rounded-[32px] border-destructive/20 shadow-2xl p-8">
+            <AlertDialogContent className="rounded-xl border-destructive/20 shadow-2xl p-8">
               <AlertDialogHeader>
                 <AlertDialogTitle className="font-display text-2xl">Confirmar Exclusão?</AlertDialogTitle>
                 <AlertDialogDescription className="text-muted-foreground font-medium">Esta ação é definitiva. Todos os dados históricos e tarefas deste lead serão removidos permanentemente.</AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter className="mt-8 gap-3">
-                <AlertDialogCancel className="rounded-xl h-12 font-black uppercase text-[10px] tracking-widest border-none hover:bg-secondary">Voltar</AlertDialogCancel>
-                <AlertDialogAction onClick={() => deleteLeadMutation.mutate()} className="bg-destructive hover:bg-destructive/90 rounded-xl h-12 px-8 font-black uppercase text-[10px] tracking-widest text-white border-none">
+                <AlertDialogCancel className="rounded-xl h-12 font-semibold uppercase text-[11px] tracking-wide border-none hover:bg-secondary">Voltar</AlertDialogCancel>
+                <AlertDialogAction onClick={() => deleteLeadMutation.mutate()} className="bg-destructive hover:bg-destructive/90 rounded-xl h-12 px-8 font-semibold uppercase text-[11px] tracking-wide text-white border-none">
                   Sim, Excluir Registro
                 </AlertDialogAction>
               </AlertDialogFooter>
@@ -987,13 +986,13 @@ export default function LeadDetailDialog({ lead, onClose, onOpenLeadCard, onEdit
               variant="outline"
               onClick={() => createClientFromLeadMutation.mutate()}
               disabled={createClientFromLeadMutation.isPending}
-              className="h-10 px-4 border-emerald-300 text-emerald-700 hover:bg-emerald-600 hover:text-white font-black uppercase text-[10px] tracking-widest rounded-xl"
+              className="h-10 px-4 border-emerald-300 text-emerald-700 hover:bg-emerald-600 hover:text-white font-semibold uppercase text-[11px] tracking-wide rounded-xl"
             >
               {createClientFromLeadMutation.isPending ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <UserPlus className="w-4 h-4 mr-2" />}
               Cadastrar Cliente
             </Button>
           )}
-          <Button size="sm" onClick={() => onEdit(lead)} className="bg-gradient-gold hover:opacity-90 text-white font-black px-5 md:px-8 rounded-xl shadow-gold uppercase text-[10px] md:text-[11px] tracking-[0.12em] md:tracking-[0.2em] h-10 transition-all">
+          <Button size="sm" onClick={() => onEdit(lead)} className="bg-gradient-gold hover:opacity-90 text-white font-semibold px-5 md:px-8 rounded-xl shadow-gold uppercase text-[11px] md:text-[11px] tracking-wide md:tracking-wide h-10 transition-all">
             <Edit className="w-4 h-4 mr-2" /> Editar Dados
           </Button>
         </div>

@@ -338,7 +338,7 @@ const Dashboard = () => {
     return (
       <div className="h-[80vh] flex flex-col items-center justify-center gap-6">
         <Loader2 className="w-12 h-12 text-gold animate-spin" />
-        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-gold animate-pulse">Sincronizando Ecossistema David Melo...</p>
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-gold animate-pulse">Sincronizando Ecossistema David Melo...</p>
       </div>
     );
   }
@@ -480,7 +480,7 @@ const Dashboard = () => {
         </div>
         <div className="bg-white/50 backdrop-blur-sm border border-border/50 rounded-2xl px-6 py-3 premium-shadow flex items-center gap-6">
           <div className="text-right">
-            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest leading-none mb-1">Status do Sistema</p>
+            <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wide leading-none mb-1">Status do Sistema</p>
             <div className="flex items-center justify-end gap-2">
               <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
               <span className="text-[11px] font-bold text-emerald-700 uppercase">Sincronizado</span>
@@ -488,8 +488,8 @@ const Dashboard = () => {
           </div>
           <div className="h-8 w-px bg-border/40" />
           <div className="text-right">
-            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest leading-none mb-1">Última Atualização</p>
-            <p className="text-xs font-black text-foreground">{new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })}</p>
+            <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wide leading-none mb-1">Última Atualização</p>
+            <p className="text-xs font-semibold text-foreground">{new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })}</p>
           </div>
         </div>
       </div>
@@ -502,7 +502,7 @@ const Dashboard = () => {
           const displayValue = restricted ? maskMonetary(kpi.value) : kpi.value;
           return (
             <div key={kpi.label} className={cn(
-              'group relative overflow-hidden rounded-[32px] border p-8 transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl bg-white bg-gradient-to-br',
+              'group relative overflow-hidden rounded-xl border p-8 transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl bg-white bg-gradient-to-br',
               kpi.cardClass
             )}>
               <div className="absolute -right-4 -top-4 h-32 w-32 rounded-full bg-white/40 blur-2xl group-hover:bg-white/60 transition-all duration-700" />
@@ -513,8 +513,8 @@ const Dashboard = () => {
                     <Icon size={24} />
                   </div>
                   <div className="text-right">
-                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-foreground/40">{kpi.label}</p>
-                    {restricted && <span className="text-[8px] font-black uppercase tracking-widest bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">Restrito</span>}
+                    <p className="text-[11px] font-semibold uppercase tracking-wide text-foreground/40">{kpi.label}</p>
+                    {restricted && <span className="text-[11px] font-semibold uppercase tracking-wide bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">Restrito</span>}
                   </div>
                 </div>
 
@@ -524,7 +524,7 @@ const Dashboard = () => {
                   </p>
                   <div className="mt-4 flex items-center gap-2">
                     <div className="h-px flex-1 bg-foreground/10" />
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-foreground/50 whitespace-nowrap">{kpi.subValue}</p>
+                    <p className="text-[11px] font-bold uppercase tracking-wide text-foreground/50 whitespace-nowrap">{kpi.subValue}</p>
                   </div>
                 </div>
               </div>
@@ -534,18 +534,18 @@ const Dashboard = () => {
       </div>
 
       <div className="px-2">
-        <div className="bg-white rounded-[28px] border border-border/40 premium-shadow p-6 md:p-7 flex flex-col md:flex-row md:items-end md:justify-between gap-5">
+        <div className="bg-white rounded-xl border border-border/40 premium-shadow p-6 md:p-7 flex flex-col md:flex-row md:items-end md:justify-between gap-5">
           <div>
-            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/70">Contratos Fechados por Ano</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/70">Contratos Fechados por Ano</p>
             <p className={cn('text-3xl md:text-4xl font-display tracking-tight mt-2', !isAdmin && 'blur-sm select-none')}>
               {isAdmin ? formatCurrency(contractsYearSummary.total) : 'R$ ••••••••'}
             </p>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-foreground/50 mt-2">
+            <p className="text-[11px] font-bold uppercase tracking-wide text-foreground/50 mt-2">
               {contractsYearSummary.count} contrato{contractsYearSummary.count === 1 ? '' : 's'} no ano selecionado
             </p>
           </div>
           <div className="space-y-1 min-w-[180px]">
-            <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Ano dos contratos</p>
+            <p className="text-[11px] uppercase tracking-wide text-muted-foreground font-bold">Ano dos contratos</p>
             <select
               value={contractsYearFilter}
               onChange={(e) => setContractsYearFilter(e.target.value)}
@@ -565,14 +565,14 @@ const Dashboard = () => {
 
       {/* Main Stats Grid */}
       <div className="px-2">
-        <div className="bg-white rounded-[30px] border border-border/40 premium-shadow overflow-hidden">
+        <div className="bg-white rounded-xl border border-border/40 premium-shadow overflow-hidden">
           <div className="p-6 md:p-7 border-b border-border/20 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
             <div>
               <h3 className="text-2xl font-display uppercase tracking-tight">Clientes com Vencimento na Data</h3>
-              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/70 mt-1">Cliente, evento e valor pendente do dia</p>
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/70 mt-1">Cliente, evento e valor pendente do dia</p>
             </div>
             <div className="space-y-1">
-              <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Data de vencimento</p>
+              <p className="text-[11px] uppercase tracking-wide text-muted-foreground font-bold">Data de vencimento</p>
               <input
                 type="date"
                 value={dueDateFilter}
@@ -600,7 +600,7 @@ const Dashboard = () => {
                       <p className="text-xs text-muted-foreground">{row.eventTitle}</p>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="text-[10px] uppercase tracking-widest px-2 py-1 rounded-full bg-gold/10 text-gold font-black">{row.kind}</span>
+                      <span className="text-[11px] uppercase tracking-wide px-2 py-1 rounded-full bg-gold/10 text-gold font-semibold">{row.kind}</span>
                       <p className="text-lg font-display">{isAdmin ? formatCurrency(row.amount) : 'R$ ••••••••'}</p>
                     </div>
                   </div>
@@ -616,32 +616,32 @@ const Dashboard = () => {
         <div className="xl:col-span-1 grid grid-cols-1 sm:grid-cols-2 gap-4">
           {essentialIndicators.map((indicator, idx) => (
             <div key={indicator.title} className={cn(
-              'rounded-[24px] border p-6 transition-all duration-300 hover:shadow-lg bg-white relative overflow-hidden group border-l-4',
+              'rounded-xl border p-6 transition-all duration-300 hover:shadow-lg bg-white relative overflow-hidden group border-l-4',
               indicator.tone
             )}>
               <div className="relative z-10">
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-[9px] font-black uppercase tracking-widest px-2 py-1 rounded-lg bg-secondary/50 text-foreground/60 border border-border/20">
+                  <span className="text-[11px] font-semibold uppercase tracking-wide px-2 py-1 rounded-lg bg-secondary/50 text-foreground/60 border border-border/20">
                     {indicator.badge}
                   </span>
                 </div>
                 <p className={cn('text-2xl font-display text-foreground mb-1 select-none', indicator.valueClass)}>{indicator.value}</p>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-foreground/40 leading-tight">{indicator.title}</p>
+                <p className="text-[11px] font-bold uppercase tracking-wide text-foreground/40 leading-tight">{indicator.title}</p>
               </div>
             </div>
           ))}
         </div>
 
         {/* Pipeline Chart Bento */}
-        <div className="xl:col-span-2 bg-white rounded-[32px] border p-8 premium-shadow relative overflow-hidden flex flex-col">
+        <div className="xl:col-span-2 bg-white rounded-xl border p-8 premium-shadow relative overflow-hidden flex flex-col">
           <div className="flex items-center justify-between mb-8">
             <div>
               <h3 className="text-xl font-display text-foreground uppercase tracking-tight">Fluxo de Conversão CRM</h3>
-              <p className="text-[10px] text-muted-foreground font-black uppercase tracking-widest mt-1 opacity-60">Status atual das oportunidades</p>
+              <p className="text-[11px] text-muted-foreground font-semibold uppercase tracking-wide mt-1 opacity-60">Status atual das oportunidades</p>
             </div>
             <div className="flex items-center gap-2 bg-emerald-50 border border-emerald-100 px-4 py-2 rounded-2xl">
               <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-[11px] font-black text-emerald-800 uppercase tracking-widest">{conversionRate.toFixed(1)}% Taxa de Sucesso</span>
+              <span className="text-[11px] font-semibold text-emerald-800 uppercase tracking-wide">{conversionRate.toFixed(1)}% Taxa de Sucesso</span>
             </div>
           </div>
           
@@ -671,9 +671,9 @@ const Dashboard = () => {
                 </PieChart>
               </ResponsiveContainer>
               <div className="absolute flex flex-col items-center justify-center pointer-events-none">
-                <span className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mb-1">Pipeline Total</span>
+                <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wide mb-1">Pipeline Total</span>
                 <span className="text-5xl font-display text-foreground leading-none">{pipelineTotal}</span>
-                <span className="text-[9px] font-bold text-gold uppercase tracking-widest mt-2">Ativos</span>
+                <span className="text-[11px] font-bold text-gold uppercase tracking-wide mt-2">Ativos</span>
               </div>
             </div>
 
@@ -686,11 +686,11 @@ const Dashboard = () => {
                   <div key={entry.name} className="flex items-center justify-between p-3 rounded-2xl bg-secondary/30 hover:bg-secondary/50 transition-colors border border-transparent hover:border-border/50">
                     <div className="flex items-center gap-3">
                       <div className="w-3 h-3 rounded-full shadow-sm" style={{ backgroundColor: color }} />
-                      <span className="text-[11px] font-black text-foreground uppercase tracking-wider">{entry.name}</span>
+                      <span className="text-[11px] font-semibold text-foreground uppercase tracking-wider">{entry.name}</span>
                     </div>
                     <div className="text-right">
                       <span className="text-sm font-display text-foreground mr-3">{entry.value}</span>
-                      <span className="text-[10px] font-bold text-muted-foreground/60">{pct}%</span>
+                      <span className="text-[11px] font-bold text-muted-foreground/60">{pct}%</span>
                     </div>
                   </div>
                 );
@@ -703,20 +703,20 @@ const Dashboard = () => {
       {/* Big Charts Section */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 px-2">
         {/* Cashflow Chart */}
-        <div className="bg-white rounded-[32px] border p-8 md:p-10 premium-shadow relative overflow-hidden group">
+        <div className="bg-white rounded-xl border p-8 md:p-10 premium-shadow relative overflow-hidden group">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-10 gap-4">
             <div>
               <h3 className="text-2xl font-display text-foreground uppercase tracking-tight">Fluxo de Caixa Mensal</h3>
-              <p className="text-[10px] text-muted-foreground font-black uppercase tracking-widest mt-1 opacity-60">Visão consolidada do ano vigente</p>
+              <p className="text-[11px] text-muted-foreground font-semibold uppercase tracking-wide mt-1 opacity-60">Visão consolidada do ano vigente</p>
             </div>
             <div className="flex gap-4 p-2 bg-secondary/30 rounded-2xl">
               <div className="flex items-center gap-2 px-3 py-1 bg-white rounded-xl shadow-sm">
                 <div className="w-2.5 h-2.5 rounded-full bg-gold" />
-                <span className="text-[10px] font-black uppercase text-foreground">Receitas</span>
+                <span className="text-[11px] font-semibold uppercase text-foreground">Receitas</span>
               </div>
               <div className="flex items-center gap-2 px-3 py-1">
                 <div className="w-2.5 h-2.5 rounded-full bg-rose-400" />
-                <span className="text-[10px] font-black uppercase text-muted-foreground">Despesas</span>
+                <span className="text-[11px] font-semibold uppercase text-muted-foreground">Despesas</span>
               </div>
             </div>
           </div>
@@ -743,7 +743,7 @@ const Dashboard = () => {
                     if (active && payload && payload.length) {
                       return (
                         <div className="bg-white/95 backdrop-blur-md border border-border/50 p-4 rounded-2xl shadow-2xl space-y-2">
-                          <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">{label}</p>
+                          <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-1">{label}</p>
                           <div className="space-y-1">
                             <p className="text-sm font-display text-emerald-600 flex justify-between gap-4">
                               <span>Receita:</span>
@@ -768,14 +768,14 @@ const Dashboard = () => {
         </div>
 
         {/* Quarterly Performance Chart */}
-        <div className="bg-white rounded-[32px] border p-8 md:p-10 premium-shadow relative overflow-hidden group">
+        <div className="bg-white rounded-xl border p-8 md:p-10 premium-shadow relative overflow-hidden group">
           <div className="flex items-center justify-between mb-10">
             <div>
               <h3 className="text-2xl font-display text-foreground uppercase tracking-tight">Performance Trimestral</h3>
-              <p className="text-[10px] text-muted-foreground font-black uppercase tracking-widest mt-1 opacity-60">Volume de receitas por período</p>
+              <p className="text-[11px] text-muted-foreground font-semibold uppercase tracking-wide mt-1 opacity-60">Volume de receitas por período</p>
             </div>
-            <div className="bg-amber-50 border border-amber-100 p-4 rounded-[24px]">
-              <p className="text-[9px] font-black uppercase tracking-widest text-amber-700 mb-1">Recorde Mensal</p>
+            <div className="bg-amber-50 border border-amber-100 p-4 rounded-xl">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-amber-700 mb-1">Recorde Mensal</p>
               <p className="text-xl font-display text-amber-900 select-none leading-none">{maskCurrency(bestProfit)}</p>
             </div>
           </div>
@@ -812,20 +812,20 @@ const Dashboard = () => {
 
       {/* DRE Table Bento */}
       <div className="px-2">
-        <div className="bg-white rounded-[32px] border border-border/60 overflow-hidden premium-shadow">
+        <div className="bg-white rounded-xl border border-border/60 overflow-hidden premium-shadow">
           <div className="p-8 md:p-10 border-b border-border/40 bg-gradient-to-r from-white via-white to-secondary/20">
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
               <div className="space-y-2">
                 <h3 className="text-3xl font-display text-foreground uppercase tracking-tighter">Demonstrativo de Resultado (DRE)</h3>
-                <p className="text-[11px] text-muted-foreground font-black uppercase tracking-[0.3em] opacity-60">Análise granular de performance financeira mensal</p>
+                <p className="text-[11px] text-muted-foreground font-semibold uppercase tracking-wide opacity-60">Análise granular de performance financeira mensal</p>
               </div>
               <div className="flex flex-wrap gap-4">
-                <div className="bg-emerald-50 border border-emerald-100 p-5 rounded-[24px] min-w-[140px]">
-                  <p className="text-[9px] font-black uppercase tracking-widest text-emerald-700 mb-2">Saúde da Operação</p>
+                <div className="bg-emerald-50 border border-emerald-100 p-5 rounded-xl min-w-[140px]">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-emerald-700 mb-2">Saúde da Operação</p>
                   <p className="text-2xl font-display text-emerald-900">{profitableMonths}<span className="text-sm opacity-40 ml-1">/12 meses</span></p>
                 </div>
-                <div className="bg-indigo-50 border border-indigo-100 p-5 rounded-[24px] min-w-[140px]">
-                  <p className="text-[9px] font-black uppercase tracking-widest text-indigo-700 mb-2">Margem Média</p>
+                <div className="bg-indigo-50 border border-indigo-100 p-5 rounded-xl min-w-[140px]">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-indigo-700 mb-2">Margem Média</p>
                   <p className="text-2xl font-display text-indigo-900">{annualMargin.toFixed(1)}%</p>
                 </div>
               </div>
@@ -835,7 +835,7 @@ const Dashboard = () => {
           <div className="p-6 md:p-10 overflow-x-auto">
             <table className="w-full min-w-[1000px]">
               <thead>
-                <tr className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60 border-b border-border/40">
+                <tr className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/60 border-b border-border/40">
                   <th className="text-left pb-6 px-4">Período</th>
                   <th className="text-left pb-6 px-4">Eventos</th>
                   <th className="text-left pb-6 px-4">Receita Bruta</th>
@@ -849,11 +849,11 @@ const Dashboard = () => {
                 {dreRows.map((row) => (
                   <tr key={row.month} className="group hover:bg-secondary/40 transition-all duration-300">
                     <td className="py-6 px-4">
-                      <span className="text-[11px] font-black uppercase tracking-[0.15em] text-foreground group-hover:text-gold transition-colors">{row.month}</span>
+                      <span className="text-[11px] font-semibold uppercase tracking-wide text-foreground group-hover:text-gold transition-colors">{row.month}</span>
                     </td>
                     <td className="py-6 px-4">
                       <div className="flex items-center gap-2">
-                        <span className="h-6 w-6 rounded-lg bg-secondary/50 flex items-center justify-center text-[10px] font-black">{row.eventos}</span>
+                        <span className="h-6 w-6 rounded-lg bg-secondary/50 flex items-center justify-center text-[11px] font-semibold">{row.eventos}</span>
                         <span className="text-xs font-bold text-muted-foreground">Projetos</span>
                       </div>
                     </td>
@@ -879,12 +879,12 @@ const Dashboard = () => {
                             style={{ width: `${Math.min(Math.max(row.margem, 0), 100)}%` }}
                           />
                         </div>
-                        <span className="text-[10px] font-black text-foreground/60 w-10">{row.margem.toFixed(0)}%</span>
+                        <span className="text-[11px] font-semibold text-foreground/60 w-10">{row.margem.toFixed(0)}%</span>
                       </div>
                     </td>
                     <td className="py-6 px-4 text-right">
                       <div className={cn(
-                        'inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest',
+                        'inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-semibold uppercase tracking-wide',
                         row.receitas > 0 ? 'bg-gold/10 text-gold' : 'bg-slate-100 text-slate-400'
                       )}>
                         <div className={cn('w-1.5 h-1.5 rounded-full', row.receitas > 0 ? 'bg-gold animate-pulse' : 'bg-slate-300')} />

@@ -58,7 +58,7 @@ export default function ColumnFormDialog({ open, onOpenChange, initialLabel, ini
 
         <div className="space-y-4 mt-2">
           <div className="space-y-2">
-            <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+            <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
               Nome da Coluna
             </Label>
             <Input
@@ -72,7 +72,7 @@ export default function ColumnFormDialog({ open, onOpenChange, initialLabel, ini
           </div>
 
           <div className="space-y-2">
-            <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+            <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
               Cor
             </Label>
             <div className="grid grid-cols-6 gap-2">
@@ -103,7 +103,7 @@ export default function ColumnFormDialog({ open, onOpenChange, initialLabel, ini
               />
               <div className="flex-1">
                 <p className="text-xs font-bold text-foreground">{label || 'Sua coluna'}</p>
-                <p className="text-[10px] text-muted-foreground">Preview da coluna</p>
+                <p className="text-[11px] text-muted-foreground">Preview da coluna</p>
               </div>
             </div>
           </div>

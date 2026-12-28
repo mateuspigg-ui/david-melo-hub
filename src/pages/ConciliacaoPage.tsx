@@ -348,7 +348,7 @@ const ConciliacaoPage = () => {
         </div>
         
         {/* Step Indicator */}
-        <div className="flex items-center gap-2 bg-white premium-shadow-sm p-2 rounded-[20px] border border-border/40">
+        <div className="flex items-center gap-2 bg-white premium-shadow-sm p-2 rounded-xl border border-border/40">
           {steps.map((step) => {
             const Icon = step.icon;
             const isCompleted = currentStep > step.id;
@@ -357,7 +357,7 @@ const ConciliacaoPage = () => {
               <div 
                 key={step.id}
                 className={cn(
-                  "flex items-center gap-3 px-5 py-2.5 rounded-2xl text-[10px] font-black transition-all uppercase tracking-widest",
+                  "flex items-center gap-3 px-5 py-2.5 rounded-2xl text-[11px] font-semibold transition-all uppercase tracking-wide",
                   isActive ? "bg-secondary/40 text-foreground ring-1 ring-gold/20" : isCompleted ? "text-gold" : "text-muted-foreground/40"
                 )}
               >
@@ -365,7 +365,7 @@ const ConciliacaoPage = () => {
                   "w-6 h-6 rounded-full flex items-center justify-center border-2 transition-all duration-500",
                   isActive ? "border-gold bg-gradient-gold text-white scale-110 shadow-gold" : isCompleted ? "border-gold bg-gold/10 text-gold" : "border-muted-foreground/10 bg-transparent"
                 )}>
-                  {isCompleted ? <CheckCircle2 size={12} strokeWidth={3} /> : <span className="text-[10px]">{step.id}</span>}
+                  {isCompleted ? <CheckCircle2 size={12} strokeWidth={3} /> : <span className="text-[11px]">{step.id}</span>}
                 </div>
                 <span className={cn("hidden lg:inline", isActive ? "opacity-100" : "opacity-60")}>{step.title}</span>
               </div>
@@ -493,17 +493,17 @@ const ConciliacaoPage = () => {
 
               {importedArtifacts.length > 0 && (
                 <div className="rounded-xl border border-border/30 bg-secondary/15 p-4">
-                  <p className="text-[10px] font-black uppercase tracking-widest text-gold mb-3">Arquivos carregados</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-gold mb-3">Arquivos carregados</p>
                   <div className="flex flex-col gap-2">
                     {importedArtifacts.map((item) => (
                       <div key={`${item.mode}-${item.importedAt}`} className="flex items-center justify-between rounded-lg border border-border/20 bg-white px-3 py-2">
                         <div>
                           <p className="text-xs font-bold text-foreground">{item.fileName}</p>
-                          <p className="text-[10px] text-muted-foreground uppercase tracking-wide">
+                          <p className="text-[11px] text-muted-foreground uppercase tracking-wide">
                             {item.mode === 'bank' ? 'Extrato bancário' : 'Razão contábil'} • {item.kind.toUpperCase()}
                           </p>
                         </div>
-                        <Badge variant="outline" className="text-[10px] border-gold/30 text-gold bg-gold/5">
+                        <Badge variant="outline" className="text-[11px] border-gold/30 text-gold bg-gold/5">
                           {item.kind === 'csv' ? `${item.count} registros` : 'Arquivo enviado'}
                         </Badge>
                       </div>
@@ -525,11 +525,11 @@ const ConciliacaoPage = () => {
                         <div key={tx.id} className="p-4 border-b border-border/10 flex items-center justify-between hover:bg-secondary/30 transition-colors">
                           <div className="space-y-0.5">
                             <p className="text-xs font-bold text-foreground">{tx.description}</p>
-                            <p className="text-[10px] text-muted-foreground">{toSafeDateLabel(tx.date)}</p>
+                            <p className="text-[11px] text-muted-foreground">{toSafeDateLabel(tx.date)}</p>
                           </div>
                           <div className="flex items-center gap-3">
                             <span className="text-xs font-bold text-foreground">{formatCurrency(tx.amount)}</span>
-                            <Badge variant="outline" className={cn('text-[10px] font-bold', statusBadgeClass[tx.status])}>{tx.status}</Badge>
+                            <Badge variant="outline" className={cn('text-[11px] font-bold', statusBadgeClass[tx.status])}>{tx.status}</Badge>
                           </div>
                         </div>
                       ))}
@@ -549,11 +549,11 @@ const ConciliacaoPage = () => {
                         <div key={entry.id} className="p-4 border-b border-border/10 flex items-center justify-between hover:bg-secondary/30 transition-colors">
                           <div className="space-y-0.5">
                             <p className="text-xs font-bold text-foreground">{entry.description}</p>
-                            <p className="text-[10px] text-muted-foreground">{toSafeDateLabel(entry.date)}</p>
+                            <p className="text-[11px] text-muted-foreground">{toSafeDateLabel(entry.date)}</p>
                           </div>
                           <div className="flex items-center gap-3">
                             <span className="text-xs font-bold text-foreground">{formatCurrency(entry.amount)}</span>
-                            <Badge variant="outline" className={cn('text-[10px] font-bold', statusBadgeClass[entry.status])}>{entry.status}</Badge>
+                            <Badge variant="outline" className={cn('text-[11px] font-bold', statusBadgeClass[entry.status])}>{entry.status}</Badge>
                           </div>
                         </div>
                       ))}
@@ -571,21 +571,21 @@ const ConciliacaoPage = () => {
               <div className="rounded-2xl border border-border/30 bg-white p-6 space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
                   <div>
-                    <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Banco</p>
+                    <p className="text-[11px] uppercase tracking-wide text-muted-foreground font-bold">Banco</p>
                     <p className="font-semibold text-foreground">{selectedAccountData?.bank_name || '-'}</p>
                   </div>
                   <div>
-                    <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Conta bancária</p>
+                    <p className="text-[11px] uppercase tracking-wide text-muted-foreground font-bold">Conta bancária</p>
                     <p className="font-semibold text-foreground">{selectedAccountData?.account_number || '-'}</p>
                   </div>
                   <div>
-                    <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Conta contábil</p>
+                    <p className="text-[11px] uppercase tracking-wide text-muted-foreground font-bold">Conta contábil</p>
                     <p className="font-semibold text-foreground">{selectedAccountData?.accounting_account_id || '-'}</p>
                   </div>
                 </div>
 
                 <div className="rounded-xl border border-gold/20 bg-gold/5 p-4">
-                  <p className="text-[10px] uppercase tracking-widest text-gold font-bold">Diferença entre saldos finais</p>
+                  <p className="text-[11px] uppercase tracking-wide text-gold font-bold">Diferença entre saldos finais</p>
                   <p className="mt-1 text-sm text-foreground font-semibold">
                     Saldo Final do Extrato ({formatCurrency(balances.statementFinal)}) - Saldo Final da Contabilidade ({formatCurrency(balances.ledgerFinal)})
                   </p>
@@ -594,14 +594,14 @@ const ConciliacaoPage = () => {
               </div>
 
               <div className="rounded-2xl border border-border/30 bg-white p-6">
-                <h3 className="text-sm font-bold uppercase tracking-widest text-foreground mb-3">Pendências no Extrato</h3>
+                <h3 className="text-sm font-bold uppercase tracking-wide text-foreground mb-3">Pendências no Extrato</h3>
                 <div className="space-y-2 max-h-[220px] overflow-y-auto">
                   {reconciliationData.pendingBank.length === 0 && <p className="text-xs text-muted-foreground">Sem pendências no extrato.</p>}
                   {reconciliationData.pendingBank.map((item) => (
                     <div key={item.id} className="flex items-center justify-between border-b border-border/10 pb-2">
                       <div>
                         <p className="text-xs font-semibold text-foreground">{item.description}</p>
-                        <p className="text-[10px] text-muted-foreground">{toSafeDateLabel(item.date)}</p>
+                        <p className="text-[11px] text-muted-foreground">{toSafeDateLabel(item.date)}</p>
                       </div>
                       <span className="text-xs font-bold text-foreground">{formatCurrency(item.amount)}</span>
                     </div>
@@ -614,14 +614,14 @@ const ConciliacaoPage = () => {
               </div>
 
               <div className="rounded-2xl border border-border/30 bg-white p-6">
-                <h3 className="text-sm font-bold uppercase tracking-widest text-foreground mb-3">Pendências na Contabilidade</h3>
+                <h3 className="text-sm font-bold uppercase tracking-wide text-foreground mb-3">Pendências na Contabilidade</h3>
                 <div className="space-y-2 max-h-[220px] overflow-y-auto">
                   {reconciliationData.pendingAccounting.length === 0 && <p className="text-xs text-muted-foreground">Sem pendências no razão contábil.</p>}
                   {reconciliationData.pendingAccounting.map((item) => (
                     <div key={item.id} className="flex items-center justify-between border-b border-border/10 pb-2">
                       <div>
                         <p className="text-xs font-semibold text-foreground">{item.description}</p>
-                        <p className="text-[10px] text-muted-foreground">{toSafeDateLabel(item.date)}</p>
+                        <p className="text-[11px] text-muted-foreground">{toSafeDateLabel(item.date)}</p>
                       </div>
                       <span className="text-xs font-bold text-foreground">{formatCurrency(item.amount)}</span>
                     </div>
@@ -705,7 +705,7 @@ const ConciliacaoPage = () => {
                   >
                      CONCLUIR E REGISTRAR AUDITORIA
                   </Button>
-                  <div className="flex items-center justify-center gap-2 text-[11px] text-muted-foreground font-bold uppercase tracking-widest">
+                  <div className="flex items-center justify-center gap-2 text-[11px] text-muted-foreground font-bold uppercase tracking-wide">
                      <ShieldCheck size={14} className="text-gold" /> Usuário: David Melo Admin
                   </div>
               </div>
@@ -722,19 +722,19 @@ const ConciliacaoPage = () => {
              variant="ghost" 
              onClick={handlePrev} 
              disabled={currentStep === 1}
-             className="text-muted-foreground hover:text-foreground font-bold uppercase text-[11px] tracking-widest"
+             className="text-muted-foreground hover:text-foreground font-bold uppercase text-[11px] tracking-wide"
             >
              Anterior
            </Button>
            
-           <div className="text-[11px] text-muted-foreground font-bold uppercase tracking-[0.2em] hidden md:block">
+           <div className="text-[11px] text-muted-foreground font-bold uppercase tracking-wide hidden md:block">
               Etapa {currentStep} de 4
            </div>
 
            <Button 
              onClick={handleNext} 
              disabled={currentStep === 4}
-             className="bg-gold hover:bg-gold-light text-white font-bold min-w-[140px] h-11 rounded-lg shadow-sm uppercase text-[11px] tracking-widest"
+             className="bg-gold hover:bg-gold-light text-white font-bold min-w-[140px] h-11 rounded-lg shadow-sm uppercase text-[11px] tracking-wide"
             >
              Próximo <ArrowRight className="w-4 h-4 ml-2" />
            </Button>

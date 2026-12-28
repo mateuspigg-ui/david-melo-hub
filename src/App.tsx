@@ -70,8 +70,11 @@ const ProtectedRoutes = () => {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="animate-pulse text-gold font-display text-xl">Carregando David Melo Hub...</div>
-    </div>
+        <div className="flex items-center gap-3 text-muted-foreground text-sm font-medium">
+          <span className="h-4 w-4 animate-spin rounded-full border-2 border-muted border-t-primary" />
+          Carregando David Melo Hub...
+        </div>
+      </div>
     );
   }
 
@@ -100,7 +103,10 @@ const AuthRoute = () => {
 
 const PageFallback = () => (
   <div className="min-h-screen flex items-center justify-center bg-background">
-    <div className="animate-pulse text-gold font-display text-xl">Carregando David Melo Hub...</div>
+    <div className="flex items-center gap-3 text-muted-foreground text-sm font-medium">
+      <span className="h-4 w-4 animate-spin rounded-full border-2 border-muted border-t-primary" />
+      Carregando David Melo Hub...
+    </div>
   </div>
 );
 

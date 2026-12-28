@@ -206,16 +206,15 @@ export const EventFormDialog = ({ open, onOpenChange, event, onSaved }: any) => 
 
   return (
     <Dialog open={open} onOpenChange={(open) => { if (!open && !loading && !deleting) onOpenChange(false); }}>
-      <DialogContent className="bg-white border-border/40 max-w-2xl text-foreground font-body h-[90vh] flex flex-col p-0 rounded-[28px] shadow-[0_25px_50px_-12px_rgba(218,165,32,0.15)] overflow-hidden">
+      <DialogContent className="bg-white border-border/40 max-w-2xl text-foreground font-body h-[90vh] flex flex-col p-0 rounded-xl shadow-[0_25px_50px_-12px_rgba(218,165,32,0.15)] overflow-hidden">
         {/* Header - Fixed */}
         <div className="bg-gradient-gold p-6 text-white relative flex-none">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16 blur-3xl" />
           <div className="flex items-start justify-between gap-4">
             <DialogHeader>
               <DialogTitle className="text-2xl font-display text-white tracking-tight">
                 {event ? 'Refinar Evento' : 'Novo Projeto de Evento'}
               </DialogTitle>
-              <p className="text-white/80 text-[9px] font-black uppercase tracking-[0.2em] mt-1">Gestão Executiva David Melo</p>
+              <p className="text-white/80 text-[11px] font-semibold uppercase tracking-wide mt-1">Gestão Executiva David Melo</p>
             </DialogHeader>
             {event?.id && (
               <Button
@@ -236,7 +235,7 @@ export const EventFormDialog = ({ open, onOpenChange, event, onSaved }: any) => 
         <div className="flex-1 overflow-y-auto p-8 space-y-6 bg-white/50 backdrop-blur-sm">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2 md:col-span-2">
-              <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Título do Evento / Identificação</Label>
+              <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground ml-1">Título do Evento / Identificação</Label>
               <Input 
                 value={form.title} 
                 onChange={e => handleChange('title', e.target.value)} 
@@ -246,11 +245,11 @@ export const EventFormDialog = ({ open, onOpenChange, event, onSaved }: any) => 
             </div>
 
             <div className="space-y-2 md:col-span-2">
-              <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Importar de Lead Fechado</Label>
+              <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground ml-1">Importar de Lead Fechado</Label>
               <select 
                 value={form.lead_id}
                 onChange={e => applyClosedLead(e.target.value)}
-                className="flex h-11 w-full rounded-xl bg-secondary/20 border border-border/10 px-4 py-2 text-[11px] font-black uppercase tracking-widest focus:border-gold text-foreground outline-none transition-all shadow-sm"
+                className="flex h-11 w-full rounded-xl bg-secondary/20 border border-border/10 px-4 py-2 text-[11px] font-semibold uppercase tracking-wide focus:border-gold text-foreground outline-none transition-all shadow-sm"
               >
                 <option value="">-- Selecionar Lead Fechado --</option>
                 {leads?.map((l: any) => {
@@ -265,7 +264,7 @@ export const EventFormDialog = ({ open, onOpenChange, event, onSaved }: any) => 
             </div>
 
             <div className="space-y-2">
-              <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Tipo de Evento</Label>
+              <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground ml-1">Tipo de Evento</Label>
               <select 
                 value={form.event_type}
                 onChange={e => handleChange('event_type', e.target.value)}
@@ -281,7 +280,7 @@ export const EventFormDialog = ({ open, onOpenChange, event, onSaved }: any) => 
             </div>
 
             <div className="space-y-2">
-              <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Status de Faturamento</Label>
+              <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground ml-1">Status de Faturamento</Label>
               <select 
                 value={form.payment_status}
                 onChange={e => handleChange('payment_status', e.target.value)}
@@ -294,7 +293,7 @@ export const EventFormDialog = ({ open, onOpenChange, event, onSaved }: any) => 
             </div>
 
             <div className="space-y-2">
-              <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Data do Evento</Label>
+              <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground ml-1">Data do Evento</Label>
               <Input 
                 type="date"
                 value={form.event_date} 
@@ -304,7 +303,7 @@ export const EventFormDialog = ({ open, onOpenChange, event, onSaved }: any) => 
             </div>
 
             <div className="space-y-2">
-              <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Horário de Início</Label>
+              <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground ml-1">Horário de Início</Label>
               <Input 
                 type="time"
                 value={form.event_time} 
@@ -314,7 +313,7 @@ export const EventFormDialog = ({ open, onOpenChange, event, onSaved }: any) => 
             </div>
 
             <div className="space-y-2 md:col-span-2">
-              <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Localização Principal</Label>
+              <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground ml-1">Localização Principal</Label>
               <Input 
                 value={form.location} 
                 onChange={e => handleChange('location', e.target.value)} 
@@ -324,7 +323,7 @@ export const EventFormDialog = ({ open, onOpenChange, event, onSaved }: any) => 
             </div>
 
             <div className="space-y-2 md:col-span-2">
-              <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Orçamento Global do Projeto R$</Label>
+              <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground ml-1">Orçamento Global do Projeto R$</Label>
               <Input 
                 type="text"
                 inputMode="numeric"
@@ -336,11 +335,11 @@ export const EventFormDialog = ({ open, onOpenChange, event, onSaved }: any) => 
             </div>
 
             <div className="space-y-2">
-              <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Contratante Principal (Cliente)</Label>
+              <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground ml-1">Contratante Principal (Cliente)</Label>
               <select 
                 value={form.client_id}
                 onChange={e => handleChange('client_id', e.target.value)}
-                className="flex h-11 w-full rounded-xl bg-secondary/20 border border-border/10 px-4 py-2 text-[11px] font-black uppercase tracking-widest focus:border-gold text-foreground outline-none transition-all shadow-sm"
+                className="flex h-11 w-full rounded-xl bg-secondary/20 border border-border/10 px-4 py-2 text-[11px] font-semibold uppercase tracking-wide focus:border-gold text-foreground outline-none transition-all shadow-sm"
               >
                 <option value="">-- Vincular Cliente --</option>
                 {clients?.map((c: any) => (
@@ -352,7 +351,7 @@ export const EventFormDialog = ({ open, onOpenChange, event, onSaved }: any) => 
             
 
             <div className="space-y-2 md:col-span-2">
-              <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Notas e Observações Operacionais</Label>
+              <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground ml-1">Notas e Observações Operacionais</Label>
               <textarea
                 value={form.notes} 
                 onChange={e => handleChange('notes', e.target.value)} 
@@ -370,16 +369,16 @@ export const EventFormDialog = ({ open, onOpenChange, event, onSaved }: any) => 
               variant="outline"
               onClick={handleDelete}
               disabled={loading || deleting}
-              className="h-11 px-5 border-destructive/30 text-destructive hover:bg-destructive hover:text-white font-black uppercase text-[10px] tracking-[0.2em] rounded-xl"
+              className="h-11 px-5 border-destructive/30 text-destructive hover:bg-destructive hover:text-white font-semibold uppercase text-[11px] tracking-wide rounded-xl"
             >
               {deleting ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Trash2 className="w-4 h-4 mr-2" />}
               Excluir Evento
             </Button>
           )}
-          <Button variant="ghost" onClick={() => onOpenChange(false)} disabled={loading || deleting} className="h-11 px-5 text-muted-foreground font-black uppercase text-[10px] tracking-[0.2em] rounded-xl hover:bg-secondary/50">
+          <Button variant="ghost" onClick={() => onOpenChange(false)} disabled={loading || deleting} className="h-11 px-5 text-muted-foreground font-semibold uppercase text-[11px] tracking-wide rounded-xl hover:bg-secondary/50">
             Descartar
           </Button>
-          <Button onClick={handleSave} disabled={loading || deleting} className="bg-gradient-gold hover:opacity-90 text-white font-black h-11 px-8 rounded-xl shadow-gold uppercase text-[11px] tracking-[0.25em] transition-all duration-300">
+          <Button onClick={handleSave} disabled={loading || deleting} className="bg-gradient-gold hover:opacity-90 text-white font-semibold h-11 px-8 rounded-xl shadow-gold uppercase text-[11px] tracking-wide transition-all duration-300">
             {loading ? <Loader2 className="w-4 h-4 mr-3 animate-spin" /> : null}
             {event ? 'Atualizar Evento' : 'Publicar Evento'}
           </Button>

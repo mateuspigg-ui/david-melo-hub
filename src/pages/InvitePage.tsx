@@ -155,15 +155,15 @@ const InvitePage = () => {
           </div>
         </div>
 
-        <div className="bg-white premium-shadow-lg rounded-[32px] p-10 border border-border/40 relative overflow-hidden">
+        <div className="bg-white premium-shadow-lg rounded-xl p-10 border border-border/40 relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-gold" />
 
           {invitation?.modules?.length > 0 && (
             <div className="mb-6 p-3 bg-secondary/30 rounded-xl">
-              <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-2">Módulos com acesso</p>
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-2">Módulos com acesso</p>
               <div className="flex flex-wrap gap-1.5">
                 {invitation.modules.map((m: string) => (
-                  <span key={m} className="text-[10px] font-bold bg-gold/10 text-gold px-2.5 py-1 rounded-full uppercase tracking-wider">
+                  <span key={m} className="text-[11px] font-bold bg-gold/10 text-gold px-2.5 py-1 rounded-full uppercase tracking-wider">
                     {m}
                   </span>
                 ))}
@@ -173,7 +173,7 @@ const InvitePage = () => {
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
-              <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Nome Completo</Label>
+              <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Nome Completo</Label>
               <Input
                 value={fullName}
                 onChange={e => setFullName(e.target.value)}
@@ -183,7 +183,7 @@ const InvitePage = () => {
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">E-mail</Label>
+              <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">E-mail</Label>
               <Input
                 value={email}
                 onChange={e => setEmail(e.target.value)}
@@ -195,7 +195,7 @@ const InvitePage = () => {
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Criar Senha</Label>
+              <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Criar Senha</Label>
               <div className="relative">
                 <Input
                   value={password}
@@ -211,7 +211,7 @@ const InvitePage = () => {
                 </button>
               </div>
             </div>
-            <Button type="submit" disabled={submitting} className="w-full bg-gradient-gold text-white font-black h-11 rounded-xl shadow-gold uppercase text-[11px] tracking-[0.25em]">
+            <Button type="submit" disabled={submitting} className="w-full bg-gradient-gold text-white font-semibold h-11 rounded-xl shadow-gold uppercase text-[11px] tracking-wide">
               {submitting ? <Loader2 className="animate-spin mr-2" size={16} /> : <CheckCircle size={16} className="mr-2" />}
               Criar Minha Conta
             </Button>

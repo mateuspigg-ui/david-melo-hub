@@ -415,7 +415,7 @@ const ClientesPage = () => {
             variant="ghost"
             onClick={() => setViewMode('cards')}
             className={cn(
-              "h-10 px-4 rounded-xl font-black uppercase text-[10px] tracking-widest transition-all",
+              "h-10 px-4 rounded-xl font-semibold uppercase text-[11px] tracking-wide transition-all",
               viewMode === 'cards' ? 'bg-white text-gold shadow-sm border border-gold/10' : 'text-muted-foreground/60 hover:text-gold hover:bg-gold/5'
             )}
           >
@@ -426,7 +426,7 @@ const ClientesPage = () => {
             variant="ghost"
             onClick={() => setViewMode('list')}
             className={cn(
-              "h-10 px-4 rounded-xl font-black uppercase text-[10px] tracking-widest transition-all",
+              "h-10 px-4 rounded-xl font-semibold uppercase text-[11px] tracking-wide transition-all",
               viewMode === 'list' ? 'bg-white text-gold shadow-sm border border-gold/10' : 'text-muted-foreground/60 hover:text-gold hover:bg-gold/5'
             )}
           >
@@ -438,16 +438,16 @@ const ClientesPage = () => {
       {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-2">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-64 bg-white/40 rounded-[32px] animate-pulse border border-border/20 shadow-sm" />
+            <div key={i} className="h-64 bg-white/40 rounded-xl animate-pulse border border-border/20 shadow-sm" />
           ))}
         </div>
       ) : filtered.length === 0 ? (
-        <div className="mx-2 bg-white/40 backdrop-blur-md rounded-[40px] p-24 border border-border/20 text-center flex flex-col items-center justify-center premium-shadow">
-          <div className="w-20 h-20 rounded-3xl bg-secondary/30 flex items-center justify-center mb-6">
+        <div className="mx-2 bg-white/40 backdrop-blur-md rounded-xl p-24 border border-border/20 text-center flex flex-col items-center justify-center premium-shadow">
+          <div className="w-20 h-20 rounded-xl bg-secondary/30 flex items-center justify-center mb-6">
             <User size={40} className="text-muted-foreground/30" />
           </div>
           <h3 className="text-2xl font-display text-foreground uppercase tracking-tight">Nenhum cliente na base</h3>
-          <p className="text-xs text-muted-foreground/60 mt-2 font-black uppercase tracking-widest max-w-xs leading-relaxed">
+          <p className="text-xs text-muted-foreground/60 mt-2 font-semibold uppercase tracking-wide max-w-xs leading-relaxed">
             {search ? 'Nenhum resultado para sua busca. Tente novos termos.' : 'Sua lista de clientes está vazia. Comece a construir seu império.'}
           </p>
         </div>
@@ -460,14 +460,14 @@ const ClientesPage = () => {
             return (
               <div
                 key={c.id}
-                className="group bg-white rounded-[32px] border border-border/30 p-8 premium-shadow transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl relative overflow-hidden"
+                className="group bg-white rounded-xl border border-border/30 p-8 premium-shadow transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl relative overflow-hidden"
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-gold/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
                 
                 <div className="relative z-10 flex flex-col h-full">
                   <div className="flex items-start justify-between mb-8">
                     <div className="w-16 h-16 rounded-2xl bg-gold/10 flex items-center justify-center text-gold border border-gold/10 group-hover:bg-gold group-hover:text-white group-hover:rotate-6 transition-all duration-500 shadow-sm">
-                      <span className="text-lg font-black tracking-tighter">{initials}</span>
+                      <span className="text-lg font-semibold tracking-tighter">{initials}</span>
                     </div>
                     <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
                       <button onClick={() => openEdit(c)} className="h-10 w-10 flex items-center justify-center rounded-xl bg-secondary/80 text-muted-foreground hover:text-gold hover:bg-gold/10 transition-all shadow-sm">
@@ -483,7 +483,7 @@ const ClientesPage = () => {
                     <h4 className="text-xl font-display text-foreground tracking-tight leading-tight uppercase group-hover:text-gold transition-colors">
                       {getClientName(c)}
                     </h4>
-                      <p className="text-[10px] text-muted-foreground/40 font-black uppercase tracking-[0.2em]">
+                      <p className="text-[11px] text-muted-foreground/40 font-semibold uppercase tracking-wide">
                         Desde {formatEntryDate(entryDate, 'MMM yyyy')}
                       </p>
                   </div>
@@ -510,7 +510,7 @@ const ClientesPage = () => {
                         <div className="w-8 h-8 rounded-lg bg-secondary/30 flex items-center justify-center shrink-0 group-hover/item:bg-gold/10 group-hover/item:text-gold transition-colors">
                           <Hash size={14} />
                         </div>
-                        <span className="truncate tracking-widest opacity-60">{c.cpf_cnpj}</span>
+                        <span className="truncate tracking-wide opacity-60">{c.cpf_cnpj}</span>
                       </div>
                     )}
                   </div>
@@ -520,16 +520,16 @@ const ClientesPage = () => {
           })}
         </div>
       ) : (
-        <div className="mx-2 bg-white rounded-[32px] border border-border/30 premium-shadow overflow-hidden">
+        <div className="mx-2 bg-white rounded-xl border border-border/30 premium-shadow overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="bg-secondary/20 border-b border-border/10">
-                  <th className="text-left py-6 px-8 text-muted-foreground font-black text-[10px] uppercase tracking-[0.3em]">Perfil do Cliente</th>
-                  <th className="text-left py-6 px-8 text-muted-foreground font-black text-[10px] uppercase tracking-[0.3em]">Contato Executivo</th>
-                  <th className="text-left py-6 px-8 text-muted-foreground font-black text-[10px] uppercase tracking-[0.3em]">Fiscal / Endereço</th>
-                  <th className="text-left py-6 px-8 text-muted-foreground font-black text-[10px] uppercase tracking-[0.3em]">Data Entrada</th>
-                  <th className="text-right py-6 px-8 text-muted-foreground font-black text-[10px] uppercase tracking-[0.3em]">Gestão</th>
+                  <th className="text-left py-6 px-8 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Perfil do Cliente</th>
+                  <th className="text-left py-6 px-8 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Contato Executivo</th>
+                  <th className="text-left py-6 px-8 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Fiscal / Endereço</th>
+                  <th className="text-left py-6 px-8 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Data Entrada</th>
+                  <th className="text-right py-6 px-8 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Gestão</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/5">
@@ -539,29 +539,29 @@ const ClientesPage = () => {
                     <tr key={c.id} className="group hover:bg-gold/5 transition-colors duration-300">
                       <td className="py-6 px-8">
                         <div className="flex items-center gap-4">
-                          <div className="w-10 h-10 rounded-xl bg-gold/5 flex items-center justify-center text-gold font-black text-xs border border-gold/10 group-hover:bg-gold group-hover:text-white transition-all duration-500">
+                          <div className="w-10 h-10 rounded-xl bg-gold/5 flex items-center justify-center text-gold font-semibold text-xs border border-gold/10 group-hover:bg-gold group-hover:text-white transition-all duration-500">
                             {getClientInitials(c)[0]}
                           </div>
                           <div>
                             <p className="font-bold text-foreground text-base tracking-tight uppercase group-hover:text-gold transition-colors">{getClientName(c)}</p>
-                            {c.instagram && <p className="text-[10px] text-muted-foreground font-black uppercase tracking-widest mt-0.5 opacity-60">{c.instagram}</p>}
+                            {c.instagram && <p className="text-[11px] text-muted-foreground font-semibold uppercase tracking-wide mt-0.5 opacity-60">{c.instagram}</p>}
                           </div>
                         </div>
                       </td>
                       <td className="py-6 px-8">
                         <div className="space-y-1">
                           <p className="text-xs font-bold text-foreground tracking-wide">{c.phone || '—'}</p>
-                          <p className="text-[10px] text-muted-foreground font-medium lowercase tracking-tight">{c.email || '—'}</p>
+                          <p className="text-[11px] text-muted-foreground font-medium lowercase tracking-tight">{c.email || '—'}</p>
                         </div>
                       </td>
                       <td className="py-6 px-8">
                         <div className="space-y-1 max-w-[280px]">
-                          <p className="text-[10px] font-black text-foreground/70 uppercase tracking-widest">{c.cpf_cnpj || 'Não Informado'}</p>
-                          <p className="text-[10px] text-muted-foreground font-bold line-clamp-1">{c.address || 'Sem Endereço'}</p>
+                          <p className="text-[11px] font-semibold text-foreground/70 uppercase tracking-wide">{c.cpf_cnpj || 'Não Informado'}</p>
+                          <p className="text-[11px] text-muted-foreground font-bold line-clamp-1">{c.address || 'Sem Endereço'}</p>
                         </div>
                       </td>
                       <td className="py-6 px-8">
-                        <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50">
+                        <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/50">
                           {formatEntryDate(entryDate, 'dd MMM yyyy')}
                         </span>
                       </td>
@@ -586,15 +586,14 @@ const ClientesPage = () => {
 
       {/* Create/Edit Dialog */}
       <Dialog open={dialogOpen} onOpenChange={(open) => { if (!open) closeDialog(); }}>
-        <DialogContent className="max-w-2xl h-[90vh] flex flex-col p-0 rounded-[28px] shadow-[0_25px_50px_-12px_rgba(218,165,32,0.15)] border-border/40 bg-background overflow-hidden font-body">
+        <DialogContent className="max-w-2xl h-[90vh] flex flex-col p-0 rounded-xl shadow-[0_25px_50px_-12px_rgba(218,165,32,0.15)] border-border/40 bg-background overflow-hidden font-body">
           {/* Header - Fixed */}
           <div className="bg-gradient-gold p-6 text-white flex-none relative">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16 blur-3xl opacity-50" />
             <DialogHeader>
               <DialogTitle className="text-2xl font-display text-white tracking-tight">
                 {editingClient ? 'Ajustar Perfil' : 'Novo Cliente Premium'}
               </DialogTitle>
-              <p className="text-white/80 text-[10px] font-black uppercase tracking-[0.2em] mt-1 italic">
+              <p className="text-white/80 text-[11px] font-semibold uppercase tracking-wide mt-1 italic">
                 David Melo Hub • Gestão de Base
               </p>
             </DialogHeader>
@@ -606,7 +605,7 @@ const ClientesPage = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {!editingClient && (
                   <div className="sm:col-span-2 space-y-2">
-                    <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Importar de Lead Fechado (Opcional)</Label>
+                    <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Importar de Lead Fechado (Opcional)</Label>
                     <select
                       value={selectedClosedLeadId}
                       onChange={(e) => handleSelectClosedLead(e.target.value)}
@@ -625,7 +624,7 @@ const ClientesPage = () => {
                   </div>
                 )}
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Primeiro Nome *</Label>
+                  <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Primeiro Nome *</Label>
                   <Input
                     required
                     value={form.first_name}
@@ -635,7 +634,7 @@ const ClientesPage = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Sobrenome</Label>
+                  <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Sobrenome</Label>
                   <Input
                     value={form.last_name}
                     onChange={(e) => setForm({ ...form, last_name: e.target.value })}
@@ -644,7 +643,7 @@ const ClientesPage = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Telefone / WhatsApp</Label>
+                  <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Telefone / WhatsApp</Label>
                     <Input
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: formatPhone(e.target.value) })}
@@ -653,7 +652,7 @@ const ClientesPage = () => {
                     />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Endereço de E-mail (Opcional)</Label>
+                  <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Endereço de E-mail (Opcional)</Label>
                   <Input
                     type="email"
                     value={form.email}
@@ -661,10 +660,10 @@ const ClientesPage = () => {
                     className="bg-secondary/20 border-border/10 focus:border-gold h-12 rounded-xl text-sm font-bold shadow-sm"
                     placeholder="cliente@email.com (opcional)"
                   />
-                  <p className="text-[10px] text-muted-foreground/70 font-bold ml-1">Você pode salvar sem preencher este campo.</p>
+                  <p className="text-[11px] text-muted-foreground/70 font-bold ml-1">Você pode salvar sem preencher este campo.</p>
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">CPF/CNPJ (Opcional)</Label>
+                  <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">CPF/CNPJ (Opcional)</Label>
                     <Input
                       value={form.cpf_cnpj}
                       onChange={(e) => setForm({ ...form, cpf_cnpj: formatCpfCnpj(e.target.value) })}
@@ -673,7 +672,7 @@ const ClientesPage = () => {
                     />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Data de Nascimento (Opcional)</Label>
+                  <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Data de Nascimento (Opcional)</Label>
                   <Input
                     type="date"
                     value={form.birth_date}
@@ -682,7 +681,7 @@ const ClientesPage = () => {
                   />
                 </div>
                 <div className="sm:col-span-2 space-y-2">
-                  <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">CEP</Label>
+                  <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">CEP</Label>
                   <div className="flex gap-2">
                     <Input
                       value={cep}
@@ -704,7 +703,7 @@ const ClientesPage = () => {
                   </div>
                 </div>
                 <div className="sm:col-span-2 space-y-2">
-                  <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Endereço (Opcional)</Label>
+                  <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Endereço (Opcional)</Label>
                   <Input
                     value={form.address}
                     onChange={(e) => setForm({ ...form, address: e.target.value })}
@@ -713,7 +712,7 @@ const ClientesPage = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Número do Endereço (Opcional)</Label>
+                  <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Número do Endereço (Opcional)</Label>
                   <Input
                     value={form.address_number}
                     onChange={(e) => setForm({ ...form, address_number: e.target.value })}
@@ -722,14 +721,14 @@ const ClientesPage = () => {
                   />
                 </div>
                 <div className="sm:col-span-2 space-y-2">
-                  <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Instagram (Opcional)</Label>
+                  <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Instagram (Opcional)</Label>
                   <Input
                     value={form.instagram}
                     onChange={(e) => setForm({ ...form, instagram: e.target.value })}
                     className="bg-secondary/20 border-border/10 focus:border-gold h-12 rounded-xl text-sm font-bold shadow-sm"
                     placeholder="@usuario (opcional)"
                   />
-                  <p className="text-[10px] text-muted-foreground/70 font-bold ml-1">Você pode salvar sem preencher este campo.</p>
+                  <p className="text-[11px] text-muted-foreground/70 font-bold ml-1">Você pode salvar sem preencher este campo.</p>
                 </div>
               </div>
             </form>
@@ -737,14 +736,14 @@ const ClientesPage = () => {
 
           {/* Footer - Fixed */}
           <div className="p-6 bg-white border-t border-border/10 flex-none flex justify-between items-center gap-6">
-            <Button variant="ghost" onClick={closeDialog} className="h-12 px-8 text-muted-foreground font-black uppercase text-[10px] tracking-[0.2em] rounded-xl hover:bg-secondary/50 transition-all">
+            <Button variant="ghost" onClick={closeDialog} className="h-12 px-8 text-muted-foreground font-semibold uppercase text-[11px] tracking-wide rounded-xl hover:bg-secondary/50 transition-all">
               Descartar
             </Button>
             <Button 
               form="client-form"
               type="submit"
               disabled={upsert.isPending}
-              className="bg-gradient-gold hover:opacity-90 text-white font-black h-12 px-12 rounded-xl shadow-gold uppercase text-[11px] tracking-[0.25em] transition-all duration-300"
+              className="bg-gradient-gold hover:opacity-90 text-white font-semibold h-12 px-12 rounded-xl shadow-gold uppercase text-[11px] tracking-wide transition-all duration-300"
             >
               {upsert.isPending ? 'Sincronizando...' : (editingClient ? 'Confirmar Ajustes' : 'Registrar Cliente')}
             </Button>
@@ -766,11 +765,11 @@ const ClientesPage = () => {
             <div className="flex flex-col gap-2 mt-8">
               <AlertDialogAction
                 onClick={() => deleteId && remove.mutate(deleteId)}
-                className="bg-destructive text-white hover:bg-destructive/90 rounded-xl h-12 font-bold uppercase text-[11px] tracking-widest"
+                className="bg-destructive text-white hover:bg-destructive/90 rounded-xl h-12 font-bold uppercase text-[11px] tracking-wide"
               >
                 Confirmar Exclusão
               </AlertDialogAction>
-              <AlertDialogCancel className="border-none hover:bg-secondary/50 rounded-xl h-12 font-bold uppercase text-[11px] tracking-widest text-muted-foreground">Voltar</AlertDialogCancel>
+              <AlertDialogCancel className="border-none hover:bg-secondary/50 rounded-xl h-12 font-bold uppercase text-[11px] tracking-wide text-muted-foreground">Voltar</AlertDialogCancel>
             </div>
           </div>
         </AlertDialogContent>

@@ -237,7 +237,7 @@ const EquipePage = () => {
 
       {/* Team Members */}
       <div className="grid gap-4">
-        <h2 className="text-sm font-black uppercase tracking-widest text-muted-foreground">Membros ({members.length})</h2>
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Membros ({members.length})</h2>
         {loadingMembers ? (
           <div className="flex justify-center py-12"><Loader2 className="animate-spin text-gold" size={32} /></div>
         ) : (
@@ -254,7 +254,7 @@ const EquipePage = () => {
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className={`text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full ${
+                  <span className={`text-[11px] font-semibold uppercase tracking-wide px-3 py-1.5 rounded-full ${
                     member.roles?.includes('admin') ? 'bg-gold/10 text-gold' : 'bg-secondary text-muted-foreground'
                   }`}>
                     <Shield size={12} className="inline mr-1" />
@@ -280,7 +280,7 @@ const EquipePage = () => {
       {/* Pending Invitations */}
       {invitations.length > 0 && (
         <div className="space-y-3">
-          <h2 className="text-sm font-black uppercase tracking-widest text-muted-foreground">Convites Pendentes</h2>
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Convites Pendentes</h2>
           <div className="grid gap-3">
             {invitations.map((inv: any) => (
               <div key={inv.id} className="bg-card rounded-xl p-4 border border-border/50 flex items-center justify-between">
@@ -288,7 +288,7 @@ const EquipePage = () => {
                   <Mail size={18} className="text-gold" />
                   <div>
                     <p className="text-sm font-bold">{inv.email || 'Link genérico'}</p>
-                    <p className="text-[10px] text-muted-foreground uppercase tracking-wider">{(inv.modules || []).length} módulos</p>
+                    <p className="text-[11px] text-muted-foreground uppercase tracking-wider">{(inv.modules || []).length} módulos</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
@@ -313,12 +313,12 @@ const EquipePage = () => {
           </DialogHeader>
           <div className="space-y-5 overflow-y-auto min-h-0">
             <div className="space-y-2">
-              <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">E-mail (opcional)</Label>
+              <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">E-mail (opcional)</Label>
               <Input value={inviteEmail} onChange={e => setInviteEmail(e.target.value)} placeholder="colaborador@email.com" type="email" />
-              <p className="text-[10px] text-muted-foreground">Deixe em branco para gerar um link genérico</p>
+              <p className="text-[11px] text-muted-foreground">Deixe em branco para gerar um link genérico</p>
             </div>
             <div className="space-y-3">
-              <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Módulos com Acesso</Label>
+              <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Módulos com Acesso</Label>
               <div className="grid gap-2 max-h-60 overflow-y-auto">
                 {ALL_MODULES.map(mod => (
                   <label key={mod.key} className="flex items-center gap-3 p-2 rounded-lg hover:bg-secondary/30 cursor-pointer">
@@ -330,7 +330,7 @@ const EquipePage = () => {
             </div>
             {generatedInviteLink && (
               <div className="space-y-2 rounded-lg border border-gold/30 bg-gold/5 p-3">
-                <p className="text-[10px] font-black uppercase tracking-widest text-gold">Convite enviado</p>
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-gold">Convite enviado</p>
                 <div className="flex gap-2">
                   <Input value={generatedInviteLink} readOnly className="font-mono text-xs" />
                   <Button type="button" variant="outline" onClick={async () => { try { await navigator.clipboard.writeText(generatedInviteLink); toast({ title: 'Link copiado!' }); } catch { toast({ title: 'Não foi possível copiar automaticamente', description: 'Copie o link manualmente.', variant: 'destructive' }); } }}>

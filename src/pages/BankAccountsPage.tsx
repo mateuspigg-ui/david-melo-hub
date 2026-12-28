@@ -228,7 +228,7 @@ const BankAccountsPage = () => {
           <Button
             onClick={() => setLinkInstallmentsOpen(true)}
             variant="outline"
-            className="border-gold/45 text-gold hover:bg-gold hover:text-white font-black h-12 px-6 rounded-xl uppercase text-[10px] tracking-[0.15em] transition-all duration-300"
+            className="border-gold/45 text-gold hover:bg-gold hover:text-white font-semibold h-12 px-6 rounded-xl uppercase text-[11px] tracking-wide transition-all duration-300"
           >
             <Link size={16} className="mr-2" /> Vincular Parcelas
           </Button>
@@ -247,7 +247,7 @@ const BankAccountsPage = () => {
           variant="ghost" 
           onClick={() => setViewMode('cards')} 
           className={cn(
-            "h-10 px-4 rounded-xl font-black uppercase text-[10px] tracking-widest transition-all",
+            "h-10 px-4 rounded-xl font-semibold uppercase text-[11px] tracking-wide transition-all",
             viewMode === 'cards' ? 'bg-white text-gold shadow-sm border border-gold/10' : 'text-muted-foreground/60 hover:text-gold hover:bg-gold/5'
           )}
         >
@@ -258,7 +258,7 @@ const BankAccountsPage = () => {
           variant="ghost" 
           onClick={() => setViewMode('list')} 
           className={cn(
-            "h-10 px-4 rounded-xl font-black uppercase text-[10px] tracking-widest transition-all",
+            "h-10 px-4 rounded-xl font-semibold uppercase text-[11px] tracking-wide transition-all",
             viewMode === 'list' ? 'bg-white text-gold shadow-sm border border-gold/10' : 'text-muted-foreground/60 hover:text-gold hover:bg-gold/5'
           )}
         >
@@ -269,20 +269,20 @@ const BankAccountsPage = () => {
       {viewMode === 'cards' ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {isLoading ? (
-            <div className="col-span-full h-64 flex flex-col items-center justify-center text-muted-foreground gap-4 bg-white/50 rounded-[32px] border border-dashed border-border/40">
+            <div className="col-span-full h-64 flex flex-col items-center justify-center text-muted-foreground gap-4 bg-white/50 rounded-xl border border-dashed border-border/40">
               <Landmark className="w-12 h-12 animate-pulse opacity-20" />
-              <span className="text-[10px] font-black uppercase tracking-widest">Sincronizando...</span>
+              <span className="text-[11px] font-semibold uppercase tracking-wide">Sincronizando...</span>
             </div>
           ) : sortedAccounts.length === 0 ? (
-            <div className="col-span-full p-24 text-center bg-white rounded-[32px] border border-dashed border-border/40 premium-shadow relative overflow-hidden">
+            <div className="col-span-full p-24 text-center bg-white rounded-xl border border-dashed border-border/40 premium-shadow relative overflow-hidden">
               <Landmark className="mx-auto h-20 w-20 text-gold/10 mb-6" />
               <h3 className="text-xl font-display text-foreground uppercase tracking-tight">Nenhuma conta cadastrada</h3>
-              <Button onClick={() => setDialogOpen(true)} className="mt-10 bg-secondary/50 hover:bg-gold hover:text-white text-gold font-black px-10 h-12 rounded-xl border border-gold/20 transition-all uppercase text-[11px] tracking-widest">Iniciar Cadastro</Button>
+              <Button onClick={() => setDialogOpen(true)} className="mt-10 bg-secondary/50 hover:bg-gold hover:text-white text-gold font-semibold px-10 h-12 rounded-xl border border-gold/20 transition-all uppercase text-[11px] tracking-wide">Iniciar Cadastro</Button>
             </div>
           ) : sortedAccounts.map((account: any) => {
             const balance = getBalance(account.id);
             return (
-              <div key={account.id} className="bg-white premium-shadow rounded-[28px] p-8 border border-border/40 hover:border-gold/30 transition-all duration-500 group relative overflow-hidden">
+              <div key={account.id} className="bg-white premium-shadow rounded-xl p-8 border border-border/40 hover:border-gold/30 transition-all duration-500 group relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-gold/[0.03] rounded-full -mr-16 -mt-16 group-hover:scale-125 transition-transform duration-700" />
 
                 <div className="flex justify-between items-start mb-4 relative z-10">
@@ -292,10 +292,10 @@ const BankAccountsPage = () => {
                     </div>
                     <div>
                       <h3 className="font-display text-xl text-foreground tracking-tight uppercase leading-none">{account.bank_name}</h3>
-                      <p className="text-[10px] text-muted-foreground font-black uppercase tracking-widest mt-2 opacity-60">{account.description || `ID: ${account.bank_code || '---'}`}</p>
+                      <p className="text-[11px] text-muted-foreground font-semibold uppercase tracking-wide mt-2 opacity-60">{account.description || `ID: ${account.bank_code || '---'}`}</p>
                     </div>
                   </div>
-                  <Badge variant="outline" className={cn("px-3 py-1 text-[9px] font-black uppercase tracking-[0.15em] rounded-full", account.status === 'active' ? 'border-emerald-500/20 text-emerald-500 bg-emerald-500/5' : 'border-destructive/20 text-destructive bg-destructive/5')}>
+                  <Badge variant="outline" className={cn("px-3 py-1 text-[11px] font-semibold uppercase tracking-wide rounded-full", account.status === 'active' ? 'border-emerald-500/20 text-emerald-500 bg-emerald-500/5' : 'border-destructive/20 text-destructive bg-destructive/5')}>
                     {account.status === 'active' ? 'Ativo' : 'Offline'}
                   </Badge>
                 </div>
@@ -304,25 +304,25 @@ const BankAccountsPage = () => {
                   "relative z-10 p-5 rounded-2xl border mb-4",
                   balance >= 0 ? "bg-gradient-to-br from-emerald-50 to-emerald-50/50 border-emerald-200/60" : "bg-gradient-to-br from-red-50 to-red-50/50 border-red-200/60",
                 )}>
-                  <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/50 mb-1">Saldo Disponivel</p>
-                  <p className={cn("text-2xl font-display tracking-tight font-black", balance >= 0 ? "text-emerald-700" : "text-red-600")}>
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/50 mb-1">Saldo Disponivel</p>
+                  <p className={cn("text-2xl font-display tracking-tight font-semibold", balance >= 0 ? "text-emerald-700" : "text-red-600")}>
                     {formatBalance(balance)}
                   </p>
                 </div>
 
                 <div className="grid grid-cols-2 gap-6 p-6 bg-secondary/[0.15] rounded-2xl border border-border/5 relative z-10">
                   <div className="space-y-1">
-                    <p className="text-[9px] uppercase text-muted-foreground font-black tracking-widest opacity-60">Agencia</p>
-                    <p className="text-sm font-black text-foreground">{account.agency}</p>
+                    <p className="text-[11px] uppercase text-muted-foreground font-semibold tracking-wide opacity-60">Agencia</p>
+                    <p className="text-sm font-semibold text-foreground">{account.agency}</p>
                   </div>
                   <div className="space-y-1">
-                    <p className="text-[9px] uppercase text-muted-foreground font-black tracking-widest opacity-60">Conta & Digito</p>
-                    <p className="text-sm font-black text-foreground">{account.account_number}{account.account_digit ? `-${account.account_digit}` : ''}</p>
+                    <p className="text-[11px] uppercase text-muted-foreground font-semibold tracking-wide opacity-60">Conta & Digito</p>
+                    <p className="text-sm font-semibold text-foreground">{account.account_number}{account.account_digit ? `-${account.account_digit}` : ''}</p>
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between mt-6 pt-5 border-t border-border/10 relative z-10">
-                  <p className="text-[10px] text-muted-foreground font-black uppercase tracking-widest opacity-40">{getAccountTypeLabel(account.account_type)}</p>
+                  <p className="text-[11px] text-muted-foreground font-semibold uppercase tracking-wide opacity-40">{getAccountTypeLabel(account.account_type)}</p>
                   <div className="flex gap-2">
                     <button onClick={() => { setExtractAccount(account); setExtractOpen(true); }} className="w-10 h-10 rounded-xl bg-secondary/40 flex items-center justify-center text-muted-foreground hover:text-blue-500 hover:bg-blue-50 transition-all shadow-sm" title="Extrato">
                       <FileText size={18} />
@@ -352,12 +352,12 @@ const BankAccountsPage = () => {
             <table className="w-full text-sm">
               <thead>
                 <tr className="bg-secondary/10 border-b border-border/20">
-                  <th className="text-left py-4 px-6 text-muted-foreground font-black text-[10px] uppercase tracking-[0.2em]">Banco</th>
-                  <th className="text-left py-4 px-6 text-muted-foreground font-black text-[10px] uppercase tracking-[0.2em]">Agencia / Conta</th>
-                  <th className="text-left py-4 px-6 text-muted-foreground font-black text-[10px] uppercase tracking-[0.2em]">Tipo</th>
-                  <th className="text-right py-4 px-6 text-muted-foreground font-black text-[10px] uppercase tracking-[0.2em]">Saldo</th>
-                  <th className="text-left py-4 px-6 text-muted-foreground font-black text-[10px] uppercase tracking-[0.2em]">Status</th>
-                  <th className="text-right py-4 px-6 text-muted-foreground font-black text-[10px] uppercase tracking-[0.2em]">Acoes</th>
+                  <th className="text-left py-4 px-6 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Banco</th>
+                  <th className="text-left py-4 px-6 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Agencia / Conta</th>
+                  <th className="text-left py-4 px-6 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Tipo</th>
+                  <th className="text-right py-4 px-6 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Saldo</th>
+                  <th className="text-left py-4 px-6 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Status</th>
+                  <th className="text-right py-4 px-6 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Acoes</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/10">
@@ -368,7 +368,7 @@ const BankAccountsPage = () => {
                       <td className="py-4 px-6"><p className="font-bold">{account.bank_name}</p><p className="text-xs text-muted-foreground">{account.description || `ID: ${account.bank_code || '---'}`}</p></td>
                       <td className="py-4 px-6 text-sm">{account.agency} / {account.account_number}{account.account_digit ? `-${account.account_digit}` : ''}</td>
                       <td className="py-4 px-6 text-xs uppercase text-muted-foreground">{getAccountTypeLabel(account.account_type)}</td>
-                      <td className={cn("py-4 px-6 text-sm font-black text-right tabular-nums", balance >= 0 ? "text-emerald-600" : "text-red-500")}>{formatBalance(balance)}</td>
+                      <td className={cn("py-4 px-6 text-sm font-semibold text-right tabular-nums", balance >= 0 ? "text-emerald-600" : "text-red-500")}>{formatBalance(balance)}</td>
                       <td className={`py-4 px-6 text-xs uppercase font-bold ${account.status === 'active' ? 'text-emerald-600' : 'text-destructive'}`}>{account.status === 'active' ? 'Ativo' : 'Offline'}</td>
                       <td className="py-4 px-6">
                         <div className="flex justify-end gap-2">
@@ -389,36 +389,35 @@ const BankAccountsPage = () => {
 
       {/* ===== CREATE/EDIT DIALOG ===== */}
       <Dialog open={dialogOpen} onOpenChange={(open) => { if (!open && !saveMutation.isPending) setDialogOpen(false); }}>
-        <DialogContent className="bg-white border-border/40 text-foreground max-w-2xl max-h-[90vh] rounded-[32px] p-0 overflow-hidden shadow-[0_25px_50px_-12px_rgba(218,165,32,0.15)] flex flex-col">
+        <DialogContent className="bg-white border-border/40 text-foreground max-w-2xl max-h-[90vh] rounded-xl p-0 overflow-hidden shadow-[0_25px_50px_-12px_rgba(218,165,32,0.15)] flex flex-col">
           <div className="bg-gradient-gold p-10 text-white relative">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16 blur-3xl opacity-50" />
             <DialogHeader>
               <DialogTitle className="text-3xl font-display text-white tracking-tight">{editingAccount ? 'Editar Conta' : 'Nova Conta Bancaria'}</DialogTitle>
-              <p className="text-white/80 text-[10px] font-black uppercase tracking-[0.2em] mt-2">David Melo Hub</p>
+              <p className="text-white/80 text-[11px] font-semibold uppercase tracking-wide mt-2">David Melo Hub</p>
             </DialogHeader>
           </div>
           <div className="p-6 md:p-10 space-y-8 bg-white/50 backdrop-blur-sm overflow-y-auto min-h-0">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="space-y-3">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Instituicao Bancaria</Label>
+                <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground ml-1">Instituicao Bancaria</Label>
                 <Input value={form.bank_name} onChange={e => setForm({...form, bank_name: e.target.value})} className="bg-secondary/20 h-12 border-border/10 focus:border-gold rounded-xl font-bold px-4" placeholder="Ex: Itau, BTG" />
               </div>
               <div className="space-y-3">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Codigo do Banco</Label>
+                <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground ml-1">Codigo do Banco</Label>
                 <Input value={form.bank_code} onChange={e => setForm({...form, bank_code: e.target.value})} className="bg-secondary/20 h-12 border-border/10 focus:border-gold rounded-xl font-bold px-4" placeholder="Ex: 341" />
               </div>
               <div className="grid grid-cols-3 gap-4 md:col-span-2">
-                <div className="space-y-3"><Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Agencia</Label><Input value={form.agency} onChange={e => setForm({...form, agency: e.target.value})} className="bg-secondary/20 h-12 border-border/10 focus:border-gold rounded-xl font-bold text-center" placeholder="0001" /></div>
-                <div className="space-y-3"><Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Conta</Label><Input value={form.account_number} onChange={e => setForm({...form, account_number: e.target.value})} className="bg-secondary/20 h-12 border-border/10 focus:border-gold rounded-xl font-bold text-center" placeholder="12345" /></div>
-                <div className="space-y-3"><Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Digito</Label><Input value={form.account_digit} onChange={e => setForm({...form, account_digit: e.target.value})} className="bg-secondary/20 h-12 border-border/10 focus:border-gold rounded-xl font-bold text-center" placeholder="0" /></div>
+                <div className="space-y-3"><Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground ml-1">Agencia</Label><Input value={form.agency} onChange={e => setForm({...form, agency: e.target.value})} className="bg-secondary/20 h-12 border-border/10 focus:border-gold rounded-xl font-bold text-center" placeholder="0001" /></div>
+                <div className="space-y-3"><Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground ml-1">Conta</Label><Input value={form.account_number} onChange={e => setForm({...form, account_number: e.target.value})} className="bg-secondary/20 h-12 border-border/10 focus:border-gold rounded-xl font-bold text-center" placeholder="12345" /></div>
+                <div className="space-y-3"><Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground ml-1">Digito</Label><Input value={form.account_digit} onChange={e => setForm({...form, account_digit: e.target.value})} className="bg-secondary/20 h-12 border-border/10 focus:border-gold rounded-xl font-bold text-center" placeholder="0" /></div>
               </div>
               <div className="space-y-3 md:col-span-2">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Descricao / Apelido</Label>
+                <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground ml-1">Descricao / Apelido</Label>
                 <Input value={form.description} onChange={e => setForm({...form, description: e.target.value})} className="bg-secondary/20 h-12 border-border/10 focus:border-gold rounded-xl font-bold px-4" placeholder="Ex: Conta Operacional Principal" />
               </div>
               <div className="space-y-3">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Tipo de Conta</Label>
-                <select value={form.account_type} onChange={e => setForm({...form, account_type: e.target.value})} className="flex h-12 w-full rounded-xl bg-secondary/20 border border-border/10 px-4 py-2 text-xs font-black uppercase tracking-widest focus:border-gold text-foreground outline-none shadow-sm">
+                <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground ml-1">Tipo de Conta</Label>
+                <select value={form.account_type} onChange={e => setForm({...form, account_type: e.target.value})} className="flex h-12 w-full rounded-xl bg-secondary/20 border border-border/10 px-4 py-2 text-xs font-semibold uppercase tracking-wide focus:border-gold text-foreground outline-none shadow-sm">
                   <option value="corrente">Corrente Executiva</option>
                   <option value="fiscal">Conta Fiscal</option>
                   <option value="poupanca">Poupanca / Reserva</option>
@@ -426,13 +425,13 @@ const BankAccountsPage = () => {
                 </select>
               </div>
               <div className="space-y-3">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Saldo Inicial (R$)</Label>
+                <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground ml-1">Saldo Inicial (R$)</Label>
                 <Input type="text" inputMode="decimal" value={form.default_initial_balance} onChange={e => setForm({...form, default_initial_balance: maskCurrencyInput(e.target.value)})} className="bg-gold/5 h-12 border-gold/20 focus:border-gold rounded-xl font-display text-xl text-gold text-center" placeholder="0,00" />
               </div>
             </div>
             <div className="flex justify-between items-center gap-6 pt-10 border-t border-border/10">
-              <Button variant="ghost" onClick={() => setDialogOpen(false)} className="h-12 px-8 text-muted-foreground font-black uppercase text-[10px] tracking-[0.2em] rounded-xl hover:bg-secondary/40">Cancelar</Button>
-              <Button onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending} className="bg-gradient-gold hover:opacity-95 text-white font-black h-12 px-12 rounded-xl shadow-gold uppercase text-[11px] tracking-[0.25em] transition-all duration-300">
+              <Button variant="ghost" onClick={() => setDialogOpen(false)} className="h-12 px-8 text-muted-foreground font-semibold uppercase text-[11px] tracking-wide rounded-xl hover:bg-secondary/40">Cancelar</Button>
+              <Button onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending} className="bg-gradient-gold hover:opacity-95 text-white font-semibold h-12 px-12 rounded-xl shadow-gold uppercase text-[11px] tracking-wide transition-all duration-300">
                 {saveMutation.isPending ? <Loader2 className="w-4 h-4 mr-3 animate-spin" /> : null}
                 {editingAccount ? 'Salvar Alteracoes' : 'Registrar Conta'}
               </Button>
@@ -443,7 +442,7 @@ const BankAccountsPage = () => {
 
       {/* ===== DELETE CONFIRMATION ===== */}
       <AlertDialog open={!!deleteTarget} onOpenChange={(open) => { if (!open) setDeleteTarget(null); }}>
-        <AlertDialogContent className="rounded-[24px] border-border/30">
+        <AlertDialogContent className="rounded-xl border-border/30">
           <AlertDialogHeader>
             <AlertDialogTitle className="font-display text-xl">Excluir Conta Bancaria</AlertDialogTitle>
             <AlertDialogDescription className="text-sm">
@@ -510,16 +509,16 @@ function TransferDialog({ open, onOpenChange, accounts, preselectedFrom, onSubmi
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-lg rounded-[28px] p-0 overflow-hidden">
+      <DialogContent className="max-w-lg rounded-xl p-0 overflow-hidden">
         <div className="bg-gradient-to-r from-gold via-gold-light to-gold p-8 text-white">
           <DialogTitle className="text-2xl font-display text-white tracking-tight">
             Transferencia de {fromAccount?.bank_name || '...'}
           </DialogTitle>
-          <p className="text-white/70 text-[10px] font-black uppercase tracking-[0.2em] mt-2">Movimentacao interna de fundos</p>
+          <p className="text-white/70 text-[11px] font-semibold uppercase tracking-wide mt-2">Movimentacao interna de fundos</p>
         </div>
         <div className="p-6 space-y-5">
           <div className="space-y-2">
-            <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Conta destino</Label>
+            <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Conta destino</Label>
             <Select value={toId} onValueChange={setToId}>
               <SelectTrigger className="h-12 rounded-xl"><SelectValue placeholder="Selecionar conta destino" /></SelectTrigger>
               <SelectContent>{filteredTo.map((a: any) => <SelectItem key={a.id} value={a.id}>{a.bank_name} - {a.account_number}</SelectItem>)}</SelectContent>
@@ -528,11 +527,11 @@ function TransferDialog({ open, onOpenChange, accounts, preselectedFrom, onSubmi
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Data</Label>
+              <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Data</Label>
               <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="h-12 rounded-xl" />
             </div>
             <div className="space-y-2">
-              <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Valor</Label>
+              <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Valor</Label>
               <Input value={amount} onChange={(e) => setAmount(maskCurrencyInput(e.target.value))} className="h-12 rounded-xl font-bold" placeholder="0,00" />
             </div>
           </div>
@@ -540,7 +539,7 @@ function TransferDialog({ open, onOpenChange, accounts, preselectedFrom, onSubmi
           {/* Balance preview */}
           {fromId && (
             <div className="border border-border/20 rounded-xl overflow-hidden">
-              <div className="grid grid-cols-2 text-[9px] font-black uppercase tracking-widest text-muted-foreground/60 border-b border-border/10">
+              <div className="grid grid-cols-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/60 border-b border-border/10">
                 <div className="py-2 px-4">Conta</div>
                 <div className="py-2 px-4 text-right">Saldo resultante</div>
               </div>
@@ -549,7 +548,7 @@ function TransferDialog({ open, onOpenChange, accounts, preselectedFrom, onSubmi
                   <ArrowUpRight size={14} className="text-red-500" />
                   <span className="font-bold text-sm">{fromAccount?.bank_name}</span>
                 </div>
-                <div className="py-3 px-4 text-right font-black text-sm text-red-500 tabular-nums">
+                <div className="py-3 px-4 text-right font-semibold text-sm text-red-500 tabular-nums">
                   {currencyFmt(fromResult)}
                 </div>
               </div>
@@ -559,7 +558,7 @@ function TransferDialog({ open, onOpenChange, accounts, preselectedFrom, onSubmi
                     <ArrowDownLeft size={14} className="text-emerald-500" />
                     <span className="font-bold text-sm">{toAccount?.bank_name}</span>
                   </div>
-                  <div className="py-3 px-4 text-right font-black text-sm text-emerald-600 tabular-nums">
+                  <div className="py-3 px-4 text-right font-semibold text-sm text-emerald-600 tabular-nums">
                     {currencyFmt(toResult)}
                   </div>
                 </div>
@@ -568,14 +567,14 @@ function TransferDialog({ open, onOpenChange, accounts, preselectedFrom, onSubmi
           )}
 
           <div className="space-y-2">
-            <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Comentario</Label>
+            <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Comentario</Label>
             <Textarea value={description} onChange={(e) => setDescription(e.target.value)} className="min-h-[60px] rounded-xl" placeholder="Comentario sobre esta transferencia" />
-            <p className="text-[9px] text-muted-foreground/60 italic">* Comentarios sao visiveis apenas no extrato consolidado</p>
+            <p className="text-[11px] text-muted-foreground/60 italic">* Comentarios sao visiveis apenas no extrato consolidado</p>
           </div>
         </div>
         <div className="p-6 pt-0 flex justify-end gap-3">
-          <Button variant="ghost" onClick={() => onOpenChange(false)} className="rounded-xl uppercase text-[10px] font-bold tracking-widest">Cancelar</Button>
-          <Button onClick={handleSubmit} disabled={isPending} className="bg-gradient-to-r from-gold to-gold-light text-white font-bold h-11 px-8 rounded-xl uppercase text-[10px] tracking-widest">
+          <Button variant="ghost" onClick={() => onOpenChange(false)} className="rounded-xl uppercase text-[11px] font-bold tracking-wide">Cancelar</Button>
+          <Button onClick={handleSubmit} disabled={isPending} className="bg-gradient-to-r from-gold to-gold-light text-white font-bold h-11 px-8 rounded-xl uppercase text-[11px] tracking-wide">
             {isPending ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <ArrowRightLeft size={14} className="mr-2" />}
             Gravar
           </Button>
@@ -786,7 +785,7 @@ function ExtractDialog({ open, onOpenChange, account }: { open: boolean; onOpenC
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl max-h-[90vh] rounded-[28px] p-0 overflow-hidden flex flex-col">
+      <DialogContent className="max-w-3xl max-h-[90vh] rounded-xl p-0 overflow-hidden flex flex-col">
         <div className="bg-gradient-to-r from-[#1A1A1A] via-[#2A2A2A] to-[#1A1A1A] p-8 text-white">
           <div className="flex items-center justify-between">
             <div>
@@ -795,7 +794,7 @@ function ExtractDialog({ open, onOpenChange, account }: { open: boolean; onOpenC
               </DialogTitle>
               <p className="text-white/60 text-xs mt-2">{account?.bank_name} - {account?.account_number}{account?.account_digit ? `-${account.account_digit}` : ''}</p>
             </div>
-            <Button onClick={handlePrint} variant="outline" size="sm" className="border-white/20 text-white hover:bg-white/10 rounded-xl text-[10px] font-bold uppercase tracking-widest">
+            <Button onClick={handlePrint} variant="outline" size="sm" className="border-white/20 text-white hover:bg-white/10 rounded-xl text-[11px] font-bold uppercase tracking-wide">
               <Printer size={14} className="mr-2" /> Imprimir
             </Button>
           </div>
@@ -804,24 +803,24 @@ function ExtractDialog({ open, onOpenChange, account }: { open: boolean; onOpenC
         <div className="p-6 space-y-4" ref={printRef}>
           {/* Filters */}
           <div className="flex gap-4 items-end">
-            <div className="space-y-1 flex-1"><Label className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">De</Label><Input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} className="h-10 rounded-xl text-xs" /></div>
-            <div className="space-y-1 flex-1"><Label className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Ate</Label><Input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} className="h-10 rounded-xl text-xs" /></div>
-            <Button variant="outline" size="sm" onClick={() => { setDateFrom(''); setDateTo(''); }} className="h-10 rounded-xl text-[9px] font-bold uppercase tracking-widest">Limpar</Button>
+            <div className="space-y-1 flex-1"><Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">De</Label><Input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} className="h-10 rounded-xl text-xs" /></div>
+            <div className="space-y-1 flex-1"><Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Ate</Label><Input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} className="h-10 rounded-xl text-xs" /></div>
+            <Button variant="outline" size="sm" onClick={() => { setDateFrom(''); setDateTo(''); }} className="h-10 rounded-xl text-[11px] font-bold uppercase tracking-wide">Limpar</Button>
           </div>
 
           {/* Summary */}
           <div className="grid grid-cols-3 gap-4">
             <div className="p-3 rounded-xl bg-blue-50 border border-blue-100">
-              <p className="text-[8px] font-black uppercase tracking-widest text-blue-400">Creditos</p>
-              <p className="text-sm font-black text-blue-600 tabular-nums">{currencyFmt(totalCredits)}</p>
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-blue-400">Creditos</p>
+              <p className="text-sm font-semibold text-blue-600 tabular-nums">{currencyFmt(totalCredits)}</p>
             </div>
             <div className="p-3 rounded-xl bg-red-50 border border-red-100">
-              <p className="text-[8px] font-black uppercase tracking-widest text-red-400">Debitos</p>
-              <p className="text-sm font-black text-red-500 tabular-nums">{currencyFmt(Math.abs(totalDebits))}</p>
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-red-400">Debitos</p>
+              <p className="text-sm font-semibold text-red-500 tabular-nums">{currencyFmt(Math.abs(totalDebits))}</p>
             </div>
             <div className={cn("p-3 rounded-xl border", (totalCredits + totalDebits) >= 0 ? "bg-emerald-50 border-emerald-100" : "bg-red-50 border-red-100")}>
-              <p className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/50">Saldo</p>
-              <p className={cn("text-sm font-black tabular-nums", (totalCredits + totalDebits) >= 0 ? "text-emerald-600" : "text-red-500")}>{currencyFmt(totalCredits + totalDebits)}</p>
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/50">Saldo</p>
+              <p className={cn("text-sm font-semibold tabular-nums", (totalCredits + totalDebits) >= 0 ? "text-emerald-600" : "text-red-500")}>{currencyFmt(totalCredits + totalDebits)}</p>
             </div>
           </div>
 
@@ -835,11 +834,11 @@ function ExtractDialog({ open, onOpenChange, account }: { open: boolean; onOpenC
               <table className="w-full text-xs">
                 <thead className="sticky top-0 bg-secondary/30 backdrop-blur-sm">
                   <tr>
-                    <th className="text-left py-2.5 px-3 font-black text-[9px] uppercase tracking-widest text-muted-foreground/60">Data</th>
-                    <th className="text-left py-2.5 px-3 font-black text-[9px] uppercase tracking-widest text-muted-foreground/60">Descricao</th>
-                    <th className="text-left py-2.5 px-3 font-black text-[9px] uppercase tracking-widest text-muted-foreground/60">Info</th>
-                    <th className="text-right py-2.5 px-3 font-black text-[9px] uppercase tracking-widest text-muted-foreground/60">Valor</th>
-                    <th className="text-right py-2.5 px-3 font-black text-[9px] uppercase tracking-widest text-muted-foreground/60">Saldo</th>
+                    <th className="text-left py-2.5 px-3 font-semibold text-[11px] uppercase tracking-wide text-muted-foreground/60">Data</th>
+                    <th className="text-left py-2.5 px-3 font-semibold text-[11px] uppercase tracking-wide text-muted-foreground/60">Descricao</th>
+                    <th className="text-left py-2.5 px-3 font-semibold text-[11px] uppercase tracking-wide text-muted-foreground/60">Info</th>
+                    <th className="text-right py-2.5 px-3 font-semibold text-[11px] uppercase tracking-wide text-muted-foreground/60">Valor</th>
+                    <th className="text-right py-2.5 px-3 font-semibold text-[11px] uppercase tracking-wide text-muted-foreground/60">Saldo</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/10">
@@ -850,33 +849,33 @@ function ExtractDialog({ open, onOpenChange, account }: { open: boolean; onOpenC
                       <td className="py-2.5 px-3">
                         {t.source === 'conta_pagar' ? (
                           <div className="flex items-center gap-1 flex-wrap">
-                            <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[7px] font-bold uppercase bg-red-50 text-red-500">
+                            <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-red-50 text-red-500">
                               Despesa
                             </span>
                             {t.payment_method && (
-                              <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[7px] font-bold uppercase bg-emerald-50 text-emerald-600">
+                              <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-emerald-50 text-emerald-600">
                                 {t.payment_method === 'pix' ? 'PIX' : t.payment_method === 'cartao' ? 'Cartao' : 'Dinheiro'}
                               </span>
                             )}
                             {t.document_number && (
-                              <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[7px] font-bold uppercase bg-amber-50 text-amber-600">
+                              <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-amber-50 text-amber-600">
                                 Doc: {t.document_number}
                               </span>
                             )}
                           </div>
                         ) : t.source === 'recebimento' ? (
                           <div className="flex items-center gap-1 flex-wrap">
-                            <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[7px] font-bold uppercase bg-blue-50 text-blue-600">
+                            <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-blue-50 text-blue-600">
                               Recebimento
                             </span>
                             {t.payment_method && (
-                              <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[7px] font-bold uppercase bg-emerald-50 text-emerald-600">
+                              <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-emerald-50 text-emerald-600">
                                 {t.payment_method === 'pix' ? 'PIX' : t.payment_method === 'cartao' ? 'Cartao' : 'Dinheiro'}
                               </span>
                             )}
                           </div>
                         ) : (
-                          <span className={cn("inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[8px] font-bold uppercase", Number(t.amount) >= 0 ? "bg-blue-50 text-blue-600" : "bg-red-50 text-red-500")}>
+                          <span className={cn("inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold uppercase", Number(t.amount) >= 0 ? "bg-blue-50 text-blue-600" : "bg-red-50 text-red-500")}>
                             {Number(t.amount) >= 0 ? <ArrowDownLeft size={10} /> : <ArrowUpRight size={10} />}
                             {t.transaction_type || (Number(t.amount) >= 0 ? 'credito' : 'debito')}
                           </span>
@@ -885,7 +884,7 @@ function ExtractDialog({ open, onOpenChange, account }: { open: boolean; onOpenC
                       <td className={cn("py-2.5 px-3 text-right font-bold tabular-nums", Number(t.amount) >= 0 ? "text-blue-600" : "text-red-500")}>
                         {Number(t.amount) >= 0 ? '+' : ''}{currencyFmt(Number(t.amount))}
                       </td>
-                      <td className={cn("py-2.5 px-3 text-right font-black tabular-nums", t.running_balance >= 0 ? "text-foreground" : "text-red-500")}>
+                      <td className={cn("py-2.5 px-3 text-right font-semibold tabular-nums", t.running_balance >= 0 ? "text-foreground" : "text-red-500")}>
                         {currencyFmt(t.running_balance)}
                       </td>
                     </tr>

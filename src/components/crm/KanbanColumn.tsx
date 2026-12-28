@@ -1,4 +1,4 @@
-import { useDroppable } from '@dnd-kit/core';
+﻿import { useDroppable } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy, useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { GripVertical, Pencil, Trash2 } from 'lucide-react';
@@ -64,7 +64,7 @@ export default function KanbanColumn({
       ref={setSortableRef}
       style={style}
       className={cn(
-        "w-[340px] shrink-0 rounded-[28px] border-2 transition-colors duration-200 snap-start flex flex-col h-full min-h-[460px]",
+        "w-[340px] shrink-0 rounded-xl border-2 transition-colors duration-200 snap-start flex flex-col h-full min-h-[460px]",
         isColumnDragging
           ? 'border-gold/50 shadow-2xl shadow-gold/20 z-50'
           : isOver
@@ -87,7 +87,7 @@ export default function KanbanColumn({
               <GripVertical className="w-4 h-4" />
             </button>
             <div className="w-3.5 h-3.5 rounded-full shadow-gold-sm ring-4 ring-white" style={{ backgroundColor: stage.color }} />
-            <h3 className="text-[11px] font-black text-foreground tracking-[0.1em] uppercase">{stage.label}</h3>
+            <h3 className="text-[11px] font-semibold text-foreground tracking-wide uppercase">{stage.label}</h3>
           </div>
           <div className="flex items-center gap-1">
             {onEditColumn && (
@@ -110,7 +110,7 @@ export default function KanbanColumn({
                 <Trash2 className="w-3 h-3" />
               </button>
             )}
-            <span className="text-[10px] font-black text-gold/80 bg-gold/5 px-3 py-1 rounded-full border border-gold/10 shadow-sm min-w-[32px] text-center">
+            <span className="text-[11px] font-semibold text-gold/80 bg-gold/5 px-3 py-1 rounded-full border border-gold/10 shadow-sm min-w-[32px] text-center">
               {leads.length}
             </span>
           </div>
@@ -137,16 +137,16 @@ export default function KanbanColumn({
 
         {leads.length === 0 && !isOver && (
           <div className="flex-1 flex flex-col items-center justify-center py-20 opacity-20 group/empty">
-            <div className="w-16 h-16 rounded-[20px] border-2 border-dashed border-foreground/30 mb-4 flex items-center justify-center transition-all group-hover/empty:scale-110 group-hover/empty:border-gold/50 group-hover/empty:text-gold">
+            <div className="w-16 h-16 rounded-xl border-2 border-dashed border-foreground/30 mb-4 flex items-center justify-center transition-all group-hover/empty:scale-110 group-hover/empty:border-gold/50 group-hover/empty:text-gold">
               <span className="text-foreground/40 text-2xl font-light">+</span>
             </div>
-            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-foreground/60 group-hover/empty:text-gold transition-colors">Pronto para leads</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-foreground/60 group-hover/empty:text-gold transition-colors">Pronto para leads</p>
           </div>
         )}
 
         {isOver && (
           <div className="h-24 rounded-2xl border-2 border-dashed border-gold/30 bg-gold/5 animate-pulse flex items-center justify-center">
-            <p className="text-[9px] font-black uppercase tracking-widest text-gold/60">Solte para mover</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-gold/60">Solte para mover</p>
           </div>
         )}
       </div>

@@ -125,7 +125,7 @@ export default function EditContaPagarDialog({ open, onOpenChange, itemId, onSav
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl max-h-[92vh] p-0 rounded-3xl shadow-[0_25px_60px_-12px_rgba(0,0,0,0.25)] border border-border/30 bg-background overflow-hidden flex flex-col">
+      <DialogContent className="max-w-4xl max-h-[92vh] p-0 rounded-xl shadow-[0_25px_60px_-12px_rgba(0,0,0,0.25)] border border-border/30 bg-background overflow-hidden flex flex-col">
         <div className="relative bg-gradient-to-r from-gold via-gold-light to-gold p-8 text-white overflow-hidden">
           <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0djZoNnYtNmgtNnptMC0zMHY2aDZ2LTZoLTZ6Ii8+PC9nPjwvZz48L3N2Zz4=')] opacity-30" />
           <div className="relative flex items-center justify-between">
@@ -142,14 +142,14 @@ export default function EditContaPagarDialog({ open, onOpenChange, itemId, onSav
         <div className="p-6 overflow-y-auto min-h-0">
           <Tabs value={tab} onValueChange={setTab}>
             <TabsList className="grid w-full grid-cols-2 mb-6 bg-secondary/50 rounded-xl p-1">
-              <TabsTrigger value="dados" className="rounded-lg font-bold uppercase text-[10px] tracking-widest data-[state=active]:bg-gold data-[state=active]:text-white">Dados da Despesa</TabsTrigger>
-              <TabsTrigger value="baixa" className="rounded-lg font-bold uppercase text-[10px] tracking-widest data-[state=active]:bg-gold data-[state=active]:text-white">Baixa</TabsTrigger>
+              <TabsTrigger value="dados" className="rounded-lg font-bold uppercase text-[11px] tracking-wide data-[state=active]:bg-gold data-[state=active]:text-white">Dados da Despesa</TabsTrigger>
+              <TabsTrigger value="baixa" className="rounded-lg font-bold uppercase text-[11px] tracking-wide data-[state=active]:bg-gold data-[state=active]:text-white">Baixa</TabsTrigger>
             </TabsList>
 
             <TabsContent value="dados" className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Fornecedor</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Fornecedor</Label>
                   <Select value={form.supplier_id || "none"} onValueChange={(v) => setForm({ ...form, supplier_id: v === "none" ? "" : v })}>
                     <SelectTrigger className="h-11 rounded-xl"><SelectValue placeholder="Selecionar" /></SelectTrigger>
                     <SelectContent>{suppliers.map((s: any) => <SelectItem key={s.id} value={s.id}>{s.company_name}</SelectItem>)}</SelectContent>
@@ -157,7 +157,7 @@ export default function EditContaPagarDialog({ open, onOpenChange, itemId, onSav
                 </div>
                 {companies.length > 0 && (
                   <div className="space-y-2">
-                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Empresa</Label>
+                    <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Empresa</Label>
                     <Select value={form.company_id || "none"} onValueChange={(v) => setForm({ ...form, company_id: v === "none" ? "" : v })}>
                       <SelectTrigger className="h-11 rounded-xl"><SelectValue placeholder="Selecionar" /></SelectTrigger>
                       <SelectContent>
@@ -170,15 +170,15 @@ export default function EditContaPagarDialog({ open, onOpenChange, itemId, onSav
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Data Emissao</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Data Emissao</Label>
                   <Input type="date" value={form.issue_date} onChange={(e) => setForm({ ...form, issue_date: e.target.value })} className="h-11 rounded-xl" />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Data Vencimento</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Data Vencimento</Label>
                   <Input type="date" value={form.due_date} onChange={(e) => setForm({ ...form, due_date: e.target.value })} className="h-11 rounded-xl" />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Valor</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Valor</Label>
                   <div className="relative">
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gold font-bold text-sm">R$</span>
                     <Input value={form.amount} onChange={(e) => setForm({ ...form, amount: maskCurrencyInput(e.target.value) })} className="h-11 rounded-xl pl-10 font-bold text-gold" placeholder="0,00" />
@@ -187,7 +187,7 @@ export default function EditContaPagarDialog({ open, onOpenChange, itemId, onSav
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Categoria</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Categoria</Label>
                   <Select value={form.category_id || "none"} onValueChange={(v) => setForm({ ...form, category_id: v === "none" ? "" : v })}>
                     <SelectTrigger className="h-11 rounded-xl"><SelectValue placeholder="Selecionar" /></SelectTrigger>
                     <SelectContent>
@@ -197,7 +197,7 @@ export default function EditContaPagarDialog({ open, onOpenChange, itemId, onSav
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Centro de Custo</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Centro de Custo</Label>
                   <Select value={form.cost_center_id || "none"} onValueChange={(v) => setForm({ ...form, cost_center_id: v === "none" ? "" : v })}>
                     <SelectTrigger className="h-11 rounded-xl"><SelectValue placeholder="Selecionar" /></SelectTrigger>
                     <SelectContent>
@@ -208,11 +208,11 @@ export default function EditContaPagarDialog({ open, onOpenChange, itemId, onSav
                 </div>
               </div>
               <div className="space-y-2">
-                <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Descricao</Label>
+                <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Descricao</Label>
                 <Textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="min-h-[80px] rounded-xl" placeholder="Descricao da despesa" />
               </div>
               <div className="flex justify-end pt-4 border-t border-border/10">
-                <Button onClick={() => updateMutation.mutate()} disabled={updateMutation.isPending} className="bg-gradient-to-r from-gold to-gold-light text-white font-bold h-11 px-10 rounded-xl uppercase text-[11px] tracking-widest">
+                <Button onClick={() => updateMutation.mutate()} disabled={updateMutation.isPending} className="bg-gradient-to-r from-gold to-gold-light text-white font-bold h-11 px-10 rounded-xl uppercase text-[11px] tracking-wide">
                   {updateMutation.isPending ? "Salvando..." : "Salvar Alteracoes"}
                 </Button>
               </div>
@@ -230,7 +230,7 @@ export default function EditContaPagarDialog({ open, onOpenChange, itemId, onSav
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Conta Bancaria</Label>
+                    <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Conta Bancaria</Label>
                     <Select value={paymentBankAccount} onValueChange={setPaymentBankAccount}>
                       <SelectTrigger className="h-12 rounded-xl"><SelectValue placeholder="Selecionar conta" /></SelectTrigger>
                       <SelectContent>
@@ -239,31 +239,31 @@ export default function EditContaPagarDialog({ open, onOpenChange, itemId, onSav
                     </Select>
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Forma de Pagamento</Label>
+                    <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Forma de Pagamento</Label>
                     <div className="grid grid-cols-3 gap-3">
                       {[{ value: "pix", label: "PIX" }, { value: "cartao", label: "Cartao" }, { value: "dinheiro", label: "Dinheiro" }].map((m) => (
-                        <Button key={m.value} variant="outline" onClick={() => setPaymentMethod(m.value)} className={`h-12 rounded-xl font-bold uppercase text-[10px] tracking-widest ${paymentMethod === m.value ? "bg-gold text-white border-gold" : "border-border/40"}`}>{m.label}</Button>
+                        <Button key={m.value} variant="outline" onClick={() => setPaymentMethod(m.value)} className={`h-12 rounded-xl font-bold uppercase text-[11px] tracking-wide ${paymentMethod === m.value ? "bg-gold text-white border-gold" : "border-border/40"}`}>{m.label}</Button>
                       ))}
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Numero do Documento</Label>
+                    <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Numero do Documento</Label>
                     <Input value={paymentDocumentNumber} onChange={(e) => setPaymentDocumentNumber(e.target.value)} placeholder="Ex: 21316182000184" className="h-11 rounded-xl" />
                   </div>
                   <div className="space-y-4">
-                    <div className="flex items-center gap-2"><div className="h-5 w-1 bg-gold rounded-full" /><h3 className="text-xs font-bold uppercase tracking-[0.2em] text-foreground/60">Desconto, Juros e Multa</h3></div>
+                    <div className="flex items-center gap-2"><div className="h-5 w-1 bg-gold rounded-full" /><h3 className="text-xs font-bold uppercase tracking-wide text-foreground/60">Desconto, Juros e Multa</h3></div>
                     <div className="grid grid-cols-3 gap-4">
-                      <div className="space-y-2"><Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Desconto</Label><Input value={paymentDiscount} onChange={(e) => setPaymentDiscount(maskCurrencyInput(e.target.value))} className="h-11 rounded-xl" placeholder="0,00" /></div>
-                      <div className="space-y-2"><Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Juros</Label><Input value={paymentInterest} onChange={(e) => setPaymentInterest(maskCurrencyInput(e.target.value))} className="h-11 rounded-xl" placeholder="0,00" /></div>
-                      <div className="space-y-2"><Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Multa</Label><Input value={paymentFine} onChange={(e) => setPaymentFine(maskCurrencyInput(e.target.value))} className="h-11 rounded-xl" placeholder="0,00" /></div>
+                      <div className="space-y-2"><Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Desconto</Label><Input value={paymentDiscount} onChange={(e) => setPaymentDiscount(maskCurrencyInput(e.target.value))} className="h-11 rounded-xl" placeholder="0,00" /></div>
+                      <div className="space-y-2"><Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Juros</Label><Input value={paymentInterest} onChange={(e) => setPaymentInterest(maskCurrencyInput(e.target.value))} className="h-11 rounded-xl" placeholder="0,00" /></div>
+                      <div className="space-y-2"><Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Multa</Label><Input value={paymentFine} onChange={(e) => setPaymentFine(maskCurrencyInput(e.target.value))} className="h-11 rounded-xl" placeholder="0,00" /></div>
                     </div>
                   </div>
                   <div className="bg-gold/5 border border-gold/20 rounded-xl p-4 flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-widest text-gold">Total liquido da baixa:</span>
+                    <span className="text-xs font-bold uppercase tracking-wide text-gold">Total liquido da baixa:</span>
                     <span className="text-xl font-bold text-gold">{currencyFmt(totalLiquido)}</span>
                   </div>
                   <div className="flex justify-end pt-4 border-t border-border/10">
-                    <Button onClick={() => baixaMutation.mutate()} disabled={!paymentBankAccount || baixaMutation.isPending} className="bg-gradient-to-r from-gold to-gold-light text-white font-bold h-11 px-10 rounded-xl uppercase text-[11px] tracking-widest">
+                    <Button onClick={() => baixaMutation.mutate()} disabled={!paymentBankAccount || baixaMutation.isPending} className="bg-gradient-to-r from-gold to-gold-light text-white font-bold h-11 px-10 rounded-xl uppercase text-[11px] tracking-wide">
                       {isCurrentlyPaid ? "Desfazer Baixa" : "Confirmar Baixa"}
                     </Button>
                   </div>

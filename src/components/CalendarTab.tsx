@@ -182,7 +182,7 @@ const CalendarTab = ({ selectedCompany }: { selectedCompany: string }) => {
             variant="outline"
             size="sm"
             onClick={() => setCurrentMonth(new Date())}
-            className="rounded-lg text-[9px] font-bold uppercase tracking-widest border-border/30 hover:bg-gold/5 hover:border-gold/30 text-muted-foreground h-8"
+            className="rounded-lg text-[11px] font-bold uppercase tracking-wide border-border/30 hover:bg-gold/5 hover:border-gold/30 text-muted-foreground h-8"
           >
             mes atual
           </Button>
@@ -192,7 +192,7 @@ const CalendarTab = ({ selectedCompany }: { selectedCompany: string }) => {
           size="sm"
           onClick={() => setEditMode(!editMode)}
           className={cn(
-            "rounded-lg text-[9px] font-bold uppercase tracking-widest transition-all h-8",
+            "rounded-lg text-[11px] font-bold uppercase tracking-wide transition-all h-8",
             editMode
               ? "bg-gold text-white hover:bg-gold/90 shadow-[0_2px_8px_rgba(197,160,89,0.3)]"
               : "border-border/30 hover:bg-gold/5 hover:border-gold/30 text-muted-foreground"
@@ -204,11 +204,11 @@ const CalendarTab = ({ selectedCompany }: { selectedCompany: string }) => {
       </div>
 
       {/* Calendar Grid */}
-      <div className="bg-white rounded-[28px] border border-gold/10 shadow-[0_12px_48px_-16px_rgba(0,0,0,0.1)] overflow-hidden">
+      <div className="bg-white rounded-xl border border-gold/10 shadow-[0_12px_48px_-16px_rgba(0,0,0,0.1)] overflow-hidden">
         {/* Weekday headers */}
         <div className="grid grid-cols-7 bg-gradient-to-r from-[#1A1A1A] via-[#2A2A2A] to-[#1A1A1A]">
           {weekDays.map((d) => (
-            <div key={d} className="py-4 text-center text-[11px] font-black uppercase tracking-[0.25em] text-gold/90 border-r border-white/5 last:border-r-0">
+            <div key={d} className="py-4 text-center text-[11px] font-semibold uppercase tracking-wide text-gold/90 border-r border-white/5 last:border-r-0">
               {d}
             </div>
           ))}
@@ -240,7 +240,7 @@ const CalendarTab = ({ selectedCompany }: { selectedCompany: string }) => {
                 <div className="flex items-center justify-between mb-3">
                   <span
                     className={cn(
-                      "inline-flex items-center justify-center w-9 h-9 rounded-xl text-sm font-black transition-all",
+                      "inline-flex items-center justify-center w-9 h-9 rounded-xl text-sm font-semibold transition-all",
                       today && "bg-gradient-to-br from-gold to-gold-light text-white shadow-[0_3px_12px_rgba(197,160,89,0.4)]",
                       !today && inMonth && "text-foreground/70 bg-secondary/30",
                       !inMonth && "text-muted-foreground/20 bg-transparent",
@@ -250,7 +250,7 @@ const CalendarTab = ({ selectedCompany }: { selectedCompany: string }) => {
                   </span>
                   {dayItems.length > 0 && (
                     <div className={cn(
-                      "px-2.5 py-1 rounded-lg text-[10px] font-black tabular-nums",
+                      "px-2.5 py-1 rounded-lg text-[11px] font-semibold tabular-nums",
                       balance > 0 && "bg-emerald-50 text-emerald-700 border border-emerald-200/60",
                       balance < 0 && "bg-red-50 text-red-600 border border-red-200/60",
                       balance === 0 && "bg-muted/40 text-muted-foreground/50 border border-border/20",
@@ -276,7 +276,7 @@ const CalendarTab = ({ selectedCompany }: { selectedCompany: string }) => {
                         )}
                       >
                         <ArrowUpCircle size={13} className="text-blue-500 shrink-0" />
-                        <span className="text-[10px] font-bold text-blue-600 tabular-nums truncate">
+                        <span className="text-[11px] font-bold text-blue-600 tabular-nums truncate">
                           {currencyFmt(item.amount)}
                         </span>
                       </button>
@@ -294,13 +294,13 @@ const CalendarTab = ({ selectedCompany }: { selectedCompany: string }) => {
                         )}
                       >
                         <ArrowDownCircle size={13} className="text-red-400 shrink-0" />
-                        <span className="text-[10px] font-bold text-red-500 tabular-nums truncate">
+                        <span className="text-[11px] font-bold text-red-500 tabular-nums truncate">
                           {currencyFmt(item.amount)}
                         </span>
                       </button>
                     ))}
                     {totalItems > 6 && (
-                      <span className="text-[9px] font-black text-gold px-2 block pt-0.5">
+                      <span className="text-[11px] font-semibold text-gold px-2 block pt-0.5">
                         +{totalItems - 6} mais
                       </span>
                     )}
@@ -318,25 +318,25 @@ const CalendarTab = ({ selectedCompany }: { selectedCompany: string }) => {
           <div className="w-7 h-7 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center">
             <ArrowUpCircle size={14} className="text-blue-500" />
           </div>
-          <span className="text-[10px] font-black uppercase tracking-widest text-foreground/50">Entradas</span>
+          <span className="text-[11px] font-semibold uppercase tracking-wide text-foreground/50">Entradas</span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 rounded-lg bg-red-50 border border-red-100 flex items-center justify-center">
             <ArrowDownCircle size={14} className="text-red-400" />
           </div>
-          <span className="text-[10px] font-black uppercase tracking-widest text-foreground/50">Saidas</span>
+          <span className="text-[11px] font-semibold uppercase tracking-wide text-foreground/50">Saidas</span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 rounded-xl bg-gradient-to-br from-gold to-gold-light flex items-center justify-center shadow-[0_2px_6px_rgba(197,160,89,0.3)]">
-            <span className="text-[9px] font-black text-white">Hoje</span>
+            <span className="text-[11px] font-semibold text-white">Hoje</span>
           </div>
-          <span className="text-[10px] font-black uppercase tracking-widest text-foreground/50">Hoje</span>
+          <span className="text-[11px] font-semibold uppercase tracking-wide text-foreground/50">Hoje</span>
         </div>
         <div className="ml-auto flex items-center gap-2">
           <div className="px-2 py-1 rounded-lg bg-emerald-50 border border-emerald-200/60">
-            <span className="text-[9px] font-black text-emerald-700 tabular-nums">+ R$ 0,00</span>
+            <span className="text-[11px] font-semibold text-emerald-700 tabular-nums">+ R$ 0,00</span>
           </div>
-          <span className="text-[9px] font-bold text-muted-foreground/40">= Saldo do dia</span>
+          <span className="text-[11px] font-bold text-muted-foreground/40">= Saldo do dia</span>
         </div>
       </div>
 

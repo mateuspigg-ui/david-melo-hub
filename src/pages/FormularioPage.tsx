@@ -9,24 +9,11 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
-import { CheckCircle2, ClipboardList, Copy, ImagePlus, MessageCircle, Send, X } from 'lucide-react';
+import { CheckCircle2, ClipboardList, Copy, MessageCircle, Send } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import logo from '@/assets/logo.png';
 import { publishLeadAlert } from '@/lib/leadAlerts';
 import { buildClientChatUrl, clientChatExampleLink } from '@/lib/clientChatLink';
-
-const MAX_FILE_SIZE = 10 * 1024 * 1024;
-const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'application/pdf'];
-
-const sanitizeStorageFileName = (name: string) => {
-  const normalized = String(name || 'arquivo')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-zA-Z0-9._-]/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^[-.]+|[-.]+$/g, '');
-  return (normalized || 'arquivo').slice(0, 120);
-};
 
 const EVENT_TYPES = [
   { value: 'casamento', label: 'Casamento' },
@@ -77,7 +64,6 @@ export default function FormularioPage({ publicView = false }: Props) {
   const [form, setForm] = useState<FormState>(initialState);
   const [submissionCompleted, setSubmissionCompleted] = useState(false);
   const [submittedChatLink, setSubmittedChatLink] = useState<string | null>(null);
-  const [referenceFiles, setReferenceFiles] = useState<File[]>([]);
   const publicFormUrl = useMemo(() => {
     const origin = typeof window !== 'undefined' ? window.location.origin : '';
     const hostname = typeof window !== 'undefined' ? window.location.hostname : '';
@@ -192,34 +178,6 @@ export default function FormularioPage({ publicView = false }: Props) {
         }
       }
 
-      if (createdLeadId && referenceFiles.length > 0) {
-        try {
-          for (const file of referenceFiles) {
-            const safeName = sanitizeStorageFileName(file.name);
-            const filePath = `${createdLeadId}/${Date.now()}-${Math.random().toString(16).slice(2)}-${safeName}`;
-
-            const { error: uploadError } = await (db as any).storage.from('lead-files').upload(filePath, file, {
-              cacheControl: '3600',
-              upsert: false,
-            });
-            if (uploadError) throw uploadError;
-
-            const { data: publicData } = (db as any).storage.from('lead-files').getPublicUrl(filePath);
-            const fileUrl = publicData?.publicUrl || null;
-
-            await (db as any).from('lead_files').insert({
-              lead_id: createdLeadId,
-              file_name: file.name,
-              file_url: fileUrl,
-              file_type: file.type || null,
-              file_size: file.size || null,
-            });
-          }
-        } catch {
-          // Files are optional — don't block form submission on upload errors
-        }
-      }
-
       return {
         id: createdLeadId,
         chatToken,
@@ -228,7 +186,6 @@ export default function FormularioPage({ publicView = false }: Props) {
     onSuccess: (createdLead?: { id?: string; chatToken?: string }) => {
       queryClient.invalidateQueries({ queryKey: ['leads'] });
       setForm(initialState);
-      setReferenceFiles([]);
       publishLeadAlert('new', createdLead?.id);
       if (publicView) {
         setSubmissionCompleted(true);
@@ -275,7 +232,7 @@ export default function FormularioPage({ publicView = false }: Props) {
         </div>
         <div className="min-w-0 flex-1">
           <h1 className="text-2xl md:text-3xl font-display text-foreground tracking-tight uppercase leading-tight">FORMULÁRIO DE ORÇAMENTO</h1>
-          <p className="text-[10px] font-black uppercase tracking-[0.25em] text-gold mt-1">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-gold mt-1">
             {publicView ? 'Preencha para solicitar proposta' : 'Cadastro de dados do evento'}
           </p>
         </div>
@@ -292,7 +249,7 @@ export default function FormularioPage({ publicView = false }: Props) {
       </div>
 
       {submissionCompleted && publicView ? (
-        <div className="bg-white border border-gold/30 rounded-[24px] p-5 sm:p-6 md:p-10 premium-shadow text-center space-y-4">
+        <div className="bg-white border border-gold/30 rounded-xl p-5 sm:p-6 md:p-10 premium-shadow text-center space-y-4">
           <img src={logo} alt="David Melo" className="h-20 md:h-24 w-auto mx-auto object-contain" />
           <div className="mx-auto w-14 h-14 rounded-full bg-gold/15 text-gold flex items-center justify-center">
             <CheckCircle2 className="w-7 h-7" />
@@ -302,11 +259,11 @@ export default function FormularioPage({ publicView = false }: Props) {
             Recebemos seu formulário com sucesso e vamos analisar as informações para retornar com a proposta.
           </p>
           <div className="mx-auto max-w-2xl bg-gold/5 border border-gold/20 rounded-2xl px-3 sm:px-4 py-4 sm:py-5 space-y-2 text-left">
-            <p className="text-[10px] font-black uppercase tracking-[0.22em] text-gold/90 flex items-center gap-2">
-              <MessageCircle className="w-4 h-4" /> Canal de Chat e Upload
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-gold/90 flex items-center gap-2">
+              <MessageCircle className="w-4 h-4" /> Canal de Atendimento
             </p>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Neste canal você pode enviar fotos de inspirações e anexos, e nossa equipe enviará o orçamento em PDF no mesmo link.
+              Neste canal você pode conversar com nossa equipe, tirar dúvidas e receber o orçamento em PDF no mesmo link.
             </p>
             {submittedChatLink ? (
               <a href={submittedChatLink} target="_blank" rel="noreferrer" className="text-xs font-bold text-gold underline break-all">
@@ -318,7 +275,7 @@ export default function FormularioPage({ publicView = false }: Props) {
               </p>
             )}
           </div>
-          <p className="text-[11px] font-black uppercase tracking-[0.22em] text-gold/90">Confirmação de recebimento concluída</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-gold/90">Confirmação de recebimento concluída</p>
           <Button
             type="button"
             variant="outline"
@@ -332,37 +289,37 @@ export default function FormularioPage({ publicView = false }: Props) {
           </Button>
         </div>
       ) : (
-      <div className="bg-white border border-border/40 rounded-[24px] p-4 sm:p-6 md:p-8 premium-shadow space-y-6">
+      <div className="bg-white border border-border/40 rounded-xl p-4 sm:p-6 md:p-8 premium-shadow space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="md:col-span-2 space-y-2">
-            <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Título do Evento *</Label>
+            <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Título do Evento *</Label>
             <Input required value={form.title} onChange={(e) => updateField('title', e.target.value)} placeholder="Ex: Casamento Ana e Bruno" className="h-11 bg-secondary/20 border-border/10 focus:border-gold rounded-xl font-bold" />
           </div>
 
           <div className="space-y-2">
-            <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Nome *</Label>
+            <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Nome *</Label>
             <Input required value={form.first_name} onChange={(e) => updateField('first_name', e.target.value)} placeholder="Nome" className="h-11 bg-secondary/20 border-border/10 focus:border-gold rounded-xl font-bold" />
           </div>
 
           <div className="space-y-2">
-            <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Sobrenome *</Label>
+            <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Sobrenome *</Label>
             <Input required value={form.last_name} onChange={(e) => updateField('last_name', e.target.value)} placeholder="Sobrenome" className="h-11 bg-secondary/20 border-border/10 focus:border-gold rounded-xl font-bold" />
           </div>
 
           <div className="space-y-2">
-            <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Telefone *</Label>
+            <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Telefone *</Label>
             <Input required value={form.phone} onChange={(e) => updateField('phone', e.target.value)} placeholder="(00) 00000-0000" className="h-11 bg-secondary/20 border-border/10 focus:border-gold rounded-xl font-bold" />
           </div>
 
           <div className="space-y-2">
-            <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Tipo de Evento *</Label>
+            <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Tipo de Evento *</Label>
             <Select value={form.event_type} onValueChange={(value) => updateField('event_type', value)}>
-              <SelectTrigger className="h-11 bg-secondary/20 border-border/10 focus:ring-gold rounded-xl font-bold uppercase text-[10px] tracking-widest text-foreground">
+              <SelectTrigger className="h-11 bg-secondary/20 border-border/10 focus:ring-gold rounded-xl font-bold uppercase text-[11px] tracking-wide text-foreground">
                 <SelectValue placeholder="Selecione" />
               </SelectTrigger>
               <SelectContent className="bg-white border-border/40 rounded-xl">
                 {EVENT_TYPES.map((item) => (
-                  <SelectItem key={item.value} value={item.value} className="font-bold text-[10px] uppercase tracking-widest py-3">
+                  <SelectItem key={item.value} value={item.value} className="font-bold text-[11px] uppercase tracking-wide py-3">
                     {item.label}
                   </SelectItem>
                 ))}
@@ -371,82 +328,41 @@ export default function FormularioPage({ publicView = false }: Props) {
           </div>
 
           <div className="space-y-2">
-            <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Serviço</Label>
+            <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Serviço</Label>
             <Select value={form.service_type} onValueChange={(value) => updateField('service_type', value)}>
-              <SelectTrigger className="h-11 bg-secondary/20 border-border/10 focus:ring-gold rounded-xl font-bold uppercase text-[10px] tracking-widest text-foreground">
+              <SelectTrigger className="h-11 bg-secondary/20 border-border/10 focus:ring-gold rounded-xl font-bold uppercase text-[11px] tracking-wide text-foreground">
                 <SelectValue placeholder="Selecione (opcional)" />
               </SelectTrigger>
               <SelectContent className="bg-white border-border/40 rounded-xl">
-                <SelectItem value="buffet_e_decoracao" className="font-bold text-[10px] uppercase tracking-widest py-3">Buffet e Decoração</SelectItem>
-                <SelectItem value="buffet_e_servico" className="font-bold text-[10px] uppercase tracking-widest py-3">Buffet e Serviço</SelectItem>
-                <SelectItem value="somente_decoracao" className="font-bold text-[10px] uppercase tracking-widest py-3">Somente Decoração</SelectItem>
+                <SelectItem value="buffet_e_decoracao" className="font-bold text-[11px] uppercase tracking-wide py-3">Buffet e Decoração</SelectItem>
+                <SelectItem value="buffet_e_servico" className="font-bold text-[11px] uppercase tracking-wide py-3">Buffet e Serviço</SelectItem>
+                <SelectItem value="somente_decoracao" className="font-bold text-[11px] uppercase tracking-wide py-3">Somente Decoração</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
           <div className="md:col-span-2 space-y-2">
-            <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Local *</Label>
+            <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Local *</Label>
             <Input required value={form.event_location} onChange={(e) => updateField('event_location', e.target.value)} placeholder="Cidade, salão, buffet..." className="h-11 bg-secondary/20 border-border/10 focus:border-gold rounded-xl font-bold" />
           </div>
 
           <div className="space-y-2">
-            <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Data *</Label>
+            <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Data *</Label>
             <Input required type="date" value={form.event_date} onChange={(e) => updateField('event_date', e.target.value)} className="h-11 bg-secondary/20 border-border/10 focus:border-gold rounded-xl font-bold" />
           </div>
 
           <div className="space-y-2">
-            <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Horário *</Label>
+            <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Horário *</Label>
             <Input required type="time" value={form.event_time} onChange={(e) => updateField('event_time', e.target.value)} className="h-11 bg-secondary/20 border-border/10 focus:border-gold rounded-xl font-bold" />
           </div>
 
           <div className="space-y-2">
-            <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Quantidade de Convidados *</Label>
+            <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Quantidade de Convidados *</Label>
             <Input required type="number" min="1" value={form.guest_count} onChange={(e) => updateField('guest_count', e.target.value)} placeholder="Ex: 150" className="h-11 bg-secondary/20 border-border/10 focus:border-gold rounded-xl font-bold" />
           </div>
 
           <div className="md:col-span-2 space-y-2">
-            <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Fotos de Referência</Label>
-            <div className="relative">
-              <Input
-                type="file"
-                multiple
-                accept="image/*,.pdf"
-                onChange={(e) => {
-                  const selected = Array.from(e.target.files || []);
-                  const valid = selected.filter((f) => f.size <= MAX_FILE_SIZE);
-                  if (valid.length < selected.length) {
-                    toast({ title: 'Arquivo ignorado', description: 'Arquivos acima de 10MB foram excluídos.', variant: 'destructive' });
-                  }
-                  setReferenceFiles((prev) => [...prev, ...valid]);
-                  e.target.value = '';
-                }}
-                className="h-11 bg-secondary/20 border-border/10 focus:border-gold rounded-xl font-bold file:mr-3 file:rounded-lg file:border-0 file:bg-gold/10 file:px-3 file:py-1 file:text-[10px] file:font-black file:uppercase file:tracking-widest file:text-gold"
-              />
-            </div>
-            <p className="text-[10px] text-muted-foreground/70 font-bold ml-1">
-              Envie fotos de inspiração, decoração ou referência do evento (imagens ou PDF, máx. 10MB cada).
-            </p>
-            {referenceFiles.length > 0 && (
-              <div className="flex flex-wrap gap-2 mt-2">
-                {referenceFiles.map((file, idx) => (
-                  <div key={`${file.name}-${idx}`} className="flex items-center gap-2 bg-gold/5 border border-gold/20 rounded-lg px-3 py-1.5 text-xs font-bold text-foreground">
-                    <ImagePlus className="w-3.5 h-3.5 text-gold shrink-0" />
-                    <span className="max-w-[140px] truncate">{file.name}</span>
-                    <button
-                      type="button"
-                      onClick={() => setReferenceFiles((prev) => prev.filter((_, i) => i !== idx))}
-                      className="ml-1 text-muted-foreground hover:text-destructive transition-colors"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <div className="md:col-span-2 space-y-2">
-            <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Observação</Label>
+            <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Observação</Label>
             <Textarea value={form.notes} onChange={(e) => updateField('notes', e.target.value)} rows={5} placeholder="Detalhes adicionais do evento, preferências e informações importantes..." className="bg-secondary/20 border-border/10 focus:border-gold rounded-xl resize-none" />
           </div>
         </div>
@@ -455,7 +371,7 @@ export default function FormularioPage({ publicView = false }: Props) {
           <Button
             onClick={() => mutation.mutate()}
             disabled={mutation.isPending}
-            className="w-full md:w-auto bg-gradient-gold hover:opacity-90 text-white font-black h-11 px-6 md:px-10 rounded-xl shadow-gold uppercase text-[11px] tracking-[0.2em]"
+            className="w-full md:w-auto bg-gradient-gold hover:opacity-90 text-white font-semibold h-11 px-6 md:px-10 rounded-xl shadow-gold uppercase text-[11px] tracking-wide"
           >
             <Send className="w-4 h-4 mr-2" />
             {mutation.isPending ? 'Enviando...' : 'Enviar Orçamento'}

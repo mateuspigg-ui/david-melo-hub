@@ -57,7 +57,7 @@ const MovimentacoesEstoquePage = () => {
       </div>
 
       <div className="px-2">
-        <div className="bg-white rounded-[28px] border border-border/30 p-5 premium-shadow grid grid-cols-1 md:grid-cols-5 gap-4">
+        <div className="bg-white rounded-xl border border-border/30 p-5 premium-shadow grid grid-cols-1 md:grid-cols-5 gap-4">
           <div className="relative md:col-span-2">
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <Input className="pl-10 h-11 rounded-xl" placeholder="Buscar por item, cliente, evento, usuário..." value={search} onChange={(e) => setSearch(e.target.value)} />
@@ -69,9 +69,9 @@ const MovimentacoesEstoquePage = () => {
       </div>
 
       <div className="px-2">
-        <div className="bg-white rounded-[30px] border border-border/30 premium-shadow overflow-auto">
+        <div className="bg-white rounded-xl border border-border/30 premium-shadow overflow-auto">
           <table className="w-full min-w-[1300px]">
-            <thead className="bg-secondary/30 text-[10px] uppercase tracking-[0.16em] text-muted-foreground/80">
+            <thead className="bg-secondary/30 text-[11px] uppercase tracking-wide text-muted-foreground/80">
               <tr>
                 <th className="text-left p-4">Data / Hora</th>
                 <th className="text-left p-4">Tipo</th>
@@ -89,7 +89,7 @@ const MovimentacoesEstoquePage = () => {
               {!isLoading && filtered.map((movement) => (
                 <tr key={movement.id} className="border-t border-border/30 text-sm">
                   <td className="p-4">{new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(movement.created_at))}</td>
-                  <td className="p-4"><span className="inline-flex px-2 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-gold/10 text-gold">{statusLabel(movement.movement_type)}</span></td>
+                  <td className="p-4"><span className="inline-flex px-2 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-gold/10 text-gold">{statusLabel(movement.movement_type)}</span></td>
                   <td className="p-4">{movement.inventory_items?.name || '-'}</td>
                   <td className="p-4">{movement.inventory_items?.category ? categoryLabel(movement.inventory_items.category) : '-'}</td>
                   <td className="p-4">{movement.previous_quantity ?? '-'}</td>

@@ -178,7 +178,7 @@ export default function NotasFiscaisPage() {
         </div>
 
         <div className="space-y-1">
-          <Label className="text-[10px] uppercase tracking-widest text-muted-foreground">Status NF</Label>
+          <Label className="text-[11px] uppercase tracking-wide text-muted-foreground">Status NF</Label>
           <Select value={statusFilter} onValueChange={setStatusFilter}>
             <SelectTrigger className="h-12 rounded-xl bg-white border-border/30"><SelectValue /></SelectTrigger>
             <SelectContent>
@@ -194,7 +194,7 @@ export default function NotasFiscaisPage() {
 
         {companies.length > 0 && (
           <div className="space-y-1">
-            <Label className="text-[10px] uppercase tracking-widest text-muted-foreground">Empresa</Label>
+            <Label className="text-[11px] uppercase tracking-wide text-muted-foreground">Empresa</Label>
             <Select value={companyFilter} onValueChange={setCompanyFilter}>
               <SelectTrigger className="h-12 rounded-xl bg-white border-border/30"><SelectValue /></SelectTrigger>
               <SelectContent>
@@ -229,13 +229,13 @@ export default function NotasFiscaisPage() {
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className={cn("inline-flex items-center rounded-full border px-2.5 py-1 text-[9px] uppercase tracking-wider font-black", getInvoiceStatusClass(invoice.status))}>
+                      <span className={cn("inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] uppercase tracking-wider font-semibold", getInvoiceStatusClass(invoice.status))}>
                         <FileText className="w-3 h-3 mr-1" /> NF {getInvoiceStatusLabel(invoice.status)}
                       </span>
                       {invoice.invoice_number && (
-                        <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-bold">Nº {invoice.invoice_number}</span>
+                        <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-bold">Nº {invoice.invoice_number}</span>
                       )}
-                      <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-bold">
+                      <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-bold">
                         {invoice.created_at ? format(new Date(invoice.created_at), "dd/MM/yyyy HH:mm") : "Sem data"}
                       </span>
                     </div>
@@ -255,7 +255,7 @@ export default function NotasFiscaisPage() {
                         type="button"
                         size="sm"
                         variant="outline"
-                        className="h-8 px-3 rounded-lg text-[9px] font-black uppercase tracking-wider"
+                        className="h-8 px-3 rounded-lg text-[11px] font-semibold uppercase tracking-wider"
                         onClick={() => window.open(invoice.pdf_url!, "_blank", "noopener,noreferrer")}
                       >
                         PDF
@@ -266,7 +266,7 @@ export default function NotasFiscaisPage() {
                         type="button"
                         size="sm"
                         variant="outline"
-                        className="h-8 px-3 rounded-lg text-[9px] font-black uppercase tracking-wider"
+                        className="h-8 px-3 rounded-lg text-[11px] font-semibold uppercase tracking-wider"
                         onClick={() => window.open(invoice.xml_url!, "_blank", "noopener,noreferrer")}
                       >
                         XML
@@ -278,7 +278,7 @@ export default function NotasFiscaisPage() {
                         size="sm"
                         variant="outline"
                         disabled={cancelInvoiceMutation.isPending}
-                        className="h-8 px-3 rounded-lg text-[9px] font-black uppercase tracking-wider border-destructive/30 text-destructive hover:bg-destructive hover:text-white"
+                        className="h-8 px-3 rounded-lg text-[11px] font-semibold uppercase tracking-wider border-destructive/30 text-destructive hover:bg-destructive hover:text-white"
                         onClick={() => {
                           const reason = window.prompt("Informe o motivo do cancelamento:", "Cancelamento solicitado pelo cliente") || "";
                           if (!reason.trim()) return;

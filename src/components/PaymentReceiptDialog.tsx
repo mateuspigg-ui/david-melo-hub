@@ -245,7 +245,7 @@ export const PaymentReceiptDialog = ({ open, onOpenChange, data }: Props) => {
 
         <div className="space-y-4">
           <div className="space-y-2">
-            <label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Empresa Emissora do Recibo</label>
+            <label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Empresa Emissora do Recibo</label>
             <Select value={selectedCompanyId} onValueChange={setSelectedCompanyId} disabled={loading}>
               <SelectTrigger className="bg-secondary/30 border-border/40 focus:ring-gold h-11 rounded-lg">
                 <SelectValue placeholder={loading ? "Carregando..." : "Selecione a empresa"} />
@@ -272,7 +272,7 @@ export const PaymentReceiptDialog = ({ open, onOpenChange, data }: Props) => {
               </div>
             </div>
 
-            <p className="text-center font-black text-sm uppercase tracking-[0.3em] my-4">Recibo</p>
+            <p className="text-center font-semibold text-sm uppercase tracking-wide my-4">Recibo</p>
 
             <p className="leading-relaxed text-muted-foreground">
               Recebi(emos) de <span className="font-bold text-foreground">{companyForReceipt.trade_name || companyForReceipt.legal_name || "—"}</span>
@@ -291,15 +291,15 @@ export const PaymentReceiptDialog = ({ open, onOpenChange, data }: Props) => {
             <div className="flex justify-center pt-10">
               <div className="text-center w-72">
                 <div className="border-t border-foreground/40 mb-2" />
-                <p className="text-[10px] font-bold uppercase">{data.supplierName || companyForReceipt.trade_name || "—"}</p>
-                {data.supplierCpfCnpj && <p className="text-[9px] text-muted-foreground">CPF/CNPJ: {data.supplierCpfCnpj}</p>}
+                <p className="text-[11px] font-bold uppercase">{data.supplierName || companyForReceipt.trade_name || "—"}</p>
+                {data.supplierCpfCnpj && <p className="text-[11px] text-muted-foreground">CPF/CNPJ: {data.supplierCpfCnpj}</p>}
               </div>
             </div>
           </div>
         </div>
 
         <DialogFooter className="gap-2">
-          <Button onClick={() => onOpenChange(false)} variant="ghost" className="font-bold uppercase text-[10px] tracking-widest">
+          <Button onClick={() => onOpenChange(false)} variant="ghost" className="font-bold uppercase text-[11px] tracking-wide">
             <X size={14} className="mr-2" /> Fechar
           </Button>
           <Button onClick={handlePrint} disabled={!selectedCompany} className="bg-gradient-gold hover:opacity-90 text-white font-bold">

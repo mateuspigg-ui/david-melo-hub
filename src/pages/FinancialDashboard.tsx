@@ -439,7 +439,7 @@ const FinancialDashboard = () => {
                   <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-gold/10 to-gold/5 flex items-center justify-center border border-gold/10">
                     <Landmark size={14} className="text-gold/70" />
                   </div>
-                  <p className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground/50">Empresa / CNPJ</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/50">Empresa / CNPJ</p>
                 </div>
                 <select value={selectedCompany} onChange={(e) => setSelectedCompany(e.target.value)} className="h-12 w-full rounded-xl border border-border/20 px-4 text-sm bg-white/60 focus:ring-2 focus:ring-gold/20 focus:border-gold/30 transition-all font-medium">
                   <option value="all">Consolidado (todas as empresas)</option>
@@ -457,10 +457,10 @@ const FinancialDashboard = () => {
           <div className="relative inline-flex">
             <div className="absolute inset-0 bg-gold/10 rounded-2xl blur-lg pointer-events-none" />
             <TabsList className="relative bg-white/90 backdrop-blur-xl rounded-2xl border border-border/15 p-1.5 h-14 shadow-[0_8px_30px_-8px_rgba(0,0,0,0.06)]">
-              <TabsTrigger value="dashboard" className="text-[10px] font-black uppercase tracking-[0.15em] rounded-xl px-8 h-10 data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold data-[state=active]:via-gold/90 data-[state=active]:to-gold/80 data-[state=active]:text-white data-[state=active]:shadow-lg data-[state=active]:shadow-gold/25 transition-all duration-300">
+              <TabsTrigger value="dashboard" className="text-[11px] font-semibold uppercase tracking-wide rounded-xl px-8 h-10 data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold data-[state=active]:via-gold/90 data-[state=active]:to-gold/80 data-[state=active]:text-white data-[state=active]:shadow-lg data-[state=active]:shadow-gold/25 transition-all duration-300">
                 <Receipt size={13} className="mr-2" />Dashboard
               </TabsTrigger>
-              <TabsTrigger value="calendario" className="text-[10px] font-black uppercase tracking-[0.15em] rounded-xl px-8 h-10 data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold data-[state=active]:via-gold/90 data-[state=active]:to-gold/80 data-[state=active]:text-white data-[state=active]:shadow-lg data-[state=active]:shadow-gold/25 transition-all duration-300">
+              <TabsTrigger value="calendario" className="text-[11px] font-semibold uppercase tracking-wide rounded-xl px-8 h-10 data-[state=active]:bg-gradient-to-r data-[state=active]:from-gold data-[state=active]:via-gold/90 data-[state=active]:to-gold/80 data-[state=active]:text-white data-[state=active]:shadow-lg data-[state=active]:shadow-gold/25 transition-all duration-300">
                 <Calendar size={13} className="mr-2" />Calendário
               </TabsTrigger>
             </TabsList>
@@ -477,8 +477,8 @@ const FinancialDashboard = () => {
                 </div>
               </div>
               <div className="text-center">
-                <p className="text-[10px] font-black uppercase tracking-[0.4em] text-gold animate-pulse">Carregando dados...</p>
-                <p className="text-[9px] text-muted-foreground/40 mt-1.5">Aguarde um momento</p>
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-gold animate-pulse">Carregando dados...</p>
+                <p className="text-[11px] text-muted-foreground/40 mt-1.5">Aguarde um momento</p>
               </div>
             </div>
           ) : (
@@ -486,8 +486,7 @@ const FinancialDashboard = () => {
               {/* KPI Cards */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                 {/* Saldo Hoje */}
-                <div className="group relative overflow-hidden rounded-[28px] border border-emerald-200/20 bg-gradient-to-br from-white via-emerald-50/[0.03] to-emerald-50/[0.06] shadow-[0_8px_40px_-12px_rgba(16,185,129,0.1)] hover:shadow-[0_16px_60px_-12px_rgba(16,185,129,0.18)] transition-all duration-500">
-                  <div className="absolute -top-24 -right-24 w-48 h-48 bg-gradient-to-br from-emerald-500/[0.04] to-transparent rounded-full blur-3xl group-hover:from-emerald-500/[0.08] transition-all duration-700 pointer-events-none" />
+                <div className="group relative overflow-hidden rounded-xl border border-emerald-200/20 bg-gradient-to-br from-white via-emerald-50/[0.03] to-emerald-50/[0.06] shadow-[0_8px_40px_-12px_rgba(16,185,129,0.1)] hover:shadow-[0_16px_60px_-12px_rgba(16,185,129,0.18)] transition-all duration-500">
                   <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent" />
                   <div className="relative p-7">
                     <div className="flex items-center justify-between mb-8">
@@ -497,16 +496,15 @@ const FinancialDashboard = () => {
                           <Landmark size={22} className="text-emerald-600" />
                         </div>
                       </div>
-                      <span className="text-[8px] font-black uppercase tracking-[0.25em] text-emerald-600/60 bg-emerald-50/80 px-3.5 py-1.5 rounded-xl border border-emerald-200/30">Hoje</span>
+                      <span className="text-[11px] font-semibold uppercase tracking-wide text-emerald-600/60 bg-emerald-50/80 px-3.5 py-1.5 rounded-xl border border-emerald-200/30">Hoje</span>
                     </div>
-                    <p className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground/40 mb-2">Saldo Hoje</p>
-                    <p className="text-[28px] font-display font-black tracking-tight text-foreground tabular-nums leading-none">{fmt(stats.saldoHoje)}</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/40 mb-2">Saldo Hoje</p>
+                    <p className="text-[28px] font-display font-semibold tracking-tight text-foreground tabular-nums leading-none">{fmt(stats.saldoHoje)}</p>
                   </div>
                 </div>
 
                 {/* Movimentações previstas */}
-                <div className="group relative overflow-hidden rounded-[28px] border border-gold/10 bg-gradient-to-br from-white via-gold/[0.01] to-gold/[0.03] shadow-[0_8px_40px_-12px_rgba(197,160,89,0.1)] hover:shadow-[0_16px_60px_-12px_rgba(197,160,89,0.18)] transition-all duration-500">
-                  <div className="absolute -top-24 -right-24 w-48 h-48 bg-gradient-to-br from-gold/[0.04] to-transparent rounded-full blur-3xl group-hover:from-gold/[0.08] transition-all duration-700 pointer-events-none" />
+                <div className="group relative overflow-hidden rounded-xl border border-gold/10 bg-gradient-to-br from-white via-gold/[0.01] to-gold/[0.03] shadow-[0_8px_40px_-12px_rgba(197,160,89,0.1)] hover:shadow-[0_16px_60px_-12px_rgba(197,160,89,0.18)] transition-all duration-500">
                   <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold/50 to-transparent" />
                   <div className="relative p-7">
                     <div className="flex items-center justify-between mb-8">
@@ -516,19 +514,18 @@ const FinancialDashboard = () => {
                           <TrendingUp size={22} className="text-gold" />
                         </div>
                       </div>
-                      <span className="text-[8px] font-black uppercase tracking-[0.25em] text-gold/60 bg-gold/5 px-3.5 py-1.5 rounded-xl border border-gold/15">Previsão</span>
+                      <span className="text-[11px] font-semibold uppercase tracking-wide text-gold/60 bg-gold/5 px-3.5 py-1.5 rounded-xl border border-gold/15">Previsão</span>
                     </div>
-                    <p className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground/40 mb-2">Movimentações previstas para hoje</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/40 mb-2">Movimentações previstas para hoje</p>
                     <p className={cn(
-                      "text-[28px] font-display font-black tracking-tight tabular-nums leading-none",
+                      "text-[28px] font-display font-semibold tracking-tight tabular-nums leading-none",
                       stats.movPrevistasHoje >= 0 ? "text-emerald-600" : "text-red-400"
                     )}>{fmt(stats.movPrevistasHoje)}</p>
                   </div>
                 </div>
 
                 {/* Saldo previsto */}
-                <div className="group relative overflow-hidden rounded-[28px] border border-amber-200/20 bg-gradient-to-br from-white via-amber-50/[0.03] to-amber-50/[0.06] shadow-[0_8px_40px_-12px_rgba(245,158,11,0.1)] hover:shadow-[0_16px_60px_-12px_rgba(245,158,11,0.18)] transition-all duration-500">
-                  <div className="absolute -top-24 -right-24 w-48 h-48 bg-gradient-to-br from-amber-500/[0.04] to-transparent rounded-full blur-3xl group-hover:from-amber-500/[0.08] transition-all duration-700 pointer-events-none" />
+                <div className="group relative overflow-hidden rounded-xl border border-amber-200/20 bg-gradient-to-br from-white via-amber-50/[0.03] to-amber-50/[0.06] shadow-[0_8px_40px_-12px_rgba(245,158,11,0.1)] hover:shadow-[0_16px_60px_-12px_rgba(245,158,11,0.18)] transition-all duration-500">
                   <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400/50 to-transparent" />
                   <div className="relative p-7">
                     <div className="flex items-center justify-between mb-8">
@@ -538,11 +535,11 @@ const FinancialDashboard = () => {
                           <DollarSign size={22} className="text-amber-500" />
                         </div>
                       </div>
-                      <span className="text-[8px] font-black uppercase tracking-[0.25em] text-amber-600/60 bg-amber-50/80 px-3.5 py-1.5 rounded-xl border border-amber-200/30">Projetado</span>
+                      <span className="text-[11px] font-semibold uppercase tracking-wide text-amber-600/60 bg-amber-50/80 px-3.5 py-1.5 rounded-xl border border-amber-200/30">Projetado</span>
                     </div>
-                    <p className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground/40 mb-2">Saldo previsto para hoje</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/40 mb-2">Saldo previsto para hoje</p>
                     <p className={cn(
-                      "text-[28px] font-display font-black tracking-tight tabular-nums leading-none",
+                      "text-[28px] font-display font-semibold tracking-tight tabular-nums leading-none",
                       stats.saldoPrevisto >= 0 ? "text-emerald-600" : "text-red-400"
                     )}>{fmt(stats.saldoPrevisto)}</p>
                   </div>
@@ -553,8 +550,7 @@ const FinancialDashboard = () => {
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {/* Left: Pagamentos e Recebimentos */}
                 <div className="lg:col-span-2">
-                  <div className="relative overflow-hidden rounded-[28px] border border-border/15 bg-white/80 backdrop-blur-xl shadow-[0_8px_40px_-12px_rgba(0,0,0,0.06)]">
-                    <div className="absolute -top-24 -right-24 w-48 h-48 bg-gradient-to-br from-gold/[0.03] to-transparent rounded-full blur-3xl pointer-events-none" />
+                  <div className="relative overflow-hidden rounded-xl border border-border/15 bg-white/80 backdrop-blur-xl shadow-[0_8px_40px_-12px_rgba(0,0,0,0.06)]">
                     <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold/40 to-transparent" />
 
                     <div className="relative px-8 pt-8 pb-6">
@@ -569,7 +565,7 @@ const FinancialDashboard = () => {
                           </div>
                           <div>
                             <h3 className="text-lg font-bold text-foreground tracking-tight">Pagamentos e Recebimentos</h3>
-                            <p className="text-[10px] text-muted-foreground/40 mt-0.5 font-medium">Valores por parcela no período</p>
+                            <p className="text-[11px] text-muted-foreground/40 mt-0.5 font-medium">Valores por parcela no período</p>
                           </div>
                         </div>
                         <div className="flex items-center gap-2.5 bg-gradient-to-r from-gold/8 via-gold/4 to-transparent border border-gold/10 rounded-xl px-4 py-2">
@@ -583,11 +579,11 @@ const FinancialDashboard = () => {
                         <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-gold/15 to-transparent" />
                         <div className="flex flex-wrap items-end gap-3">
                           <div className="space-y-1.5">
-                            <Label className="text-[9px] font-bold uppercase tracking-[0.15em] text-muted-foreground/50">Periodo inicial</Label>
+                            <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground/50">Periodo inicial</Label>
                             <Input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} className="h-10 rounded-xl border-border/25 text-[13px] px-4 bg-white/70 focus:ring-2 focus:ring-gold/20 focus:border-gold/30 transition-all" />
                           </div>
                           <div className="space-y-1.5">
-                            <Label className="text-[9px] font-bold uppercase tracking-[0.15em] text-muted-foreground/50">Periodo final</Label>
+                            <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground/50">Periodo final</Label>
                             <Input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} className="h-10 rounded-xl border-border/25 text-[13px] px-4 bg-white/70 focus:ring-2 focus:ring-gold/20 focus:border-gold/30 transition-all" />
                           </div>
                         </div>
@@ -598,10 +594,10 @@ const FinancialDashboard = () => {
                         <table className="w-full">
                           <thead>
                             <tr className="bg-gradient-to-r from-foreground/[0.02] to-foreground/[0.01]">
-                              <th className="text-left py-3.5 px-5 text-[9px] font-black uppercase tracking-[0.15em] text-muted-foreground/40 w-[180px]">Tipo</th>
-                              <th className="text-right py-3.5 px-5 text-[9px] font-black uppercase tracking-[0.15em] text-muted-foreground/40">Em Aberto</th>
-                              <th className="text-right py-3.5 px-5 text-[9px] font-black uppercase tracking-[0.15em] text-muted-foreground/40">Vencidos</th>
-                              <th className="text-right py-3.5 px-5 text-[9px] font-black uppercase tracking-[0.15em] text-muted-foreground/40">Total</th>
+                              <th className="text-left py-3.5 px-5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/40 w-[180px]">Tipo</th>
+                              <th className="text-right py-3.5 px-5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/40">Em Aberto</th>
+                              <th className="text-right py-3.5 px-5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/40">Vencidos</th>
+                              <th className="text-right py-3.5 px-5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/40">Total</th>
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-border/8">
@@ -616,7 +612,7 @@ const FinancialDashboard = () => {
                                   </div>
                                   <div>
                                     <p className="text-[13px] font-semibold text-foreground">A Receber</p>
-                                    <p className="text-[9px] text-muted-foreground/40 font-medium">Receitas pendentes</p>
+                                    <p className="text-[11px] text-muted-foreground/40 font-medium">Receitas pendentes</p>
                                   </div>
                                 </div>
                               </td>
@@ -644,7 +640,7 @@ const FinancialDashboard = () => {
                                   </div>
                                   <div>
                                     <p className="text-[13px] font-semibold text-foreground">A Pagar</p>
-                                    <p className="text-[9px] text-muted-foreground/40 font-medium">Despesas pendentes</p>
+                                    <p className="text-[11px] text-muted-foreground/40 font-medium">Despesas pendentes</p>
                                   </div>
                                 </div>
                               </td>
@@ -673,7 +669,7 @@ const FinancialDashboard = () => {
                               </td>
                               <td className="py-4 px-5 text-right">
                                 <div className="inline-flex items-center gap-2 bg-gradient-to-r from-gold/10 to-gold/5 px-3.5 py-1 rounded-xl border border-gold/15">
-                                  <span className="font-display text-[15px] tabular-nums text-gold font-black">{fmt(stats.receitaTotal + stats.despesaTotal)}</span>
+                                  <span className="font-display text-[15px] tabular-nums text-gold font-semibold">{fmt(stats.receitaTotal + stats.despesaTotal)}</span>
                                 </div>
                               </td>
                             </tr>
@@ -686,8 +682,7 @@ const FinancialDashboard = () => {
 
                 {/* Right: Saldo das contas */}
                 <div className="lg:col-span-1">
-                  <div className="relative overflow-hidden rounded-[28px] border border-border/15 bg-white/80 backdrop-blur-xl shadow-[0_8px_40px_-12px_rgba(0,0,0,0.06)] h-full flex flex-col">
-                    <div className="absolute -top-20 -right-20 w-40 h-40 bg-gradient-to-br from-gold/[0.03] to-transparent rounded-full blur-3xl pointer-events-none" />
+                  <div className="relative overflow-hidden rounded-xl border border-border/15 bg-white/80 backdrop-blur-xl shadow-[0_8px_40px_-12px_rgba(0,0,0,0.06)] h-full flex flex-col">
                     <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold/40 to-transparent" />
 
                     <div className="relative px-7 pt-7 pb-5 flex-1 flex flex-col">
@@ -702,7 +697,7 @@ const FinancialDashboard = () => {
                           </div>
                           <div>
                             <h3 className="text-[15px] font-bold text-foreground tracking-tight">Saldo das contas</h3>
-                            <p className="text-[10px] text-muted-foreground/40 mt-0.5 font-medium">{format(new Date(), 'dd/MM/yyyy')}</p>
+                            <p className="text-[11px] text-muted-foreground/40 mt-0.5 font-medium">{format(new Date(), 'dd/MM/yyyy')}</p>
                           </div>
                         </div>
                         <button onClick={() => setShowValues(!showValues)} className="w-8 h-8 rounded-xl bg-secondary/30 flex items-center justify-center border border-border/10 hover:bg-gold/5 hover:border-gold/15 transition-all duration-200">
@@ -737,7 +732,7 @@ const FinancialDashboard = () => {
                                       </div>
                                       <div className="ml-4 mt-1">
                                         {(acc.agency || acc.account_number) && (
-                                          <p className="text-[9px] text-muted-foreground/35 tabular-nums font-medium">
+                                          <p className="text-[11px] text-muted-foreground/35 tabular-nums font-medium">
                                             {acc.agency && `Ag. ${acc.agency}`}
                                             {acc.agency && acc.account_number && <span className="mx-1 text-border/30">·</span>}
                                             {acc.account_number && `Cc ${acc.account_number}${acc.account_digit || ''}`}
@@ -766,10 +761,10 @@ const FinancialDashboard = () => {
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
                               <div className="w-2 h-2 rounded-full bg-gold" />
-                              <p className="text-[9px] font-black uppercase tracking-[0.15em] text-muted-foreground/40">Saldo Total</p>
+                              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/40">Saldo Total</p>
                             </div>
                             <div className="bg-gradient-to-r from-gold/10 to-gold/5 px-3.5 py-1.5 rounded-xl border border-gold/15">
-                              <p className="text-[15px] font-display font-black tabular-nums text-gold">
+                              <p className="text-[15px] font-display font-semibold tabular-nums text-gold">
                                 {showValues ? fmt(stats.saldoHoje) : '···'}
                               </p>
                             </div>
@@ -808,7 +803,7 @@ const FinancialDashboard = () => {
               <div className="space-y-6">
                 {/* Receber x Pagar */}
                 {chartData.length > 0 && (
-                  <div className="relative overflow-hidden rounded-[28px] border border-border/15 bg-white/80 backdrop-blur-xl shadow-[0_8px_40px_-12px_rgba(0,0,0,0.06)]">
+                  <div className="relative overflow-hidden rounded-xl border border-border/15 bg-white/80 backdrop-blur-xl shadow-[0_8px_40px_-12px_rgba(0,0,0,0.06)]">
                     <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
                     <div className="px-8 pt-7 pb-6">
                       <div className="flex items-center justify-between mb-6">
@@ -821,10 +816,10 @@ const FinancialDashboard = () => {
                           </div>
                           <div>
                             <h3 className="text-[15px] font-bold text-foreground tracking-tight">Receber x Pagar</h3>
-                            <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/40 mt-0.5">Fluxo diário no período</p>
+                            <p className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground/40 mt-0.5">Fluxo diário no período</p>
                           </div>
                         </div>
-                        <div className="flex items-center gap-4 text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">
+                        <div className="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/40">
                           <div className="flex items-center gap-1.5"><div className="w-2.5 h-2.5 rounded-full bg-gold" /> A receber</div>
                           <div className="flex items-center gap-1.5"><div className="w-2.5 h-2.5 rounded-full bg-rose-400" /> A pagar</div>
                         </div>
@@ -851,7 +846,7 @@ const FinancialDashboard = () => {
 
                 {/* Receitas x Despesas */}
                 {monthlyChartData.length > 0 && (
-                  <div className="relative overflow-hidden rounded-[28px] border border-border/15 bg-white/80 backdrop-blur-xl shadow-[0_8px_40px_-12px_rgba(0,0,0,0.06)]">
+                  <div className="relative overflow-hidden rounded-xl border border-border/15 bg-white/80 backdrop-blur-xl shadow-[0_8px_40px_-12px_rgba(0,0,0,0.06)]">
                     <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#3B82F6]/30 to-transparent" />
                     <div className="px-8 pt-7 pb-6">
                       <div className="flex items-center justify-between mb-6">
@@ -864,10 +859,10 @@ const FinancialDashboard = () => {
                           </div>
                           <div>
                             <h3 className="text-[15px] font-bold text-foreground tracking-tight">Receitas x Despesas</h3>
-                            <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/40 mt-0.5">Totais mensais no período</p>
+                            <p className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground/40 mt-0.5">Totais mensais no período</p>
                           </div>
                         </div>
-                        <div className="flex items-center gap-4 text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">
+                        <div className="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/40">
                           <div className="flex items-center gap-1.5"><div className="w-2.5 h-2.5 rounded-full bg-[#3B82F6]" /> Receita</div>
                           <div className="flex items-center gap-1.5"><div className="w-2.5 h-2.5 rounded-full bg-[#EF4444]" /> Despesa</div>
                         </div>
@@ -900,7 +895,7 @@ const FinancialDashboard = () => {
                 {/* Fluxo de Caixa */}
                 {cashFlowChartData.length > 0 && (() => {
                   return (
-                    <div className="relative overflow-hidden rounded-[28px] border border-border/15 bg-white/80 backdrop-blur-xl shadow-[0_8px_40px_-12px_rgba(0,0,0,0.06)]">
+                    <div className="relative overflow-hidden rounded-xl border border-border/15 bg-white/80 backdrop-blur-xl shadow-[0_8px_40px_-12px_rgba(0,0,0,0.06)]">
                       <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#3B82F6]/30 to-transparent" />
                       <div className="px-8 pt-7 pb-6">
                         <div className="flex items-center justify-between mb-6">
@@ -913,10 +908,10 @@ const FinancialDashboard = () => {
                             </div>
                             <div>
                               <h3 className="text-[15px] font-bold text-foreground tracking-tight">Fluxo de caixa</h3>
-                              <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/40 mt-0.5">Saldo projetado por dia no período</p>
+                              <p className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground/40 mt-0.5">Saldo projetado por dia no período</p>
                             </div>
                           </div>
-                          <div className="flex items-center gap-4 text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">
+                          <div className="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/40">
                             <div className="flex items-center gap-1.5"><div className="w-6 h-[2px] bg-[#3B82F6] rounded" /> Saldo real</div>
                             <div className="flex items-center gap-1.5"><div className="w-6 h-0 rounded" style={{ borderTop: '2px dashed #3B82F6' }} /> Projetado</div>
                           </div>
@@ -1039,19 +1034,19 @@ function TransferDialog({ open, onOpenChange, accounts, getBalance, onSubmit, is
 
   return (
     <Dialog open={open} onOpenChange={(v) => { onOpenChange(v); if (!v) { setFromId(''); setToId(''); setAmount(''); setDescription(''); } }}>
-      <DialogContent className="max-w-lg rounded-[28px] p-0 overflow-hidden max-h-[90vh] flex flex-col border-border/15 shadow-2xl">
+      <DialogContent className="max-w-lg rounded-xl p-0 overflow-hidden max-h-[90vh] flex flex-col border-border/15 shadow-2xl">
         <div className="bg-gradient-to-r from-gold via-gold/90 to-gold/80 p-6 text-white shrink-0 relative overflow-hidden">
           <div className="absolute -top-12 -right-12 w-32 h-32 bg-white/10 rounded-full blur-2xl" />
           <div className="relative">
             <DialogTitle className="text-xl font-display text-white tracking-tight">
               Transferência entre contas
             </DialogTitle>
-            <p className="text-white/60 text-[9px] font-black uppercase tracking-[0.25em] mt-1.5">Movimentação interna de fundos</p>
+            <p className="text-white/60 text-[11px] font-semibold uppercase tracking-wide mt-1.5">Movimentação interna de fundos</p>
           </div>
         </div>
         <div className="p-5 space-y-4 overflow-y-auto min-h-0 flex-1">
           <div className="space-y-2">
-            <Label className="text-[9px] font-black uppercase tracking-[0.15em] text-muted-foreground/50">Conta origem</Label>
+            <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/50">Conta origem</Label>
             <Select value={fromId} onValueChange={(v) => { setFromId(v); if (v === toId) setToId(''); }}>
               <SelectTrigger className="h-12 rounded-xl border-border/20"><SelectValue placeholder="Selecionar conta origem" /></SelectTrigger>
               <SelectContent>{accounts.map((a: any) => <SelectItem key={a.id} value={a.id}>{a.bank_name} - {a.account_number}{a.account_digit ? `-${a.account_digit}` : ''}</SelectItem>)}</SelectContent>
@@ -1065,7 +1060,7 @@ function TransferDialog({ open, onOpenChange, accounts, getBalance, onSubmit, is
           </div>
 
           <div className="space-y-2">
-            <Label className="text-[9px] font-black uppercase tracking-[0.15em] text-muted-foreground/50">Conta destino</Label>
+            <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/50">Conta destino</Label>
             <Select value={toId} onValueChange={setToId}>
               <SelectTrigger className="h-12 rounded-xl border-border/20"><SelectValue placeholder="Selecionar conta destino" /></SelectTrigger>
               <SelectContent>{filteredTo.map((a: any) => <SelectItem key={a.id} value={a.id}>{a.bank_name} - {a.account_number}{a.account_digit ? `-${a.account_digit}` : ''}</SelectItem>)}</SelectContent>
@@ -1074,18 +1069,18 @@ function TransferDialog({ open, onOpenChange, accounts, getBalance, onSubmit, is
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label className="text-[9px] font-black uppercase tracking-[0.15em] text-muted-foreground/50">Data</Label>
+              <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/50">Data</Label>
               <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="h-12 rounded-xl border-border/20" />
             </div>
             <div className="space-y-2">
-              <Label className="text-[9px] font-black uppercase tracking-[0.15em] text-muted-foreground/50">Valor</Label>
+              <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/50">Valor</Label>
               <Input value={amount} onChange={(e) => setAmount(maskCurrencyInput(e.target.value))} className="h-12 rounded-xl border-border/20 font-bold" placeholder="0,00" />
             </div>
           </div>
 
           {fromId && (
             <div className="border border-border/15 rounded-xl overflow-hidden">
-              <div className="grid grid-cols-2 text-[8px] font-black uppercase tracking-[0.2em] text-muted-foreground/40 border-b border-border/10">
+              <div className="grid grid-cols-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/40 border-b border-border/10">
                 <div className="py-2 px-4">Conta</div>
                 <div className="py-2 px-4 text-right">Saldo resultante</div>
               </div>
@@ -1094,7 +1089,7 @@ function TransferDialog({ open, onOpenChange, accounts, getBalance, onSubmit, is
                   <ArrowUpRight size={13} className="text-red-500" />
                   <span className="font-semibold text-[13px]">{fromAccount?.bank_name} {fromAccount?.account_number}</span>
                 </div>
-                <div className="py-3 px-4 text-right font-black text-[13px] text-red-500 tabular-nums">{fmtLocal(fromResult)}</div>
+                <div className="py-3 px-4 text-right font-semibold text-[13px] text-red-500 tabular-nums">{fmtLocal(fromResult)}</div>
               </div>
               {toId && (
                 <div className="grid grid-cols-2 items-center bg-emerald-50/20">
@@ -1102,21 +1097,21 @@ function TransferDialog({ open, onOpenChange, accounts, getBalance, onSubmit, is
                     <ArrowDownLeft size={13} className="text-emerald-500" />
                     <span className="font-semibold text-[13px]">{toAccount?.bank_name} {toAccount?.account_number}</span>
                   </div>
-                  <div className="py-3 px-4 text-right font-black text-[13px] text-emerald-600 tabular-nums">{fmtLocal(toResult)}</div>
+                  <div className="py-3 px-4 text-right font-semibold text-[13px] text-emerald-600 tabular-nums">{fmtLocal(toResult)}</div>
                 </div>
               )}
             </div>
           )}
 
           <div className="space-y-2">
-            <Label className="text-[9px] font-black uppercase tracking-[0.15em] text-muted-foreground/50">Comentário</Label>
+            <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/50">Comentário</Label>
             <Textarea value={description} onChange={(e) => setDescription(e.target.value)} className="min-h-[60px] rounded-xl border-border/20" placeholder="Comentário sobre esta transferência" />
-            <p className="text-[9px] text-muted-foreground/50 italic">* Comentários são visíveis apenas no extrato consolidado</p>
+            <p className="text-[11px] text-muted-foreground/50 italic">* Comentários são visíveis apenas no extrato consolidado</p>
           </div>
         </div>
         <div className="p-5 pt-0 flex justify-end gap-3 shrink-0">
-          <Button variant="ghost" onClick={() => onOpenChange(false)} className="rounded-xl uppercase text-[9px] font-black tracking-[0.15em]">Cancelar</Button>
-          <Button onClick={handleSubmit} disabled={isPending || !fromId || !toId || !Number.isFinite(parsedAmount) || parsedAmount <= 0} className="bg-gradient-to-r from-gold to-gold/80 text-white font-bold h-11 px-8 rounded-xl uppercase text-[9px] tracking-[0.15em] shadow-lg shadow-gold/20 hover:shadow-xl hover:shadow-gold/30 transition-all duration-300">
+          <Button variant="ghost" onClick={() => onOpenChange(false)} className="rounded-xl uppercase text-[11px] font-semibold tracking-wide">Cancelar</Button>
+          <Button onClick={handleSubmit} disabled={isPending || !fromId || !toId || !Number.isFinite(parsedAmount) || parsedAmount <= 0} className="bg-gradient-to-r from-gold to-gold/80 text-white font-bold h-11 px-8 rounded-xl uppercase text-[11px] tracking-wide shadow-lg shadow-gold/20 hover:shadow-xl hover:shadow-gold/30 transition-all duration-300">
             {isPending ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <ArrowRightLeft size={14} className="mr-2" />}
             Transferir
           </Button>

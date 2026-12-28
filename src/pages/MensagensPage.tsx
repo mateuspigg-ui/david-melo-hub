@@ -264,7 +264,7 @@ export default function MensagensPage() {
             </div>
             <div>
               <h1 className="text-lg font-display uppercase tracking-tight text-foreground">Mensagens</h1>
-              <p className="text-[10px] font-black uppercase tracking-[0.25em] text-gold/70">Chats com clientes</p>
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-gold/70">Chats com clientes</p>
             </div>
           </div>
           <div className="relative">
@@ -306,7 +306,7 @@ export default function MensagensPage() {
                     {cliName || c.lead?.title || 'Cliente'}
                   </p>
                   {c.unread_company > 0 && (
-                    <Badge className="bg-gold text-white border-0 text-[10px] font-black px-2 h-5">
+                    <Badge className="bg-gold text-white border-0 text-[11px] font-semibold px-2 h-5">
                       {c.unread_company}
                     </Badge>
                   )}
@@ -315,7 +315,7 @@ export default function MensagensPage() {
                   {c.last_message_preview || 'Sem mensagens'}
                 </p>
                 {c.last_message_at && (
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/70">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground/70">
                     {format(new Date(c.last_message_at), "dd/MM HH:mm", { locale: ptBR })}
                   </p>
                 )}
@@ -355,7 +355,7 @@ export default function MensagensPage() {
             header={
               <div className="sticky top-0 z-20 bg-white border-b border-border/30 px-6 py-4 flex-none flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-[10px] font-black uppercase tracking-[0.25em] text-gold/80">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-gold/80">
                     Chat com cliente
                   </p>
                   <h2 className="text-base font-display uppercase tracking-tight text-foreground truncate">

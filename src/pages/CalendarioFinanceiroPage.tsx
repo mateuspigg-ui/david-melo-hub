@@ -33,7 +33,7 @@ const CalendarioFinanceiroPage = () => {
       {companies.length > 0 && (
         <div className="px-2">
           <div className="bg-white rounded-2xl border border-border/30 p-4 max-w-xl">
-            <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-2">Empresa / CNPJ</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-2">Empresa / CNPJ</p>
             <select
               value={selectedCompany}
               onChange={(e) => setSelectedCompany(e.target.value)}

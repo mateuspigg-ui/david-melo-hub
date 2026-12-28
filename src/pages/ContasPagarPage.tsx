@@ -1256,7 +1256,7 @@ export default function ContasPagarPage() {
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" className="h-12 px-6 rounded-xl border-border/40 font-bold uppercase text-[11px] tracking-widest hover:bg-secondary/60">
+              <Button variant="outline" className="h-12 px-6 rounded-xl border-border/40 font-bold uppercase text-[11px] tracking-wide hover:bg-secondary/60">
                 <Download className="w-4 h-4 mr-2" /> Exportar
               </Button>
             </DropdownMenuTrigger>
@@ -1276,23 +1276,23 @@ export default function ContasPagarPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <div className="bg-white premium-shadow rounded-2xl p-6 border border-border/40 relative overflow-hidden group">
           <div className="absolute top-0 left-0 w-2 h-full bg-gold/40" />
-          <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Total Pendente</p>
+          <p className="text-[11px] uppercase tracking-wide text-muted-foreground font-bold">Total Pendente</p>
           <p className="text-3xl font-display text-foreground mt-1 group-hover:text-gold transition-colors">{currencyFmt(totalPending)}</p>
         </div>
         <div className="bg-white premium-shadow rounded-2xl p-6 border border-border/40 relative overflow-hidden group">
           <div className="absolute top-0 left-0 w-2 h-full bg-destructive/40" />
-          <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold font-bold text-destructive">Total Vencido</p>
+          <p className="text-[11px] uppercase tracking-wide text-muted-foreground font-bold font-bold text-destructive">Total Vencido</p>
           <p className="text-3xl font-display text-foreground mt-1 group-hover:text-destructive transition-colors">{currencyFmt(totalOverdue)}</p>
-          <p className="text-[10px] font-bold text-destructive/80 mt-1 uppercase tracking-wider">Atualizado: {currencyFmt(totalOverdueUpdated)}</p>
+          <p className="text-[11px] font-bold text-destructive/80 mt-1 uppercase tracking-wider">Atualizado: {currencyFmt(totalOverdueUpdated)}</p>
         </div>
         <div className="bg-white premium-shadow rounded-2xl p-6 border border-border/40 relative overflow-hidden group">
           <div className="absolute top-0 left-0 w-2 h-full bg-amber-500/40" />
-          <p className="text-[10px] uppercase tracking-widest text-amber-700 font-bold">Pendente {format(now, "MMMM/yyyy", { locale: ptBR })}</p>
+          <p className="text-[11px] uppercase tracking-wide text-amber-700 font-bold">Pendente {format(now, "MMMM/yyyy", { locale: ptBR })}</p>
           <p className="text-3xl font-display text-foreground mt-1 group-hover:text-amber-600 transition-colors">{currencyFmt(monthPending)}</p>
         </div>
         <div className="bg-white premium-shadow rounded-2xl p-6 border border-border/40 relative overflow-hidden group">
           <div className="absolute top-0 left-0 w-2 h-full bg-emerald-500/40" />
-          <p className="text-[10px] uppercase tracking-widest text-emerald-600 font-bold">Pago {format(now, "MMMM/yyyy", { locale: ptBR })}</p>
+          <p className="text-[11px] uppercase tracking-wide text-emerald-600 font-bold">Pago {format(now, "MMMM/yyyy", { locale: ptBR })}</p>
           <p className="text-3xl font-display text-foreground mt-1 group-hover:text-emerald-600 transition-colors">{currencyFmt(monthPaid)}</p>
         </div>
       </div>
@@ -1442,41 +1442,41 @@ export default function ContasPagarPage() {
                   <div>
                     <h4 className="font-bold text-foreground text-sm tracking-tight leading-tight uppercase line-clamp-1">{item.suppliers?.company_name || "Sem fornecedor"}</h4>
                     <div className="flex items-center gap-2 mt-1.5">
-                       <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider opacity-70">
+                       <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider opacity-70">
                          {item.description || "Sem titulo"}
                         </p>
-                       <span className="text-muted-foreground/30 text-[10px]">•</span>
-                        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider opacity-70">
+                       <span className="text-muted-foreground/30 text-[11px]">•</span>
+                        <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider opacity-70">
                           {item.accounts_payable_categories?.name || "Sem categoria"}
                         </p>
-                        <span className="text-muted-foreground/30 text-[10px]">•</span>
-                        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider opacity-70">
+                        <span className="text-muted-foreground/30 text-[11px]">•</span>
+                        <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider opacity-70">
                           {item.accounts_payable_cost_centers?.name || "Sem centro de custo"}
                         </p>
-                        <span className="text-muted-foreground/30 text-[10px]">•</span>
-                       <p className={`text-[10px] font-bold uppercase tracking-wider ${overdue ? "text-destructive" : "text-muted-foreground opacity-70"}`}>
+                        <span className="text-muted-foreground/30 text-[11px]">•</span>
+                       <p className={`text-[11px] font-bold uppercase tracking-wider ${overdue ? "text-destructive" : "text-muted-foreground opacity-70"}`}>
                           Vencimento: {format(new Date(item.due_date + "T12:00:00"), "dd MMM yyyy")}
                        </p>
                        {isAccountPaid(item.payment_status, item.paid_at) && (item.bank_account_id || item.payment_method) && (
                           <div className="flex items-center gap-2 mt-2">
                             {item.payment_method && (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-700">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-700">
                                 {item.payment_method === "pix" && "PIX"}
                                 {item.payment_method === "cartao" && "Cartao"}
                                 {item.payment_method === "dinheiro" && "Dinheiro"}
                               </span>
                             )}
                             {item.bank_account_id && (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-sky-100 text-sky-700">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-sky-100 text-sky-700">
                                 {bankAccounts.find((b: any) => b.id === item.bank_account_id)?.bank_name || "Conta bancaria"}
                               </span>
                             )}
                             {normalizeStatus(item.payment_status) === "pago_parcial" ? (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-wider bg-amber-500 text-white shadow-sm">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-amber-500 text-white shadow-sm">
                                 Pago Parcial
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-gold/10 text-gold">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-gold/10 text-gold">
                                 Baixado
                               </span>
                             )}
@@ -1487,7 +1487,7 @@ export default function ContasPagarPage() {
                        <Button
                          type="button"
                          variant="ghost"
-                         className="h-7 px-2 text-[10px] font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground"
+                         className="h-7 px-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground"
                          onClick={() => {
                            openAttachmentsModal(item);
                          }}
@@ -1505,18 +1505,18 @@ export default function ContasPagarPage() {
                         <p className="text-lg font-display tabular-nums tracking-tighter text-amber-600 font-bold">
                           {currencyFmt(safeNum(item.amount) - safeNum(item.paid_amount))}
                         </p>
-                        <p className="text-[9px] font-bold text-amber-500 uppercase tracking-wider mt-0.5">
+                        <p className="text-[11px] font-bold text-amber-500 uppercase tracking-wider mt-0.5">
                           Pago: {currencyFmt(item.paid_amount || 0)}
                         </p>
-                        <p className="text-[9px] text-muted-foreground">Falta: {currencyFmt(safeNum(item.amount) - safeNum(item.paid_amount))}</p>
+                        <p className="text-[11px] text-muted-foreground">Falta: {currencyFmt(safeNum(item.amount) - safeNum(item.paid_amount))}</p>
                       </>
                     ) : (
                       <p className={`text-lg font-display tabular-nums tracking-tighter ${overdue ? "text-destructive" : "text-foreground"}`}>{currencyFmt(item.amount)}</p>
                     )}
                     {overdue && (
                       <>
-                        <p className="text-[8px] font-black text-destructive uppercase tracking-[0.2em] mt-0.5 animate-pulse">{overdueDays} dia(s) em atraso</p>
-                        <p className="text-[10px] font-bold text-destructive">Atualizado: {currencyFmt(updatedAmount)}</p>
+                        <p className="text-[11px] font-semibold text-destructive uppercase tracking-wide mt-0.5 animate-pulse">{overdueDays} dia(s) em atraso</p>
+                        <p className="text-[11px] font-bold text-destructive">Atualizado: {currencyFmt(updatedAmount)}</p>
                       </>
                     )}
                   </div>
@@ -1550,7 +1550,7 @@ export default function ContasPagarPage() {
                           className="h-9 w-28 rounded-lg border-gold/30 bg-white text-xs font-bold text-gold pl-2 pr-6 focus:border-gold focus:ring-gold"
                           placeholder="R$"
                         />
-                        <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-muted-foreground font-bold">R$</span>
+                        <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[11px] text-muted-foreground font-bold">R$</span>
                       </div>
                     )}
                     <DropdownMenu>
@@ -1676,7 +1676,7 @@ export default function ContasPagarPage() {
 
       {/* Create Dialog */}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="max-w-4xl max-h-[92vh] p-0 rounded-3xl shadow-[0_25px_60px_-12px_rgba(0,0,0,0.25)] border border-border/30 bg-background overflow-hidden flex flex-col">
+        <DialogContent className="max-w-4xl max-h-[92vh] p-0 rounded-xl shadow-[0_25px_60px_-12px_rgba(0,0,0,0.25)] border border-border/30 bg-background overflow-hidden flex flex-col">
           {/* Header */}
           <div className="relative bg-gradient-to-r from-gold via-gold-light to-gold p-8 md:p-10 text-white overflow-hidden">
             <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0djZoNnYtNmgtNnptMC0zMHY2aDZ2LTZoLTZ6Ii8+PC9nPjwvZz48L3N2Zz4=')] opacity-30" />
@@ -1695,8 +1695,8 @@ export default function ContasPagarPage() {
           <div className="p-6 md:p-8 overflow-y-auto min-h-0">
             <Tabs value={modalTab} onValueChange={setModalTab}>
               <TabsList className="grid w-full grid-cols-2 mb-6 bg-secondary/50 rounded-xl p-1">
-                <TabsTrigger value="dados" className="rounded-lg font-bold uppercase text-[10px] tracking-widest data-[state=active]:bg-gold data-[state=active]:text-white transition-all">Dados da Despesa</TabsTrigger>
-                <TabsTrigger value="baixa" className="rounded-lg font-bold uppercase text-[10px] tracking-widest data-[state=active]:bg-gold data-[state=active]:text-white transition-all">Baixa</TabsTrigger>
+                <TabsTrigger value="dados" className="rounded-lg font-bold uppercase text-[11px] tracking-wide data-[state=active]:bg-gold data-[state=active]:text-white transition-all">Dados da Despesa</TabsTrigger>
+                <TabsTrigger value="baixa" className="rounded-lg font-bold uppercase text-[11px] tracking-wide data-[state=active]:bg-gold data-[state=active]:text-white transition-all">Baixa</TabsTrigger>
               </TabsList>
 
               <TabsContent value="dados" className="space-y-8 mt-0">
@@ -1704,11 +1704,11 @@ export default function ContasPagarPage() {
             <div className="space-y-4">
               <div className="flex items-center gap-2 mb-4">
                 <div className="h-5 w-1 bg-gold rounded-full" />
-                <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-foreground/60">Dados Gerais</h3>
+                <h3 className="text-xs font-bold uppercase tracking-wide text-foreground/60">Dados Gerais</h3>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Empresa / Fornecedor</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Empresa / Fornecedor</Label>
                   <div className="flex gap-2">
                     <Select value={form.supplier_id} onValueChange={(v) => setForm({ ...form, supplier_id: v })}>
                       <SelectTrigger className="bg-secondary/50 border-border/40 focus:ring-gold h-12 rounded-xl flex-1 transition-all hover:border-gold/40">
@@ -1723,7 +1723,7 @@ export default function ContasPagarPage() {
                 </div>
                 {companies.length > 0 && (
                   <div className="space-y-2">
-                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Empresa / CNPJ</Label>
+                    <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Empresa / CNPJ</Label>
                     <Select value={form.company_id || "none"} onValueChange={(v) => setForm({ ...form, company_id: v === "none" ? "" : v })}>
                       <SelectTrigger className="bg-secondary/50 border-border/40 focus:ring-gold h-12 rounded-xl transition-all hover:border-gold/40">
                         <SelectValue placeholder="Selecionar empresa" />
@@ -1744,9 +1744,9 @@ export default function ContasPagarPage() {
                   if (!selectedSupplier) return null;
                   return (
                     <div className="space-y-2 md:col-span-2">
-                      <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Dados PIX do Fornecedor</Label>
+                      <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Dados PIX do Fornecedor</Label>
                       <div className="flex items-center gap-3 h-12 px-4 rounded-xl bg-gold/5 border border-gold/20">
-                        <span className="text-[10px] font-black uppercase tracking-widest text-gold">PIX</span>
+                        <span className="text-[11px] font-semibold uppercase tracking-wide text-gold">PIX</span>
                         <span className="text-sm font-bold uppercase tracking-wide text-foreground truncate">
                           {selectedSupplier.pix_details || "Fornecedor sem PIX cadastrado"}
                         </span>
@@ -1761,11 +1761,11 @@ export default function ContasPagarPage() {
             <div className="space-y-4">
               <div className="flex items-center gap-2 mb-4">
                 <div className="h-5 w-1 bg-gold rounded-full" />
-                <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-foreground/60">Tipo de Despesa</h3>
+                <h3 className="text-xs font-bold uppercase tracking-wide text-foreground/60">Tipo de Despesa</h3>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Classificacao</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Classificacao</Label>
                   <Select value={form.expense_type} onValueChange={(v) => setForm({ ...form, expense_type: v })}>
                     <SelectTrigger className="bg-secondary/50 border-border/40 focus:ring-gold h-12 rounded-xl transition-all hover:border-gold/40">
                       <SelectValue />
@@ -1778,7 +1778,7 @@ export default function ContasPagarPage() {
                 </div>
                 {form.expense_type === "recurring" && (
                   <div className="space-y-2">
-                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Modelo</Label>
+                    <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Modelo</Label>
                     <Select value={form.recurrence_mode} onValueChange={(v) => setForm({ ...form, recurrence_mode: v })}>
                       <SelectTrigger className="bg-secondary/50 border-border/40 focus:ring-gold h-12 rounded-xl transition-all hover:border-gold/40">
                         <SelectValue />
@@ -1795,7 +1795,7 @@ export default function ContasPagarPage() {
               {form.expense_type === "recurring" && form.recurrence_mode === "split" && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Quantidade de meses</Label>
+                    <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Quantidade de meses</Label>
                     <Input
                       type="number"
                       min="2"
@@ -1810,7 +1810,7 @@ export default function ContasPagarPage() {
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr_auto] gap-4 items-end">
                     <div className="space-y-2">
-                      <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Número de Repetições</Label>
+                      <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Número de Repetições</Label>
                       <Input
                         type="number"
                         min="2"
@@ -1820,7 +1820,7 @@ export default function ContasPagarPage() {
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Intervalo (dias)</Label>
+                      <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Intervalo (dias)</Label>
                       <Input
                         type="number"
                         min="1"
@@ -1846,11 +1846,11 @@ export default function ContasPagarPage() {
             <div className="space-y-4">
               <div className="flex items-center gap-2 mb-4">
                 <div className="h-5 w-1 bg-gold rounded-full" />
-                <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-foreground/60">Valores e Datas</h3>
+                <h3 className="text-xs font-bold uppercase tracking-wide text-foreground/60">Valores e Datas</h3>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Data Emissao *</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Data Emissao *</Label>
                   <Input
                     type="date"
                     value={form.issue_date}
@@ -1859,7 +1859,7 @@ export default function ContasPagarPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Data Vencimento *</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Data Vencimento *</Label>
                   <Input
                     type="date"
                     value={form.due_date}
@@ -1868,7 +1868,7 @@ export default function ContasPagarPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Valor do Titulo *</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Valor do Titulo *</Label>
                   <div className="relative">
                     <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gold font-bold text-sm">R$</span>
                     <Input
@@ -1888,11 +1888,11 @@ export default function ContasPagarPage() {
             <div className="space-y-4">
               <div className="flex items-center gap-2 mb-4">
                 <div className="h-5 w-1 bg-gold rounded-full" />
-                <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-foreground/60">Classificacao</h3>
+                <h3 className="text-xs font-bold uppercase tracking-wide text-foreground/60">Classificacao</h3>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Categoria</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Categoria</Label>
                   <div className="flex gap-2">
                     <Select value={form.category_id || "none"} onValueChange={(v) => setForm({ ...form, category_id: v === "none" ? "" : v })}>
                       <SelectTrigger className="bg-secondary/50 border-border/40 focus:ring-gold h-12 rounded-xl flex-1 transition-all hover:border-gold/40">
@@ -1907,7 +1907,7 @@ export default function ContasPagarPage() {
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Centro de Custo</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Centro de Custo</Label>
                   <div className="flex gap-2">
                     <Select value={form.cost_center_id || "none"} onValueChange={(v) => setForm({ ...form, cost_center_id: v === "none" ? "" : v })}>
                       <SelectTrigger className="bg-secondary/50 border-border/40 focus:ring-gold h-12 rounded-xl flex-1 transition-all hover:border-gold/40">
@@ -1928,10 +1928,10 @@ export default function ContasPagarPage() {
             <div className="space-y-4">
               <div className="flex items-center gap-2 mb-4">
                 <div className="h-5 w-1 bg-gold rounded-full" />
-                <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-foreground/60">Observacoes</h3>
+                <h3 className="text-xs font-bold uppercase tracking-wide text-foreground/60">Observacoes</h3>
               </div>
               <div className="space-y-2">
-                <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Descricao do Titulo</Label>
+                <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Descricao do Titulo</Label>
                 <Textarea
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
@@ -1948,7 +1948,7 @@ export default function ContasPagarPage() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <div className="h-2 w-2 rounded-full bg-gold animate-pulse" />
-                      <Label className="text-[10px] font-bold uppercase tracking-widest text-gold">
+                      <Label className="text-[11px] font-bold uppercase tracking-wide text-gold">
                         Parcelamento
                       </Label>
                     </div>
@@ -1960,7 +1960,7 @@ export default function ContasPagarPage() {
 
                 <div className="px-6 flex flex-wrap items-end gap-4">
                   <div className="space-y-2">
-                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Quantidade de Parcelas</Label>
+                    <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Quantidade de Parcelas</Label>
                     <Input
                       type="number"
                       min="2"
@@ -1974,7 +1974,7 @@ export default function ContasPagarPage() {
                     variant="outline"
                     onClick={generateInstallments}
                     disabled={!form.amount || !form.due_date}
-                    className="h-11 px-6 rounded-xl border-gold/30 text-gold hover:bg-gold/5 hover:border-gold font-bold uppercase text-[10px] tracking-widest"
+                    className="h-11 px-6 rounded-xl border-gold/30 text-gold hover:bg-gold/5 hover:border-gold font-bold uppercase text-[11px] tracking-wide"
                   >
                     Atualizar
                   </Button>
@@ -2045,7 +2045,7 @@ export default function ContasPagarPage() {
                       </tbody>
                       <tfoot>
                         <tr className="bg-gold/5 border-t border-gold/20">
-                          <td colSpan={form.recurrence_mode === "interval" ? 3 : 2} className="py-3 px-4 text-gold uppercase tracking-wider text-[10px] font-bold">Total Geral</td>
+                          <td colSpan={form.recurrence_mode === "interval" ? 3 : 2} className="py-3 px-4 text-gold uppercase tracking-wider text-[11px] font-bold">Total Geral</td>
                           <td className="py-3 px-4 text-right font-bold text-gold text-sm">{currencyFmt(installmentTotal)}</td>
                           <td></td>
                         </tr>
@@ -2058,8 +2058,8 @@ export default function ContasPagarPage() {
 
             {/* Footer dentro do dados */}
             <div className="sticky bottom-0 z-10 flex justify-end gap-3 pt-6 border-t border-border/10 bg-background/95 backdrop-blur">
-              <Button variant="ghost" onClick={() => { setDialogOpen(false); setEditingItem(null); setModalTab("dados"); }} className="text-muted-foreground font-bold uppercase text-[10px] tracking-widest h-11 px-6 rounded-xl hover:bg-secondary/50">Cancelar</Button>
-              <Button onClick={() => createMutation.mutate()} disabled={!form.amount || !form.due_date || (form.expense_type === "recurring" && installments.length === 0)} className="bg-gradient-to-r from-gold to-gold-light hover:from-gold-light hover:to-gold text-white font-bold h-11 px-10 rounded-xl shadow-lg shadow-gold/20 uppercase text-[11px] tracking-widest transition-all hover:shadow-xl hover:shadow-gold/30 hover:-translate-y-0.5">
+              <Button variant="ghost" onClick={() => { setDialogOpen(false); setEditingItem(null); setModalTab("dados"); }} className="text-muted-foreground font-bold uppercase text-[11px] tracking-wide h-11 px-6 rounded-xl hover:bg-secondary/50">Cancelar</Button>
+              <Button onClick={() => createMutation.mutate()} disabled={!form.amount || !form.due_date || (form.expense_type === "recurring" && installments.length === 0)} className="bg-gradient-to-r from-gold to-gold-light hover:from-gold-light hover:to-gold text-white font-bold h-11 px-10 rounded-xl shadow-lg shadow-gold/20 uppercase text-[11px] tracking-wide transition-all hover:shadow-xl hover:shadow-gold/30 hover:-translate-y-0.5">
                 Efetuar Registro
               </Button>
             </div>
@@ -2088,11 +2088,11 @@ export default function ContasPagarPage() {
                     <div className="space-y-4">
                       <div className="flex items-center gap-2 mb-2">
                         <div className="h-5 w-1 bg-gold rounded-full" />
-                        <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-foreground/60">Dados do Pagamento</h3>
+                        <h3 className="text-xs font-bold uppercase tracking-wide text-foreground/60">Dados do Pagamento</h3>
                       </div>
 
                       <div className="space-y-2">
-                        <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Conta Bancaria *</Label>
+                        <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Conta Bancaria *</Label>
                         <Select value={paymentBankAccount} onValueChange={setPaymentBankAccount}>
                           <SelectTrigger className="bg-secondary/50 border-border/40 focus:ring-gold h-12 rounded-xl transition-all hover:border-gold/40">
                             <SelectValue placeholder="Selecionar conta que realizou o pagamento" />
@@ -2111,7 +2111,7 @@ export default function ContasPagarPage() {
                       </div>
 
                       <div className="space-y-2">
-                        <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Valor Pago *</Label>
+                        <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Valor Pago *</Label>
                         <Input
                           type="text"
                           inputMode="numeric"
@@ -2121,14 +2121,14 @@ export default function ContasPagarPage() {
                           placeholder="0,00"
                         />
                         {editingItem && paymentPaidAmount && safeNum(paymentPaidAmount) < (safeNum(editingItem.amount) - safeNum(paymentDiscount) + safeNum(paymentInterest) + safeNum(paymentFine)) && (
-                          <p className="text-[10px] text-amber-600 font-bold uppercase tracking-wider">
+                          <p className="text-[11px] text-amber-600 font-bold uppercase tracking-wider">
                             Pagamento parcial: restante de {currencyFmt(safeNum(editingItem.amount) - safeNum(paymentDiscount) + safeNum(paymentInterest) + safeNum(paymentFine) - safeNum(paymentPaidAmount))}
                           </p>
                         )}
                       </div>
 
                       <div className="space-y-2">
-                        <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Forma de Pagamento *</Label>
+                        <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Forma de Pagamento *</Label>
                         <div className="grid grid-cols-3 gap-3">
                           {[
                             { value: "pix", label: "PIX" },
@@ -2140,7 +2140,7 @@ export default function ContasPagarPage() {
                               type="button"
                               variant="outline"
                               onClick={() => setPaymentMethod(m.value)}
-                              className={`h-12 rounded-xl font-bold uppercase text-[10px] tracking-widest transition-all ${
+                              className={`h-12 rounded-xl font-bold uppercase text-[11px] tracking-wide transition-all ${
                                 paymentMethod === m.value
                                   ? "bg-gold text-white border-gold shadow-gold"
                                   : "bg-secondary/50 border-border/40 hover:border-gold/40"
@@ -2153,7 +2153,7 @@ export default function ContasPagarPage() {
                       </div>
 
                       <div className="space-y-2">
-                        <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Numero do Documento</Label>
+                        <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Numero do Documento</Label>
                         <Input
                           type="text"
                           value={paymentDocumentNumber}
@@ -2166,12 +2166,12 @@ export default function ContasPagarPage() {
                       <div className="space-y-4">
                         <div className="flex items-center gap-2 mb-2">
                           <div className="h-5 w-1 bg-gold rounded-full" />
-                          <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-foreground/60">Desconto, Juros e Multa</h3>
+                          <h3 className="text-xs font-bold uppercase tracking-wide text-foreground/60">Desconto, Juros e Multa</h3>
                         </div>
 
                         <div className="grid grid-cols-3 gap-4">
                           <div className="space-y-2">
-                            <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Desconto (R$)</Label>
+                            <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Desconto (R$)</Label>
                             <Input
                               type="text"
                               inputMode="numeric"
@@ -2182,7 +2182,7 @@ export default function ContasPagarPage() {
                             />
                           </div>
                           <div className="space-y-2">
-                            <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Juros (R$)</Label>
+                            <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Juros (R$)</Label>
                             <Input
                               type="text"
                               inputMode="numeric"
@@ -2193,7 +2193,7 @@ export default function ContasPagarPage() {
                             />
                           </div>
                           <div className="space-y-2">
-                            <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Multa (R$)</Label>
+                            <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Multa (R$)</Label>
                             <Input
                               type="text"
                               inputMode="numeric"
@@ -2210,7 +2210,7 @@ export default function ContasPagarPage() {
                         const effectiveTotal = safeNum(editingItem.amount) - safeNum(paymentDiscount) + safeNum(paymentInterest) + safeNum(paymentFine);
                         return (
                           <div className="bg-gold/5 border border-gold/20 rounded-xl p-4 flex items-center justify-between">
-                            <span className="text-xs font-bold uppercase tracking-widest text-gold">
+                            <span className="text-xs font-bold uppercase tracking-wide text-gold">
                               {paymentPaidAmount && safeNum(paymentPaidAmount) < effectiveTotal ? "Valor pago:" : "Total liquido da baixa:"}
                             </span>
                             <span className="text-xl font-bold text-gold">
@@ -2222,7 +2222,7 @@ export default function ContasPagarPage() {
                     </div>
 
                     <div className="flex justify-end gap-3 pt-4 border-t border-border/10">
-                      <Button variant="ghost" onClick={() => { setDialogOpen(false); setEditingItem(null); setModalTab("dados"); }} className="text-muted-foreground font-bold uppercase text-[10px] tracking-widest h-11 px-6 rounded-xl hover:bg-secondary/50">Cancelar</Button>
+                      <Button variant="ghost" onClick={() => { setDialogOpen(false); setEditingItem(null); setModalTab("dados"); }} className="text-muted-foreground font-bold uppercase text-[11px] tracking-wide h-11 px-6 rounded-xl hover:bg-secondary/50">Cancelar</Button>
                       <Button
                         onClick={() => {
                           if (!editingItem) return;
@@ -2249,7 +2249,7 @@ export default function ContasPagarPage() {
                           setModalTab("dados");
                         }}
                         disabled={!paymentBankAccount}
-                        className="bg-gradient-to-r from-gold to-gold-light hover:from-gold-light hover:to-gold text-white font-bold h-11 px-8 rounded-xl shadow-lg shadow-gold/20 uppercase text-[11px] tracking-widest transition-all hover:shadow-xl hover:shadow-gold/30"
+                        className="bg-gradient-to-r from-gold to-gold-light hover:from-gold-light hover:to-gold text-white font-bold h-11 px-8 rounded-xl shadow-lg shadow-gold/20 uppercase text-[11px] tracking-wide transition-all hover:shadow-xl hover:shadow-gold/30"
                       >
                         Confirmar Baixa
                       </Button>
@@ -2274,7 +2274,7 @@ export default function ContasPagarPage() {
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">CPF/CNPJ</Label>
+                <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">CPF/CNPJ</Label>
                 <Input
                   value={supplierForm.cpf_cnpj}
                   onChange={(e) => setSupplierForm({ ...supplierForm, cpf_cnpj: e.target.value })}
@@ -2309,92 +2309,92 @@ export default function ContasPagarPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Nome *</Label>
+                <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Nome *</Label>
                 <Input value={supplierForm.company_name} onChange={(e) => setSupplierForm({ ...supplierForm, company_name: e.target.value })} placeholder="Nome / Razão social" />
               </div>
             </div>
 
             <div className="grid grid-cols-3 gap-4">
               <div className="space-y-2">
-                <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Tipo de Pessoa</Label>
+                <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Tipo de Pessoa</Label>
                 <select value={supplierForm.person_type} onChange={(e) => setSupplierForm({ ...supplierForm, person_type: e.target.value })} className="h-10 w-full rounded-lg border border-border/40 bg-secondary/50 px-3 text-sm">
                   <option value="juridica">Jurídica</option>
                   <option value="fisica">Física</option>
                 </select>
               </div>
               <div className="space-y-2">
-                <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Inscrição Estadual</Label>
+                <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Inscrição Estadual</Label>
                 <Input value={supplierForm.ie} onChange={(e) => setSupplierForm({ ...supplierForm, ie: e.target.value })} placeholder="IE" />
               </div>
               <div className="space-y-2">
-                <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Inscrição Municipal</Label>
+                <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Inscrição Municipal</Label>
                 <Input value={supplierForm.im} onChange={(e) => setSupplierForm({ ...supplierForm, im: e.target.value })} placeholder="IM" />
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Telefone</Label>
+                <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Telefone</Label>
                 <Input value={supplierForm.phone} onChange={(e) => setSupplierForm({ ...supplierForm, phone: e.target.value })} placeholder="(00) 00000-0000" />
               </div>
               <div className="space-y-2">
-                <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">E-mail</Label>
+                <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">E-mail</Label>
                 <Input value={supplierForm.email} onChange={(e) => setSupplierForm({ ...supplierForm, email: e.target.value })} placeholder="email@exemplo.com" type="email" />
               </div>
             </div>
 
             <div className="border-t border-border/20 pt-4">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-3">Endereço</p>
+              <p className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground mb-3">Endereço</p>
               <div className="grid grid-cols-[1fr_80px] gap-3">
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Logradouro</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Logradouro</Label>
                   <Input value={supplierForm.address_street} onChange={(e) => setSupplierForm({ ...supplierForm, address_street: e.target.value })} placeholder="Rua, Avenida..." />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Nº</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Nº</Label>
                   <Input value={supplierForm.address_number} onChange={(e) => setSupplierForm({ ...supplierForm, address_number: e.target.value })} placeholder="Nº" />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3 mt-3">
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Bairro</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Bairro</Label>
                   <Input value={supplierForm.address_neighborhood} onChange={(e) => setSupplierForm({ ...supplierForm, address_neighborhood: e.target.value })} placeholder="Bairro" />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Complemento</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Complemento</Label>
                   <Input value={supplierForm.address_complement} onChange={(e) => setSupplierForm({ ...supplierForm, address_complement: e.target.value })} placeholder="Sala, Andar..." />
                 </div>
               </div>
               <div className="grid grid-cols-[1fr_80px] gap-3 mt-3">
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Cidade</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Cidade</Label>
                   <Input value={supplierForm.address_city} onChange={(e) => setSupplierForm({ ...supplierForm, address_city: e.target.value })} placeholder="Cidade" />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">UF</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">UF</Label>
                   <Input value={supplierForm.address_state} onChange={(e) => setSupplierForm({ ...supplierForm, address_state: e.target.value.toUpperCase().slice(0, 2) })} placeholder="UF" className="uppercase" />
                 </div>
               </div>
               <div className="space-y-2 mt-3">
-                <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">CEP</Label>
+                <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">CEP</Label>
                 <Input value={supplierForm.address_zip} onChange={(e) => setSupplierForm({ ...supplierForm, address_zip: e.target.value })} placeholder="00000-000" className="max-w-[200px]" />
               </div>
             </div>
 
             <div className="border-t border-border/20 pt-4">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-3">Dados Complementares</p>
+              <p className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground mb-3">Dados Complementares</p>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Dados PIX</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Dados PIX</Label>
                   <Input value={supplierForm.pix_details} onChange={(e) => setSupplierForm({ ...supplierForm, pix_details: e.target.value })} placeholder="Chave PIX" />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Instagram</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Instagram</Label>
                   <Input value={supplierForm.instagram} onChange={(e) => setSupplierForm({ ...supplierForm, instagram: e.target.value })} placeholder="@usuario" />
                 </div>
               </div>
               <div className="space-y-2 mt-3">
-                <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground ml-1">Observações</Label>
+                <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground ml-1">Observações</Label>
                 <textarea value={supplierForm.notes} onChange={(e) => setSupplierForm({ ...supplierForm, notes: e.target.value })} placeholder="Notas sobre o fornecedor..." className="w-full h-20 rounded-lg border border-border/40 bg-secondary/50 px-3 py-2 text-sm resize-none" />
               </div>
             </div>
@@ -2569,7 +2569,7 @@ export default function ContasPagarPage() {
                             type="button"
                             size="sm"
                             variant="outline"
-                            className="h-6 px-2 text-[10px]"
+                            className="h-6 px-2 text-[11px]"
                             onClick={() => void retryAttachmentUpload(item.id)}
                             disabled={uploadingAttachment}
                           >

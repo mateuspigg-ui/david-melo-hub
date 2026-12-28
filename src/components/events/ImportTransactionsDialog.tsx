@@ -349,7 +349,7 @@ export const ImportTransactionsDialog = ({ open, onOpenChange, bankAccountId, co
                   </div>
                   <div>
                     <p className="text-sm font-bold text-foreground">{file.name}</p>
-                    <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest">{(file.size / 1024).toFixed(1)} KB • Pronto para importar</p>
+                    <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-wide">{(file.size / 1024).toFixed(1)} KB • Pronto para importar</p>
                   </div>
                 </div>
                 <Button variant="ghost" size="sm" onClick={() => { setFile(null); setPreview([]); }} className="text-xs font-bold text-destructive hover:bg-destructive/10">Trocar Arquivo</Button>
@@ -358,25 +358,25 @@ export const ImportTransactionsDialog = ({ open, onOpenChange, bankAccountId, co
               {preview.length > 0 ? (
                 <>
                   <div className="space-y-3">
-                    <Label className="text-[10px] uppercase text-gold/80 font-bold tracking-[0.2em]">Inteligência de Mapeamento</Label>
+                    <Label className="text-[11px] uppercase text-gold/80 font-bold tracking-wide">Inteligência de Mapeamento</Label>
                     <div className="grid grid-cols-3 gap-4">
                       <div className="p-3 bg-secondary/20 rounded-xl border border-border/20">
-                        <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-wider mb-1">{mappedDateLabel}</p>
+                        <p className="text-[11px] text-muted-foreground uppercase font-bold tracking-wider mb-1">{mappedDateLabel}</p>
                         <p className="text-xs font-bold text-foreground truncate">{columns.date}</p>
                       </div>
                       <div className="p-3 bg-secondary/20 rounded-xl border border-border/20">
-                        <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-wider mb-1">Valor</p>
+                        <p className="text-[11px] text-muted-foreground uppercase font-bold tracking-wider mb-1">Valor</p>
                         <p className="text-xs font-bold text-foreground truncate">{columns.amount}</p>
                       </div>
                       <div className="p-3 bg-secondary/20 rounded-xl border border-border/20">
-                        <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-wider mb-1">Descrição</p>
+                        <p className="text-[11px] text-muted-foreground uppercase font-bold tracking-wider mb-1">Descrição</p>
                         <p className="text-xs font-bold text-foreground truncate">{columns.description}</p>
                       </div>
                     </div>
                   </div>
 
                   <div className="space-y-3">
-                    <Label className="text-[10px] uppercase text-gold/80 font-bold tracking-[0.2em]">Prévia dos Registros</Label>
+                    <Label className="text-[11px] uppercase text-gold/80 font-bold tracking-wide">Prévia dos Registros</Label>
                     <div className="rounded-xl border border-border/40 overflow-hidden bg-white shadow-sm">
                       <table className="w-full text-xs text-left">
                         <thead className="bg-secondary/50 font-bold text-muted-foreground border-b border-border/40">
@@ -421,11 +421,11 @@ export const ImportTransactionsDialog = ({ open, onOpenChange, bankAccountId, co
         </div>
 
         <div className="p-6 bg-secondary/10 border-t border-border/20 flex justify-end gap-3 flex-none sticky bottom-0">
-          <Button variant="ghost" onClick={() => onOpenChange(false)} className="text-muted-foreground font-bold uppercase text-[11px] tracking-widest">Cancelar</Button>
+          <Button variant="ghost" onClick={() => onOpenChange(false)} className="text-muted-foreground font-bold uppercase text-[11px] tracking-wide">Cancelar</Button>
           <Button 
             onClick={handleImport} 
             disabled={loading || !file} 
-            className="bg-gold hover:bg-gold-light text-white font-bold min-w-[160px] h-11 rounded-lg shadow-sm uppercase text-[11px] tracking-widest"
+            className="bg-gold hover:bg-gold-light text-white font-bold min-w-[160px] h-11 rounded-lg shadow-sm uppercase text-[11px] tracking-wide"
           >
             {loading ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
             Confirmar Importação

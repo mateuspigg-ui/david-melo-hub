@@ -64,7 +64,6 @@ export default function PublicChatPage() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [loadingMsgs, setLoadingMsgs] = useState(true);
   const [sending, setSending] = useState(false);
-  const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const mapLegacyMessages = useCallback((rows: LegacyMessageRow[]): ChatMessage[] => {
@@ -234,43 +233,6 @@ export default function PublicChatPage() {
     }
   };
 
-  const handleUpload = async (files: File[]) => {
-    if (!resolvedToken) return;
-    setUploading(true);
-    try {
-      for (const file of files) {
-        const safeName = file.name.replace(/[^\w.-]+/g, '_');
-        const storageBucket = mode === 'modern' ? 'lead-chat-attachments' : 'lead-attachments';
-        const path = `${resolvedToken}/${Date.now()}_${safeName}`;
-        const { error: upErr } = await publicSupabase.storage
-          .from(storageBucket)
-          .upload(path, file, { contentType: file.type, upsert: false });
-        if (upErr) throw upErr;
-        const { data: pub } = publicSupabase.storage.from(storageBucket).getPublicUrl(path);
-        const { error } = mode === 'modern'
-          ? await (publicSupabase as any).rpc('send_public_chat_message', {
-              p_token: resolvedToken,
-              p_body: null,
-              p_attachment_url: pub.publicUrl,
-              p_attachment_name: file.name,
-              p_attachment_type: file.type,
-              p_attachment_size: file.size,
-            })
-          : await (publicSupabase as any).rpc('send_client_message', {
-              p_token: resolvedToken,
-              p_content: null,
-              p_attachment_url: pub.publicUrl,
-              p_attachment_type: file.type,
-            });
-        if (error) throw error;
-      }
-    } catch (e: any) {
-      toast({ title: 'Falha no upload', description: e?.message || 'Tente novamente.', variant: 'destructive' });
-    } finally {
-      setUploading(false);
-    }
-  };
-
   const greetingName = useMemo(() => {
     const name = (info?.client_first_name || '').trim();
     return name && name.toLowerCase() !== 'cliente' ? name : 'Olá';
@@ -292,7 +254,7 @@ export default function PublicChatPage() {
   if (error || !info) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-secondary/30 p-6">
-        <div className="bg-white rounded-3xl p-8 max-w-md text-center shadow-xl border border-border/30">
+        <div className="bg-white rounded-xl p-8 max-w-md text-center shadow-xl border border-border/30">
           <img src={logo} alt="David Melo" className="h-16 mx-auto mb-4 object-contain" />
           <h1 className="text-xl font-display uppercase tracking-tight text-foreground mb-2">Chat indisponível</h1>
           <p className="text-sm text-muted-foreground">{error || 'O link informado não é válido.'}</p>
@@ -308,27 +270,26 @@ export default function PublicChatPage() {
         messages={messages}
         loading={loadingMsgs}
         sending={sending}
-        uploading={uploading}
         onSend={handleSend}
-        onUpload={handleUpload}
-        emptyHint="Compartilhe inspirações, tire dúvidas e receba seu orçamento por aqui."
+        canUpload={false}
+        emptyHint="Tire dúvidas, compartilhe inspirações por texto e receba seu orçamento por aqui."
         className="flex-1"
         header={
           <div className="sticky top-0 z-20 bg-gradient-gold text-white px-3 sm:px-5 py-3 sm:py-4 md:px-8 md:py-5 shadow-md space-y-3 sm:space-y-4">
             <div className="flex items-start sm:items-center gap-3 sm:gap-4">
               <img src={logo} alt="David Melo" className="h-12 md:h-14 w-auto object-contain shrink-0" />
               <div className="flex-1 min-w-0">
-                <p className="text-[10px] font-black uppercase tracking-[0.25em] text-white/70">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-white/70">
                   {greetingName}, bem-vindo(a)
                 </p>
                 <h1 className="text-lg md:text-xl font-display tracking-tight uppercase leading-tight break-words">
                   {info.lead_title}
                 </h1>
                 {eventTypeLabel && (
-                  <p className="text-[10px] uppercase tracking-[0.2em] font-black text-white/85 mt-1">{eventTypeLabel}</p>
+                  <p className="text-[11px] uppercase tracking-wide font-semibold text-white/85 mt-1">{eventTypeLabel}</p>
                 )}
               </div>
-              <div className="hidden md:flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.25em] text-white/80 bg-white/10 rounded-full px-3 py-1.5">
+              <div className="hidden md:flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wide text-white/80 bg-white/10 rounded-full px-3 py-1.5">
                 <MessageCircle className="w-3.5 h-3.5" /> Atendimento direto
               </div>
             </div>

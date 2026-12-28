@@ -340,10 +340,10 @@ export default function EmpresasPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="bg-secondary/10 border-b border-border/20">
-                  <th className="text-left py-4 px-6 text-muted-foreground font-black text-[10px] uppercase tracking-[0.2em]">Nome Fantasia</th>
-                  <th className="text-left py-4 px-6 text-muted-foreground font-black text-[10px] uppercase tracking-[0.2em]">Razão Social</th>
-                  <th className="text-left py-4 px-6 text-muted-foreground font-black text-[10px] uppercase tracking-[0.2em]">CPF / CNPJ</th>
-                  <th className="text-right py-4 px-6 text-muted-foreground font-black text-[10px] uppercase tracking-[0.2em]">Ações</th>
+                  <th className="text-left py-4 px-6 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Nome Fantasia</th>
+                  <th className="text-left py-4 px-6 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Razão Social</th>
+                  <th className="text-left py-4 px-6 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">CPF / CNPJ</th>
+                  <th className="text-right py-4 px-6 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Ações</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/10">
@@ -407,7 +407,7 @@ export default function EmpresasPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-2">
-            <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Empresa *</Label>
+            <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Empresa *</Label>
             <Select
               value={selectedCompanyId}
               onValueChange={(value) => {
@@ -430,12 +430,12 @@ export default function EmpresasPage() {
           </div>
 
           <div className="space-y-2">
-            <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Provedor</Label>
+            <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Provedor</Label>
             <Input value={fiscalForm.provider} onChange={(e) => setFiscalForm({ ...fiscalForm, provider: e.target.value })} className="bg-secondary/30 border-border/40 focus:ring-gold h-11 rounded-lg" />
           </div>
 
           <div className="space-y-2">
-            <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Ambiente</Label>
+            <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Ambiente</Label>
             <Select value={fiscalForm.environment} onValueChange={(v) => setFiscalForm({ ...fiscalForm, environment: v as "homologation" | "production" })}>
               <SelectTrigger className="bg-secondary/30 border-border/40 focus:ring-gold h-11 rounded-lg">
                 <SelectValue />
@@ -448,42 +448,42 @@ export default function EmpresasPage() {
           </div>
 
           <div className="space-y-2">
-            <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Inscrição Municipal</Label>
+            <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Inscrição Municipal</Label>
             <Input value={fiscalForm.municipal_registration} onChange={(e) => setFiscalForm({ ...fiscalForm, municipal_registration: e.target.value })} className="bg-secondary/30 border-border/40 focus:ring-gold h-11 rounded-lg" />
           </div>
 
           <div className="space-y-2">
-            <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Regime Tributário</Label>
+            <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Regime Tributário</Label>
             <Input value={fiscalForm.tax_regime} onChange={(e) => setFiscalForm({ ...fiscalForm, tax_regime: e.target.value })} className="bg-secondary/30 border-border/40 focus:ring-gold h-11 rounded-lg" />
           </div>
 
           <div className="space-y-2">
-            <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">CNAE</Label>
+            <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">CNAE</Label>
             <Input value={fiscalForm.cnae} onChange={(e) => setFiscalForm({ ...fiscalForm, cnae: e.target.value })} className="bg-secondary/30 border-border/40 focus:ring-gold h-11 rounded-lg" />
           </div>
 
           <div className="space-y-2">
-            <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Código Serviço Padrão</Label>
+            <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Código Serviço Padrão</Label>
             <Input value={fiscalForm.service_code_default} onChange={(e) => setFiscalForm({ ...fiscalForm, service_code_default: e.target.value })} className="bg-secondary/30 border-border/40 focus:ring-gold h-11 rounded-lg" />
           </div>
 
           <div className="space-y-2">
-            <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Alíquota ISS (%)</Label>
+            <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Alíquota ISS (%)</Label>
             <Input value={fiscalForm.iss_rate} onChange={(e) => setFiscalForm({ ...fiscalForm, iss_rate: e.target.value })} className="bg-secondary/30 border-border/40 focus:ring-gold h-11 rounded-lg" />
           </div>
 
           <div className="space-y-2">
-            <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Série RPS</Label>
+            <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Série RPS</Label>
             <Input value={fiscalForm.rps_series} onChange={(e) => setFiscalForm({ ...fiscalForm, rps_series: e.target.value })} className="bg-secondary/30 border-border/40 focus:ring-gold h-11 rounded-lg" />
           </div>
 
           <div className="space-y-2">
-            <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Próximo Número RPS</Label>
+            <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Próximo Número RPS</Label>
             <Input value={fiscalForm.next_rps_number} onChange={(e) => setFiscalForm({ ...fiscalForm, next_rps_number: e.target.value.replace(/\D/g, "") })} className="bg-secondary/30 border-border/40 focus:ring-gold h-11 rounded-lg" />
           </div>
 
           <div className="space-y-2 md:col-span-2">
-            <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Referência da Conta no Provedor</Label>
+            <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Referência da Conta no Provedor</Label>
             <Input value={fiscalForm.provider_account_ref} onChange={(e) => setFiscalForm({ ...fiscalForm, provider_account_ref: e.target.value })} className="bg-secondary/30 border-border/40 focus:ring-gold h-11 rounded-lg" />
           </div>
         </div>
@@ -492,7 +492,7 @@ export default function EmpresasPage() {
           <Button
             onClick={() => saveFiscalMutation.mutate()}
             disabled={saveFiscalMutation.isPending || !selectedCompanyId}
-            className="bg-gold hover:bg-gold-light text-white font-bold h-11 px-10 rounded-lg shadow-gold uppercase text-[11px] tracking-widest"
+            className="bg-gold hover:bg-gold-light text-white font-bold h-11 px-10 rounded-lg shadow-gold uppercase text-[11px] tracking-wide"
           >
             {saveFiscalMutation.isPending ? "Salvando..." : selectedFiscalSettings ? "Atualizar Configuração Fiscal" : "Salvar Configuração Fiscal"}
           </Button>
@@ -507,7 +507,7 @@ export default function EmpresasPage() {
 
           <div className="space-y-4 overflow-y-auto pr-1">
             <div className="space-y-2">
-              <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Nome Fantasia</Label>
+              <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Nome Fantasia</Label>
               <Input
                 value={form.trade_name}
                 onChange={(e) => setForm({ ...form, trade_name: e.target.value })}
@@ -517,7 +517,7 @@ export default function EmpresasPage() {
             </div>
 
             <div className="space-y-2">
-              <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Razão Social</Label>
+              <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Razão Social</Label>
               <Input
                 value={form.legal_name}
                 onChange={(e) => setForm({ ...form, legal_name: e.target.value })}
@@ -527,7 +527,7 @@ export default function EmpresasPage() {
             </div>
 
             <div className="space-y-2">
-              <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">CPF / CNPJ</Label>
+              <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">CPF / CNPJ</Label>
               <Input
                 value={form.cnpj}
                 onChange={(e) => setForm({ ...form, cnpj: maskDocument(e.target.value) })}
@@ -537,43 +537,43 @@ export default function EmpresasPage() {
             </div>
 
             <div className="pt-2 border-t border-border/20 space-y-3">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Endereço</p>
+              <p className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Endereço</p>
 
               <div className="grid grid-cols-[1fr_80px] gap-3">
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Logradouro</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Logradouro</Label>
                   <Input value={form.address_street} onChange={(e) => setForm({ ...form, address_street: e.target.value })} placeholder="Rua, Avenida..." className="bg-secondary/30 border-border/40 focus:ring-gold h-11 rounded-lg" />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Nº</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Nº</Label>
                   <Input value={form.address_number} onChange={(e) => setForm({ ...form, address_number: e.target.value })} placeholder="Nº" className="bg-secondary/30 border-border/40 focus:ring-gold h-11 rounded-lg" />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Complemento</Label>
+                <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Complemento</Label>
                 <Input value={form.address_complement} onChange={(e) => setForm({ ...form, address_complement: e.target.value })} placeholder="Sala, Andar..." className="bg-secondary/30 border-border/40 focus:ring-gold h-11 rounded-lg" />
               </div>
 
               <div className="space-y-2">
-                <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Bairro</Label>
+                <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Bairro</Label>
                 <Input value={form.address_neighborhood} onChange={(e) => setForm({ ...form, address_neighborhood: e.target.value })} placeholder="Bairro" className="bg-secondary/30 border-border/40 focus:ring-gold h-11 rounded-lg" />
               </div>
 
               <div className="grid grid-cols-[1fr_80px] gap-3">
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Cidade</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Cidade</Label>
                   <Input value={form.address_city} onChange={(e) => setForm({ ...form, address_city: e.target.value })} placeholder="Cidade" className="bg-secondary/30 border-border/40 focus:ring-gold h-11 rounded-lg" />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">UF</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">UF</Label>
                   <Input value={form.address_state} onChange={(e) => setForm({ ...form, address_state: e.target.value.toUpperCase().slice(0, 2) })} placeholder="UF" className="bg-secondary/30 border-border/40 focus:ring-gold h-11 rounded-lg uppercase" />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">CEP</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">CEP</Label>
                   <Input
                     value={form.address_zip}
                     onChange={(e) => setForm({ ...form, address_zip: e.target.value })}
@@ -583,26 +583,26 @@ export default function EmpresasPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Telefone</Label>
+                  <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Telefone</Label>
                   <Input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="(00) 00000-0000" className="bg-secondary/30 border-border/40 focus:ring-gold h-11 rounded-lg" />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <Label className="text-[10px] font-bold uppercase tracking-widest text-gold/80 ml-1">Inscrição Estadual</Label>
+                <Label className="text-[11px] font-bold uppercase tracking-wide text-gold/80 ml-1">Inscrição Estadual</Label>
                 <Input value={form.ie} onChange={(e) => setForm({ ...form, ie: e.target.value })} placeholder="IE" className="bg-secondary/30 border-border/40 focus:ring-gold h-11 rounded-lg" />
               </div>
             </div>
           </div>
 
           <DialogFooter className="sticky bottom-0 z-10 pt-3 border-t border-border/20 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-            <Button variant="ghost" onClick={() => setDialogOpen(false)} className="font-bold uppercase text-[10px] tracking-widest">
+            <Button variant="ghost" onClick={() => setDialogOpen(false)} className="font-bold uppercase text-[11px] tracking-wide">
               Cancelar
             </Button>
             <Button
               onClick={() => saveMutation.mutate()}
               disabled={saveMutation.isPending}
-              className="bg-gold hover:bg-gold-light text-white font-bold h-11 px-10 rounded-lg shadow-gold uppercase text-[11px] tracking-widest"
+              className="bg-gold hover:bg-gold-light text-white font-bold h-11 px-10 rounded-lg shadow-gold uppercase text-[11px] tracking-wide"
             >
               {saveMutation.isPending ? "Salvando..." : editingCompany ? "Salvar alterações" : "Cadastrar empresa"}
             </Button>

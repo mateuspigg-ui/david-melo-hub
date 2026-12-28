@@ -148,7 +148,7 @@ const RelatoriosEstoquePage = () => {
       </div>
 
       <div className="px-2">
-        <div className="bg-white rounded-[30px] border border-border/30 premium-shadow p-5 flex flex-col lg:flex-row lg:items-center gap-4 justify-between">
+        <div className="bg-white rounded-xl border border-border/30 premium-shadow p-5 flex flex-col lg:flex-row lg:items-center gap-4 justify-between">
           <div className="flex-1 max-w-xl">
             <Select value={reportType} onValueChange={setReportType}>
               <SelectTrigger className="h-11 rounded-xl"><SelectValue /></SelectTrigger>
@@ -183,12 +183,12 @@ const RelatoriosEstoquePage = () => {
           <div style={{ padding: '10px 16px', border: '1px solid #ddd', borderRadius: '8px' }}><div style={{ fontSize: '10px', color: '#999', textTransform: 'uppercase', letterSpacing: '1px' }}>Reservas ativas</div><div style={{ fontSize: '20px', fontWeight: 'bold', marginTop: '4px' }}>{reservations.filter((r) => r.reservation_status !== 'canceled').length}</div></div>
           <div style={{ padding: '10px 16px', border: '1px solid #ddd', borderRadius: '8px' }}><div style={{ fontSize: '10px', color: '#999', textTransform: 'uppercase', letterSpacing: '1px' }}>Valoração estimada</div><div style={{ fontSize: '20px', fontWeight: 'bold', marginTop: '4px' }}>{currency(totalValuation)}</div></div>
         </div>
-        <div className="bg-white rounded-[30px] border border-border/30 premium-shadow overflow-auto">
+        <div className="bg-white rounded-xl border border-border/30 premium-shadow overflow-auto">
           {reportRows.length === 0 ? (
             <div className="p-10 text-center text-sm text-muted-foreground">Nenhum dado disponível para este relatório.</div>
           ) : (
             <table className="w-full min-w-[900px]">
-              <thead className="bg-secondary/30 text-[10px] uppercase tracking-[0.16em] text-muted-foreground/80">
+              <thead className="bg-secondary/30 text-[11px] uppercase tracking-wide text-muted-foreground/80">
                 <tr>
                   {Object.keys(reportRows[0]).map((key) => <th key={key} className="text-left p-4">{key.replace(/_/g, ' ')}</th>)}
                 </tr>

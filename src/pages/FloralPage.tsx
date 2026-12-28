@@ -188,15 +188,15 @@ const FloralPage = () => {
         </div>
         <div className="flex items-center gap-3">
           <div className="view-mode-toggle-container">
-            <Button variant="ghost" size="sm" className={viewMode === 'gallery' ? 'bg-white text-gold shadow-sm border border-gold/10 h-10 px-4 rounded-xl font-black uppercase text-[10px] tracking-widest transition-all' : 'text-muted-foreground/60 hover:text-gold hover:bg-gold/5 h-10 px-4 rounded-xl font-black uppercase text-[10px] tracking-widest transition-all'} onClick={() => setViewMode('gallery')}><LayoutGrid size={15} className="mr-2" />Galeria</Button>
-            <Button variant="ghost" size="sm" className={viewMode === 'table' ? 'bg-white text-gold shadow-sm border border-gold/10 h-10 px-4 rounded-xl font-black uppercase text-[10px] tracking-widest transition-all' : 'text-muted-foreground/60 hover:text-gold hover:bg-gold/5 h-10 px-4 rounded-xl font-black uppercase text-[10px] tracking-widest transition-all'} onClick={() => setViewMode('table')}><Table2 size={15} className="mr-2" />Tabela</Button>
+            <Button variant="ghost" size="sm" className={viewMode === 'gallery' ? 'bg-white text-gold shadow-sm border border-gold/10 h-10 px-4 rounded-xl font-semibold uppercase text-[11px] tracking-wide transition-all' : 'text-muted-foreground/60 hover:text-gold hover:bg-gold/5 h-10 px-4 rounded-xl font-semibold uppercase text-[11px] tracking-wide transition-all'} onClick={() => setViewMode('gallery')}><LayoutGrid size={15} className="mr-2" />Galeria</Button>
+            <Button variant="ghost" size="sm" className={viewMode === 'table' ? 'bg-white text-gold shadow-sm border border-gold/10 h-10 px-4 rounded-xl font-semibold uppercase text-[11px] tracking-wide transition-all' : 'text-muted-foreground/60 hover:text-gold hover:bg-gold/5 h-10 px-4 rounded-xl font-semibold uppercase text-[11px] tracking-wide transition-all'} onClick={() => setViewMode('table')}><Table2 size={15} className="mr-2" />Tabela</Button>
           </div>
           <Button onClick={() => openForm()} className="page-action-button"><Plus size={16} className="mr-2" />Novo item</Button>
         </div>
       </div>
 
       <div className="px-2">
-        <div className="bg-white rounded-[28px] border border-border/30 p-5 premium-shadow grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div className="bg-white rounded-xl border border-border/30 p-5 premium-shadow grid grid-cols-1 md:grid-cols-4 gap-4">
           <div className="relative md:col-span-2"><Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" /><Input className="pl-10 h-11 rounded-xl" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar por nome, SKU, material..." /></div>
           <Select value={categoryFilter} onValueChange={setCategoryFilter}><SelectTrigger className="h-11 rounded-xl"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">Todas categorias</SelectItem><SelectItem value="floral">{categoryLabel('floral')}</SelectItem></SelectContent></Select>
           <Select value={statusFilter} onValueChange={setStatusFilter}><SelectTrigger className="h-11 rounded-xl"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">Todos status</SelectItem><SelectItem value="available">Disponível</SelectItem><SelectItem value="reserved">Reservado</SelectItem><SelectItem value="maintenance">Manutenção</SelectItem><SelectItem value="damaged">Danificado</SelectItem><SelectItem value="out_of_stock">Sem estoque</SelectItem></SelectContent></Select>
@@ -206,14 +206,14 @@ const FloralPage = () => {
       {viewMode === 'gallery' ? (
         <div className="px-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           {!isLoading && filteredItems.map((item) => (
-            <div key={item.id} className="bg-white border border-border/30 rounded-[26px] premium-shadow overflow-hidden group">
+            <div key={item.id} className="bg-white border border-border/30 rounded-xl premium-shadow overflow-hidden group">
               <div className="aspect-[4/3] bg-secondary/20 relative cursor-pointer" onClick={() => setPreviewItem(item)}>
                 {item.inventory_item_photos?.[0]?.photo_url ? (
                   <img src={item.inventory_item_photos[0].photo_url} className="w-full h-full object-cover" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-muted-foreground"><ImageIcon size={28} /></div>
                 )}
-                <span className="absolute top-3 left-3 px-2 py-1 rounded-full text-[10px] font-bold uppercase bg-white/90 text-gold">{statusLabel(item.status)}</span>
+                <span className="absolute top-3 left-3 px-2 py-1 rounded-full text-[11px] font-bold uppercase bg-white/90 text-gold">{statusLabel(item.status)}</span>
               </div>
               <div className="p-4 space-y-2">
                 <p className="font-semibold leading-tight">{item.name}</p>
@@ -230,9 +230,9 @@ const FloralPage = () => {
         </div>
       ) : (
         <div className="px-2">
-          <div className="bg-white rounded-[30px] border border-border/30 premium-shadow overflow-auto">
+          <div className="bg-white rounded-xl border border-border/30 premium-shadow overflow-auto">
             <table className="w-full min-w-[1200px]">
-              <thead className="bg-secondary/40 text-[10px] uppercase tracking-[0.16em] text-muted-foreground/80"><tr><th className="text-left p-4">Item</th><th className="text-left p-4">Categoria</th><th className="text-left p-4">Total</th><th className="text-left p-4">Disponível</th><th className="text-left p-4">Reservado</th><th className="text-left p-4">Danificado</th><th className="text-left p-4">Manutenção</th><th className="text-left p-4">Status</th><th className="text-right p-4">Ações</th></tr></thead>
+              <thead className="bg-secondary/40 text-[11px] uppercase tracking-wide text-muted-foreground/80"><tr><th className="text-left p-4">Item</th><th className="text-left p-4">Categoria</th><th className="text-left p-4">Total</th><th className="text-left p-4">Disponível</th><th className="text-left p-4">Reservado</th><th className="text-left p-4">Danificado</th><th className="text-left p-4">Manutenção</th><th className="text-left p-4">Status</th><th className="text-right p-4">Ações</th></tr></thead>
               <tbody>
                 {!isLoading && filteredItems.map((item) => (
                   <tr key={item.id} className="border-t border-border/30 text-sm">
@@ -243,7 +243,7 @@ const FloralPage = () => {
                     <td className="p-4">{Number(item.reserved_quantity)}</td>
                     <td className="p-4">{Number(item.damaged_quantity)}</td>
                     <td className="p-4">{Number(item.maintenance_quantity)}</td>
-                    <td className="p-4"><span className="inline-flex px-2 py-1 rounded-full text-[10px] bg-gold/10 text-gold font-bold uppercase tracking-wider">{statusLabel(item.status)}</span></td>
+                    <td className="p-4"><span className="inline-flex px-2 py-1 rounded-full text-[11px] bg-gold/10 text-gold font-bold uppercase tracking-wider">{statusLabel(item.status)}</span></td>
                     <td className="p-4 text-right"><Button size="icon" variant="ghost" onClick={() => openForm(item)}><Pencil size={15} /></Button><Button size="icon" variant="ghost" onClick={() => deleteMutation.mutate(item.id)}><Trash2 size={15} className="text-rose-600" /></Button></td>
                   </tr>
                 ))}
@@ -254,7 +254,7 @@ const FloralPage = () => {
       )}
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-4xl h-[90vh] rounded-[28px] p-0 overflow-hidden flex flex-col">
+        <DialogContent className="max-w-4xl h-[90vh] rounded-xl p-0 overflow-hidden flex flex-col">
           <DialogHeader className="px-6 pt-6 pb-4 border-b border-border/20 bg-white">
             <DialogTitle className="font-display text-2xl">{editing ? 'Editar item floral' : 'Novo item floral'}</DialogTitle>
           </DialogHeader>
@@ -301,7 +301,7 @@ const FloralPage = () => {
               <div className="md:col-span-2 space-y-2"><Label>Observações</Label><Textarea value={form.notes} onChange={(e) => setForm((p: any) => ({ ...p, notes: e.target.value }))} /></div>
 
               <div className="md:col-span-2 rounded-xl border border-gold/20 bg-gold/[0.04] p-4 space-y-3">
-                <p className="text-[11px] font-black uppercase tracking-[0.16em] text-gold">Upload de fotos do floral</p>
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-gold">Upload de fotos do floral</p>
                 <p className="text-xs text-muted-foreground">Selecione as imagens neste bloco. As fotos serão enviadas ao clicar em <b>Salvar item</b>.</p>
                 <label className="h-12 border border-dashed border-gold/40 rounded-xl flex items-center justify-center gap-2 text-sm text-gold cursor-pointer bg-white">
                   <Upload size={16} /> Selecionar imagens
@@ -328,7 +328,7 @@ const FloralPage = () => {
         </DialogContent>
       </Dialog>
       <Dialog open={!!previewItem} onOpenChange={() => setPreviewItem(null)}>
-        <DialogContent className="max-w-sm rounded-[28px] p-0 overflow-hidden">
+        <DialogContent className="max-w-sm rounded-xl p-0 overflow-hidden">
           <div className="aspect-square bg-secondary/20">
             {previewItem?.inventory_item_photos?.[0]?.photo_url ? (
               <img src={previewItem.inventory_item_photos[0].photo_url} className="w-full h-full object-cover" />

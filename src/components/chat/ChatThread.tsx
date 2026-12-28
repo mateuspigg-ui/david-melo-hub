@@ -28,7 +28,9 @@ interface Props {
   uploading?: boolean;
   uploadProgress?: number;
   onSend: (body: string) => Promise<void> | void;
-  onUpload: (files: File[]) => Promise<void> | void;
+  onUpload?: (files: File[]) => Promise<void> | void;
+  /** Oculta o botão de anexar arquivos (usado na visão do cliente) */
+  canUpload?: boolean;
   emptyHint?: string;
   /** Para um header customizado opcional */
   header?: React.ReactNode;
@@ -55,6 +57,7 @@ export default function ChatThread({
   uploadProgress,
   onSend,
   onUpload,
+  canUpload = true,
   emptyHint,
   header,
   className,
@@ -94,7 +97,7 @@ export default function ChatThread({
   };
 
   const handleSendPendingFiles = async () => {
-    if (pendingFiles.length === 0 || sending || uploading) return;
+    if (pendingFiles.length === 0 || sending || uploading || !onUpload) return;
     await onUpload(pendingFiles);
     setPendingFiles([]);
   };
@@ -167,7 +170,7 @@ export default function ChatThread({
                       >
                         <FileText className="w-4 h-4 shrink-0" />
                         <span className="truncate flex-1 text-left">{msg.attachment_name || 'Anexo'}</span>
-                        <span className={cn('text-[10px] font-medium', mine ? 'text-white/70' : 'text-muted-foreground')}>
+                        <span className={cn('text-[11px] font-medium', mine ? 'text-white/70' : 'text-muted-foreground')}>
                           {formatBytes(msg.attachment_size)}
                         </span>
                         <Download className="w-3.5 h-3.5 opacity-70" />
@@ -180,7 +183,7 @@ export default function ChatThread({
                 )}
                 <p
                   className={cn(
-                    'text-[10px] tracking-wider uppercase font-bold',
+                    'text-[11px] tracking-wider uppercase font-bold',
                     mine ? 'text-white/70 text-right' : 'text-muted-foreground',
                   )}
                 >
@@ -200,8 +203,8 @@ export default function ChatThread({
               <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
               <span className="truncate flex-1">
                 {pendingFiles.length === 1
-                  ? <>Arquivo pronto para envio: <span className="font-black">{pendingFiles[0].name}</span></>
-                  : <>Arquivos prontos para envio: <span className="font-black">{pendingFiles.length} selecionados</span></>}
+                  ? <>Arquivo pronto para envio: <span className="font-semibold">{pendingFiles[0].name}</span></>
+                  : <>Arquivos prontos para envio: <span className="font-semibold">{pendingFiles.length} selecionados</span></>}
               </span>
               <button
                 type="button"
@@ -214,7 +217,7 @@ export default function ChatThread({
             </div>
             <div className="flex flex-wrap gap-1.5">
               {pendingFiles.map((file, index) => (
-                <span key={`${file.name}-${index}`} className="inline-flex items-center gap-1 rounded-full bg-white border border-emerald-200 px-2 py-1 text-[10px] font-semibold text-emerald-800 max-w-full">
+                <span key={`${file.name}-${index}`} className="inline-flex items-center gap-1 rounded-full bg-white border border-emerald-200 px-2 py-1 text-[11px] font-semibold text-emerald-800 max-w-full">
                   <span className="truncate max-w-[170px]">{file.name}</span>
                   <button
                     type="button"
@@ -233,7 +236,7 @@ export default function ChatThread({
                 size="sm"
                 disabled={uploading || sending || pendingFiles.length === 0}
                 onClick={handleSendPendingFiles}
-                className="h-8 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-black uppercase tracking-wider"
+                className="h-8 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold uppercase tracking-wider"
               >
                 {uploading ? 'Enviando...' : 'Enviar anexos'}
               </Button>
@@ -246,24 +249,28 @@ export default function ChatThread({
           </div>
         )}
         <div className="flex items-end gap-2">
-          <input
-            ref={fileInputRef}
-            type="file"
-            className="hidden"
-            multiple
-            onChange={(e) => handleFiles(e.target.files)}
-          />
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            className="shrink-0 h-11 w-11 rounded-xl border-border/40"
-            disabled={uploading || sending}
-            onClick={() => fileInputRef.current?.click()}
-            title="Anexar arquivo"
-          >
-            <Paperclip className="w-5 h-5" />
-          </Button>
+          {canUpload && (
+            <>
+              <input
+                ref={fileInputRef}
+                type="file"
+                className="hidden"
+                multiple
+                onChange={(e) => handleFiles(e.target.files)}
+              />
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                className="shrink-0 h-11 w-11 rounded-xl border-border/40"
+                disabled={uploading || sending}
+                onClick={() => fileInputRef.current?.click()}
+                title="Anexar arquivo"
+              >
+                <Paperclip className="w-5 h-5" />
+              </Button>
+            </>
+          )}
           <Textarea
             value={body}
             onChange={(e) => setBody(e.target.value)}

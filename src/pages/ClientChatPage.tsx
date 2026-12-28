@@ -46,7 +46,7 @@ export default function ClientChatPage() {
     return (
       <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6 bg-[radial-gradient(circle_at_top,_rgba(218,165,32,0.1),_transparent_50%)]">
         <Loader2 className="w-10 h-10 animate-spin text-gold mb-4" />
-        <p className="text-[10px] font-black uppercase tracking-[0.3em] text-foreground/40 animate-pulse">Estabelecendo Conexão Segura...</p>
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-foreground/40 animate-pulse">Estabelecendo Conexão Segura...</p>
       </div>
     );
   }
@@ -54,7 +54,7 @@ export default function ClientChatPage() {
   if (error || !lead) {
     return (
       <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6 text-center">
-        <div className="w-20 h-20 rounded-3xl bg-destructive/10 text-destructive flex items-center justify-center mb-6">
+        <div className="w-20 h-20 rounded-xl bg-destructive/10 text-destructive flex items-center justify-center mb-6">
           <AlertCircle size={40} />
         </div>
         <h1 className="text-2xl font-display uppercase tracking-tight mb-2">Ops! Link Expirado</h1>
@@ -74,32 +74,30 @@ export default function ClientChatPage() {
     <div className="min-h-screen bg-[#fcfcfc] font-body flex flex-col">
       {/* Premium Header */}
       <header className="bg-gradient-gold p-6 md:p-8 text-white relative overflow-hidden shadow-2xl z-10">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32 blur-3xl opacity-50" />
-        <div className="absolute bottom-0 left-0 w-32 h-32 bg-black/10 rounded-full -ml-16 -mb-16 blur-3xl opacity-30" />
         
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
           <div className="flex flex-col items-center md:items-start text-center md:text-left gap-1">
              <img src={logo} alt="David Melo" className="h-16 md:h-20 w-auto object-contain brightness-110 drop-shadow-xl mb-4" />
-             <p className="text-[10px] font-black uppercase tracking-[0.4em] text-white/60 mb-2">Canal Direto David Melo Hub</p>
+             <p className="text-[11px] font-semibold uppercase tracking-wide text-white/60 mb-2">Canal Direto David Melo Hub</p>
              <h1 className="text-3xl md:text-4xl font-display tracking-tight leading-none uppercase">
                 {lead.first_name} {lead.last_name || 'Inspirações'}
              </h1>
              <div className="flex items-center gap-2 mt-2">
                 <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-[10px] font-black uppercase tracking-widest text-white/90">Equipe Online</span>
+                <span className="text-[11px] font-semibold uppercase tracking-wide text-white/90">Equipe Online</span>
              </div>
           </div>
 
           <div className="flex flex-col items-center md:items-end gap-3 shrink-0">
              <div className="bg-black/10 backdrop-blur-md px-4 py-3 rounded-2xl border border-white/10 text-center">
-                <p className="text-[9px] font-black uppercase tracking-[0.2em] text-white/50 mb-1">Status do Projeto</p>
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-white/50 mb-1">Status do Projeto</p>
                 <p className="text-xs font-bold uppercase tracking-wider">{lead.stage?.replace('_', ' ')}</p>
              </div>
              <Button 
                 variant="ghost" 
                 size="sm" 
                 onClick={handleCopyLink}
-                className="text-white hover:bg-white/20 rounded-xl text-[10px] font-black uppercase tracking-[0.2em] px-5"
+                className="text-white hover:bg-white/20 rounded-xl text-[11px] font-semibold uppercase tracking-wide px-5"
              >
                 <Share2 className="w-3.5 h-3.5 mr-2" /> Salvar Link
              </Button>
@@ -118,7 +116,7 @@ export default function ClientChatPage() {
            <div className="bg-gold/5 p-4 rounded-2xl border border-gold/10 flex items-start gap-3">
               <MessageCircle className="text-gold shrink-0 mt-0.5" size={18} />
               <p className="text-[11px] font-medium leading-relaxed text-foreground/70">
-                 Envie suas <b>referências</b>, fotos de decorações e temas que você ama aqui.
+                 Converse com a nossa <b>equipe</b>, tire dúvidas e acompanhe todo o atendimento por aqui.
               </p>
            </div>
            <div className="bg-gold/5 p-4 rounded-2xl border border-gold/10 flex items-start gap-3">
@@ -128,15 +126,15 @@ export default function ClientChatPage() {
               </p>
            </div>
            <div className="bg-gold/5 p-4 rounded-2xl border border-gold/10 flex items-start gap-3 text-center justify-center">
-              <p className="text-[10px] font-black uppercase tracking-widest text-gold self-center">
-                 David Melo Produções <br/><span className="text-[8px] opacity-60">Exclusividade em destaque</span>
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-gold self-center">
+                 David Melo Produções <br/><span className="text-[11px] opacity-60">Exclusividade em destaque</span>
               </p>
            </div>
         </div>
       </main>
 
       <footer className="p-6 text-center">
-         <p className="text-[9px] font-bold text-muted-foreground/30 uppercase tracking-[0.3em]">
+         <p className="text-[11px] font-bold text-muted-foreground/30 uppercase tracking-wide">
             Plataforma Segura David Melo Hub &copy; 2024
          </p>
       </footer>

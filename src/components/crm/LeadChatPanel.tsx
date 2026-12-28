@@ -149,7 +149,7 @@ export default function LeadChatPanel({ leadId }: Props) {
       <div className="bg-gold/5 border-b border-border/30 px-3 md:px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3">
         <div className="flex items-center gap-2 min-w-0">
           <MessageCircle className="w-4 h-4 text-gold shrink-0" />
-          <p className="text-[10px] font-black uppercase tracking-[0.25em] text-gold/80 truncate">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 truncate">
             Chat direto com o cliente
           </p>
         </div>

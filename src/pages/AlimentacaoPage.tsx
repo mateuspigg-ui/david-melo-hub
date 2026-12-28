@@ -149,7 +149,7 @@ const AlimentacaoPage = () => {
       </div>
 
       <div>
-        <div className="bg-white rounded-[28px] border border-border/30 p-5 premium-shadow">
+        <div className="bg-white rounded-xl border border-border/30 p-5 premium-shadow">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div className="relative md:col-span-2">
               <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
@@ -177,11 +177,11 @@ const AlimentacaoPage = () => {
       </div>
 
       <div>
-        <div className="bg-white rounded-[32px] border border-border/30 premium-shadow overflow-hidden">
+        <div className="bg-white rounded-xl border border-border/30 premium-shadow overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1200px]">
               <thead className="bg-secondary/40">
-                <tr className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground/80">
+                <tr className="text-[11px] uppercase tracking-wide text-muted-foreground/80">
                   <th className="text-left p-4">Item</th>
                   <th className="text-left p-4">Categoria</th>
                   <th className="text-left p-4">Estoque</th>
@@ -210,14 +210,14 @@ const AlimentacaoPage = () => {
                       <td className="p-4">
                         {item.expiration_date ? formatEventDate(item.expiration_date) : '-'}
                         {expirationAlert && (
-                          <span className="ml-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] bg-amber-100 text-amber-700">
+                          <span className="ml-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] bg-amber-100 text-amber-700">
                             <CalendarClock size={12} />
                             {expirationAlert.type === 'expired' ? 'Vencido' : `${expirationAlert.days} dias`}
                           </span>
                         )}
                       </td>
                       <td className="p-4">
-                        <span className="inline-flex px-2 py-1 rounded-full text-[10px] bg-gold/10 text-gold font-bold uppercase tracking-wider">
+                        <span className="inline-flex px-2 py-1 rounded-full text-[11px] bg-gold/10 text-gold font-bold uppercase tracking-wider">
                           {statusLabel(item.status)}
                         </span>
                       </td>
@@ -239,7 +239,7 @@ const AlimentacaoPage = () => {
       </div>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-3xl h-[88vh] rounded-[28px] p-0 overflow-hidden flex flex-col">
+        <DialogContent className="max-w-3xl h-[88vh] rounded-xl p-0 overflow-hidden flex flex-col">
           <DialogHeader className="px-6 pt-6 pb-4 border-b border-border/20 bg-white">
             <DialogTitle className="font-display text-2xl">{editing ? 'Editar item de alimentação' : 'Novo item de alimentação'}</DialogTitle>
           </DialogHeader>

@@ -306,7 +306,7 @@ const AgendaPage = () => {
                       <div className="relative w-full h-full flex items-center justify-center">
                         <span>{date.getDate()}</span>
                         {count > 0 && (
-                          <span className="absolute -bottom-1 -right-1 text-[9px] rounded-full bg-gold text-white h-4 min-w-4 px-1 flex items-center justify-center font-bold">
+                          <span className="absolute -bottom-1 -right-1 text-[11px] rounded-full bg-gold text-white h-4 min-w-4 px-1 flex items-center justify-center font-bold">
                             {count}
                           </span>
                         )}
@@ -320,13 +320,13 @@ const AgendaPage = () => {
             <aside className="rounded-xl border border-border/30 bg-secondary/10 p-4 space-y-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-[10px] uppercase tracking-widest font-black text-muted-foreground">Selecionado</p>
+                  <p className="text-[11px] uppercase tracking-wide font-semibold text-muted-foreground">Selecionado</p>
                   <p className="text-lg font-display text-foreground">{format(selectedDate, "dd 'de' MMMM", { locale: ptBR })}</p>
                 </div>
               </div>
 
               <div className="space-y-2">
-                <p className="text-[10px] uppercase tracking-widest font-black text-muted-foreground flex items-center gap-2">
+                <p className="text-[11px] uppercase tracking-wide font-semibold text-muted-foreground flex items-center gap-2">
                   <CalendarDays className="w-3.5 h-3.5 text-gold" /> Eventos do dia
                 </p>
                 {monthDayEvents.length === 0 ? (
@@ -339,7 +339,7 @@ const AgendaPage = () => {
                         onClick={() => openEditEvent(evt)}
                         className="w-full text-left rounded-lg border border-border/40 bg-white p-3 hover:border-gold/50 transition-colors"
                       >
-                        <p className="text-xs font-black text-foreground truncate">{evt.title}</p>
+                        <p className="text-xs font-semibold text-foreground truncate">{evt.title}</p>
                         <p className="text-[11px] text-muted-foreground mt-1">{evt.event_time || 'Sem horário'} • {evt.location || 'Sem local'}</p>
                       </button>
                     ))}
@@ -348,7 +348,7 @@ const AgendaPage = () => {
               </div>
 
               <div className="space-y-2">
-                <p className="text-[10px] uppercase tracking-widest font-black text-muted-foreground flex items-center gap-2">
+                <p className="text-[11px] uppercase tracking-wide font-semibold text-muted-foreground flex items-center gap-2">
                   <ClipboardCheck className="w-3.5 h-3.5 text-gold" /> Tarefas do Kanban
                 </p>
                 {monthDayTasks.length === 0 ? (
@@ -362,8 +362,8 @@ const AgendaPage = () => {
                       return (
                         <div key={task.id} className="rounded-lg border border-border/40 bg-white p-3">
                           <div className="flex items-start justify-between gap-2">
-                            <p className="text-xs font-black text-foreground leading-snug">{task.title}</p>
-                            <span className={cn('text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full border', isDone ? 'border-emerald-300 text-emerald-700 bg-emerald-50' : 'border-amber-300 text-amber-700 bg-amber-50')}>
+                            <p className="text-xs font-semibold text-foreground leading-snug">{task.title}</p>
+                            <span className={cn('text-[11px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full border', isDone ? 'border-emerald-300 text-emerald-700 bg-emerald-50' : 'border-amber-300 text-amber-700 bg-amber-50')}>
                               {isDone ? 'Feita' : 'Pendente'}
                             </span>
                           </div>
@@ -384,7 +384,7 @@ const AgendaPage = () => {
           <div className="space-y-4">
             <div className="flex items-center justify-between rounded-xl bg-secondary/10 border border-border/30 px-4 py-3">
               <div>
-                <p className="text-[10px] uppercase tracking-widest font-black text-muted-foreground">Visao anual</p>
+                <p className="text-[11px] uppercase tracking-wide font-semibold text-muted-foreground">Visao anual</p>
                 <p className="text-xl font-display text-foreground">{format(selectedDate, 'yyyy')}</p>
               </div>
               <div className="flex gap-2">
@@ -409,8 +409,8 @@ const AgendaPage = () => {
                   className="rounded-xl border border-border/40 bg-white p-4 text-left hover:border-gold/50 hover:bg-secondary/10 transition-all"
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <p className="text-sm font-black uppercase tracking-wider text-foreground">{format(monthDate, 'MMMM', { locale: ptBR })}</p>
-                    <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                    <p className="text-sm font-semibold uppercase tracking-wider text-foreground">{format(monthDate, 'MMMM', { locale: ptBR })}</p>
+                    <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
                       {monthEvents.length} evento(s)
                     </span>
                   </div>
@@ -437,14 +437,14 @@ const AgendaPage = () => {
               return (
                 <div key={day.toISOString()} className="rounded-xl border border-border/40 bg-secondary/10 min-h-[220px] p-3">
                   <button className="w-full text-left" onClick={() => openNewEvent(day)}>
-                    <p className="text-[10px] uppercase tracking-widest font-black text-muted-foreground">{format(day, 'EEE', { locale: ptBR })}</p>
+                    <p className="text-[11px] uppercase tracking-wide font-semibold text-muted-foreground">{format(day, 'EEE', { locale: ptBR })}</p>
                     <p className="font-display text-xl text-foreground">{format(day, 'dd')}</p>
                   </button>
                   <div className="space-y-2 mt-3">
                     {dailyEvents.map((evt: any) => (
                       <button key={evt.id} onClick={() => openEditEvent(evt)} className="w-full text-left p-2 rounded-lg bg-white border border-border/30 hover:border-gold/50 transition-colors">
-                        <p className="text-xs font-black text-foreground truncate">{evt.title}</p>
-                        <p className="text-[10px] text-muted-foreground">{evt.event_time || 'Sem horario'}</p>
+                        <p className="text-xs font-semibold text-foreground truncate">{evt.title}</p>
+                        <p className="text-[11px] text-muted-foreground">{evt.event_time || 'Sem horario'}</p>
                       </button>
                     ))}
                   </div>
@@ -458,7 +458,7 @@ const AgendaPage = () => {
           <div className="space-y-4">
             <div className="flex items-center justify-between rounded-xl bg-secondary/10 border border-border/30 px-4 py-3">
               <div>
-                <p className="text-[10px] uppercase tracking-widest font-black text-muted-foreground">Visao diaria</p>
+                <p className="text-[11px] uppercase tracking-wide font-semibold text-muted-foreground">Visao diaria</p>
                 <p className="text-xl font-display text-foreground">{format(selectedDate, "EEEE, dd 'de' MMMM", { locale: ptBR })}</p>
               </div>
             </div>
@@ -472,7 +472,7 @@ const AgendaPage = () => {
                   <button key={evt.id} onClick={() => openEditEvent(evt)} className="w-full rounded-xl border border-border/40 bg-white p-4 text-left hover:border-gold/50 transition-colors">
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <p className="text-sm font-black text-foreground">{evt.title}</p>
+                        <p className="text-sm font-semibold text-foreground">{evt.title}</p>
                         <p className="text-xs text-muted-foreground mt-1">{evt.event_type || 'Sem tipo'} • {evt.event_time || 'Sem horario'}</p>
                       </div>
                       <Pencil className="w-4 h-4 text-gold" />
@@ -488,7 +488,7 @@ const AgendaPage = () => {
       <div className="bg-white rounded-2xl border border-border/40 premium-shadow p-4 md:p-6">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-display uppercase tracking-tight text-foreground">Eventos do Período</h2>
-          <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+          <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
             {eventsForSelectedView.length} evento(s)
           </span>
         </div>
@@ -510,8 +510,8 @@ const AgendaPage = () => {
                 className="text-left rounded-xl border border-border/40 bg-secondary/10 hover:bg-secondary/20 hover:border-gold/50 transition-all p-4"
               >
                 <div className="flex items-center justify-between gap-4">
-                  <p className="font-black text-foreground text-sm truncate">{evt.title}</p>
-                  <span className="text-[10px] uppercase tracking-wider font-black text-muted-foreground whitespace-nowrap">
+                  <p className="font-semibold text-foreground text-sm truncate">{evt.title}</p>
+                  <span className="text-[11px] uppercase tracking-wider font-semibold text-muted-foreground whitespace-nowrap">
                     {evt.event_time || 'Sem horario'}
                   </span>
                 </div>
@@ -531,7 +531,7 @@ const AgendaPage = () => {
           <div className="p-6 bg-gradient-gold text-white">
             <DialogHeader>
               <DialogTitle className="text-2xl font-display tracking-tight">{editingEvent ? 'Editar Atividade' : 'Nova Atividade Interna'}</DialogTitle>
-              <p className="text-[10px] uppercase tracking-widest font-black opacity-80">Agenda Integrada</p>
+              <p className="text-[11px] uppercase tracking-wide font-semibold opacity-80">Agenda Integrada</p>
             </DialogHeader>
           </div>
 

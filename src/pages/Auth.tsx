@@ -32,47 +32,44 @@ const Auth = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(218,165,32,0.15),_transparent_48%),linear-gradient(135deg,_hsl(var(--background))_0%,_hsl(var(--secondary))_100%)] p-4 md:p-8 font-body">
-      <div className="mx-auto grid min-h-[calc(100vh-2rem)] w-full max-w-[1200px] overflow-hidden rounded-[28px] border border-border/40 bg-white/70 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.25)] backdrop-blur-sm animate-fade-in lg:grid-cols-[1.05fr_0.95fr]">
-        <div className="relative hidden lg:flex flex-col justify-between overflow-hidden border-r border-border/20 bg-[linear-gradient(150deg,#0f172a_0%,#1e293b_45%,#334155_100%)] p-10 text-white">
-          <div className="absolute -top-24 -right-20 h-72 w-72 rounded-full bg-gold/25 blur-3xl" />
-          <div className="absolute bottom-0 left-0 h-52 w-52 rounded-full bg-white/10 blur-3xl" />
-
+    <div className="min-h-screen bg-background p-4 md:p-8 font-body">
+      <div className="mx-auto grid min-h-[calc(100vh-2rem)] w-full max-w-[1100px] overflow-hidden rounded-2xl border border-border/70 bg-white shadow-lg animate-fade-in lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="relative hidden lg:flex flex-col justify-between overflow-hidden border-r border-border/20 bg-[linear-gradient(150deg,#0f172a_0%,#1e293b_50%,#1e293b_100%)] p-10 text-white">
           <div className="relative z-10 space-y-6">
             <div className="flex justify-center">
-              <img src={logo} alt="David Melo" className="h-44 w-auto drop-shadow-[0_10px_24px_rgba(0,0,0,0.35)]" />
+              <img src={logo} alt="David Melo" className="h-28 w-auto" />
             </div>
             <div className="space-y-3">
-              <p className="text-[10px] font-black uppercase tracking-[0.3em] text-gold/90">Plataforma Oficial David Melo</p>
-              <h1 className="text-4xl font-display leading-tight tracking-tight">Gestão Comercial Inteligente para equipes de alta performance</h1>
-              <p className="text-sm text-white/75 max-w-[420px]">
+              <p className="text-xs font-semibold text-gold">Plataforma oficial David Melo</p>
+              <h1 className="text-3xl font-display leading-tight tracking-tight">Gestão comercial inteligente para equipes de alta performance</h1>
+              <p className="text-sm text-white/70 max-w-[420px]">
                 Visual moderno, pipeline organizado e decisões rápidas em um hub único de operação.
               </p>
             </div>
           </div>
 
           <div className="relative z-10 grid gap-3">
-            <div className="rounded-2xl border border-white/15 bg-white/10 p-4">
-              <div className="flex items-center gap-2 text-gold text-xs font-black uppercase tracking-widest">
+            <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+              <div className="flex items-center gap-2 text-gold text-sm font-semibold">
                 <BarChart3 className="h-4 w-4" /> Pipeline visual
               </div>
-              <p className="mt-2 text-xs text-white/80">Leads, tarefas e progresso em tempo real para todo o time.</p>
+              <p className="mt-1.5 text-xs text-white/70">Leads, tarefas e progresso em tempo real para todo o time.</p>
             </div>
-            <div className="rounded-2xl border border-white/15 bg-white/10 p-4">
-              <div className="flex items-center gap-2 text-gold text-xs font-black uppercase tracking-widest">
+            <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+              <div className="flex items-center gap-2 text-gold text-sm font-semibold">
                 <ShieldCheck className="h-4 w-4" /> Acesso seguro
               </div>
-              <p className="mt-2 text-xs text-white/80">Controle por perfil de usuário e autenticação centralizada.</p>
+              <p className="mt-1.5 text-xs text-white/70">Controle por perfil de usuário e autenticação centralizada.</p>
             </div>
           </div>
         </div>
 
         <div className="relative flex flex-col justify-center p-6 md:p-10 lg:p-12">
-          <div className="mx-auto w-full max-w-[460px]">
-            <div className="mb-8 flex items-center justify-between">
+          <div className="mx-auto w-full max-w-[420px]">
+            <div className="mb-8">
               <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.25em] text-gold">David Melo Hub</p>
-                <h2 className="mt-2 text-3xl font-display tracking-tight text-foreground">
+                <p className="text-xs font-semibold text-gold">David Melo Hub</p>
+                <h2 className="mt-2 text-2xl font-display tracking-tight text-foreground">
                   Bem-vindo de volta
                 </h2>
                 <p className="mt-1 text-sm text-muted-foreground">
@@ -81,24 +78,24 @@ const Auth = () => {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-border/40 bg-white p-6 md:p-8 shadow-[0_20px_50px_-25px_rgba(15,23,42,0.25)]">
-              <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="space-y-3">
-              <Label htmlFor="email" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">E-mail Corporativo</Label>
+            <div className="rounded-xl border border-border/70 bg-white p-6 shadow-sm">
+              <form onSubmit={handleSubmit} className="space-y-5">
+            <div className="space-y-2">
+              <Label htmlFor="email" className="text-sm font-medium text-muted-foreground">E-mail corporativo</Label>
               <Input
                 id="email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="bg-secondary/20 border-border/10 focus:border-gold h-12 rounded-xl text-sm font-bold shadow-sm"
+                className="h-11 text-sm"
                 placeholder="nome@davidmelo.com"
                 required
               />
             </div>
 
-            <div className="space-y-3">
-              <div className="flex items-center justify-between px-1">
-                <Label htmlFor="password" title="passwordLabel" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Senha de Acesso</Label>
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <Label htmlFor="password" title="passwordLabel" className="text-sm font-medium text-muted-foreground">Senha de acesso</Label>
               </div>
               <div className="relative">
                 <Input
@@ -106,7 +103,7 @@ const Auth = () => {
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="bg-secondary/20 border-border/10 focus:border-gold h-12 rounded-xl text-sm font-bold shadow-sm pr-12"
+                  className="h-11 text-sm pr-11"
                   placeholder="••••••••"
                   required
                   minLength={6}
@@ -114,9 +111,9 @@ const Auth = () => {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-gold transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
                 >
-                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
                 </button>
               </div>
             </div>
@@ -124,36 +121,36 @@ const Auth = () => {
                 <Button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-gradient-gold hover:opacity-95 text-white font-black h-12 rounded-xl shadow-gold uppercase text-[11px] tracking-[0.2em] transition-all duration-300"
+                  className="w-full h-11 font-semibold text-sm transition-colors"
                 >
                   {loading ? (
-                    <Loader2 className="animate-spin mr-3" size={18} />
+                    <Loader2 className="animate-spin mr-2" size={17} />
                   ) : null}
                   Entrar no CRM
                 </Button>
               </form>
 
-              <div className="mt-6 flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2">
+              <div className="mt-5 flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600 mt-0.5" />
-                <p className="text-[11px] font-semibold text-emerald-800">
+                <p className="text-xs text-emerald-800">
                   Ambiente protegido com autenticação centralizada e permissões por módulo.
                 </p>
               </div>
 
-              <div className="mt-7 text-center">
-                <p className="text-[10px] font-black uppercase tracking-widest text-gold/70">
+              <div className="mt-6 text-center">
+                <p className="text-xs text-muted-foreground">
                   Acesso somente por convite do administrador
                 </p>
               </div>
             </div>
 
             <div className="mt-8 text-center lg:hidden">
-              <img src={logo} alt="David Melo" className="h-32 w-auto mx-auto" />
-              <p className="mt-3 text-[10px] font-black uppercase tracking-[0.3em] text-gold">Gestão Comercial Integrada</p>
+              <img src={logo} alt="David Melo" className="h-24 w-auto mx-auto" />
+              <p className="mt-3 text-xs font-medium text-muted-foreground">Gestão comercial integrada</p>
             </div>
 
             <div className="mt-8 text-center">
-              <p className="text-[9px] font-bold text-muted-foreground/50 uppercase tracking-[0.2em]">&copy; 2024 David Melo Hub. Todos os direitos reservados.</p>
+              <p className="text-[11px] text-muted-foreground/60">&copy; 2024 David Melo Hub. Todos os direitos reservados.</p>
             </div>
           </div>
         </div>

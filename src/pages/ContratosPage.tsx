@@ -183,15 +183,15 @@ export default function ContratosPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 px-2">
         <div className="rounded-2xl border border-border/30 bg-white p-5 premium-shadow">
-          <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Assinados</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Assinados</p>
           <p className="text-3xl font-display mt-1 text-emerald-700">{signedCount}</p>
         </div>
         <div className="rounded-2xl border border-border/30 bg-white p-5 premium-shadow">
-          <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Pendentes</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Pendentes</p>
           <p className="text-3xl font-display mt-1 text-amber-700">{pendingCount}</p>
         </div>
         <div className="rounded-2xl border border-border/30 bg-white p-5 premium-shadow">
-          <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Rascunhos</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Rascunhos</p>
           <p className="text-3xl font-display mt-1 text-slate-600">{draftCount}</p>
         </div>
       </div>
@@ -208,22 +208,22 @@ export default function ContratosPage() {
         </div>
       </div>
 
-      <div className="bg-white premium-shadow rounded-[32px] border border-border/40 overflow-hidden">
+      <div className="bg-white premium-shadow rounded-xl border border-border/40 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-secondary/10 border-b border-border/20">
-                <th className="text-left py-6 px-8 text-muted-foreground font-black text-[10px] uppercase tracking-[0.2em]">Contrato</th>
-                <th className="text-left py-6 px-8 text-muted-foreground font-black text-[10px] uppercase tracking-[0.2em]">Cliente</th>
-                <th className="text-left py-6 px-8 text-muted-foreground font-black text-[10px] uppercase tracking-[0.2em]">Evento</th>
-                <th className="text-left py-6 px-8 text-muted-foreground font-black text-[10px] uppercase tracking-[0.2em]">Status</th>
-                <th className="text-left py-6 px-8 text-muted-foreground font-black text-[10px] uppercase tracking-[0.2em]">Data</th>
-                <th className="text-right py-6 px-8 text-muted-foreground font-black text-[10px] uppercase tracking-[0.2em]">Ações</th>
+                <th className="text-left py-6 px-8 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Contrato</th>
+                <th className="text-left py-6 px-8 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Cliente</th>
+                <th className="text-left py-6 px-8 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Evento</th>
+                <th className="text-left py-6 px-8 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Status</th>
+                <th className="text-left py-6 px-8 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Data</th>
+                <th className="text-right py-6 px-8 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Ações</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border/10">
               {isLoading ? (
-                <tr><td colSpan={6} className="py-20 text-center text-gold font-black uppercase tracking-[0.3em] text-xs">Sincronizando Jurídico...</td></tr>
+                <tr><td colSpan={6} className="py-20 text-center text-gold font-semibold uppercase tracking-wide text-xs">Sincronizando Jurídico...</td></tr>
               ) : filtered.map((c: any) => {
                 const Status = statusMap[c.signed_status] || statusMap.draft;
                 const Icon = Status.icon;
@@ -252,11 +252,11 @@ export default function ContratosPage() {
                       </div>
                     </td>
                     <td className="py-6 px-8">
-                      <span className={`px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest flex items-center w-fit gap-1.5 ${Status.color}`}>
+                      <span className={`px-3 py-1.5 rounded-lg text-[11px] font-semibold uppercase tracking-wide flex items-center w-fit gap-1.5 ${Status.color}`}>
                         <Icon size={12} /> {Status.label}
                       </span>
                     </td>
-                    <td className="py-6 px-8 text-[10px] font-bold text-muted-foreground uppercase opacity-60">
+                    <td className="py-6 px-8 text-[11px] font-bold text-muted-foreground uppercase opacity-60">
                       {format(new Date(c.created_at), 'dd MMM yyyy')}
                     </td>
                     <td className="py-6 px-8 text-right">
@@ -283,7 +283,7 @@ export default function ContratosPage() {
                             </Button>
                           </>
                         )}
-                        <Button variant="ghost" size="sm" onClick={() => { setEditingContract(c); setForm({ ...c }); setDialogOpen(true); }} className="text-[10px] font-black uppercase text-gold">Editar</Button>
+                        <Button variant="ghost" size="sm" onClick={() => { setEditingContract(c); setForm({ ...c }); setDialogOpen(true); }} className="text-[11px] font-semibold uppercase text-gold">Editar</Button>
                         <Button variant="ghost" size="icon" onClick={() => { if(window.confirm('Excluir contrato?')) deleteMutation.mutate(c.id); }} className="h-8 w-8 text-muted-foreground hover:text-destructive"><Trash2 size={14} /></Button>
                       </div>
                     </td>
@@ -296,23 +296,23 @@ export default function ContratosPage() {
       </div>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="bg-white border-border/40 text-foreground max-w-lg max-h-[90vh] rounded-[32px] p-0 overflow-hidden shadow-2xl font-body flex flex-col">
+        <DialogContent className="bg-white border-border/40 text-foreground max-w-lg max-h-[90vh] rounded-xl p-0 overflow-hidden shadow-2xl font-body flex flex-col">
           <div className="bg-gradient-gold p-10 text-white">
             <DialogHeader>
               <DialogTitle className="text-3xl font-display text-white tracking-tight">Registro de Contrato</DialogTitle>
-              <p className="text-white/80 text-[10px] font-black uppercase tracking-[0.2em] mt-2">Compliance Executivo David Melo</p>
+              <p className="text-white/80 text-[11px] font-semibold uppercase tracking-wide mt-2">Compliance Executivo David Melo</p>
             </DialogHeader>
           </div>
           <div className="p-6 md:p-10 space-y-6 overflow-y-auto min-h-0">
             <div className="grid grid-cols-1 gap-6">
               <div className="space-y-2">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Identificação / Título do Contrato</Label>
+                <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground ml-1">Identificação / Título do Contrato</Label>
                 <Input value={form.title} onChange={e => setForm({...form, title: e.target.value})} className="h-12 bg-secondary/20 border-border/10 rounded-xl font-bold" />
               </div>
               
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Vincular Cliente *</Label>
+                  <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground ml-1">Vincular Cliente *</Label>
                   <Select
                     value={form.client_id}
                     onValueChange={v => setForm({ ...form, client_id: v, event_id: '' })}
@@ -322,28 +322,28 @@ export default function ContratosPage() {
                     </SelectTrigger>
                     <SelectContent className="bg-white shadow-2xl border-border/10">
                       {clients.map((cli: any) => (
-                        <SelectItem key={cli.id} value={cli.id} className="font-bold text-[10px] uppercase">{cli.first_name} {cli.last_name}</SelectItem>
+                        <SelectItem key={cli.id} value={cli.id} className="font-bold text-[11px] uppercase">{cli.first_name} {cli.last_name}</SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Status de Assinatura</Label>
+                  <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground ml-1">Status de Assinatura</Label>
                   <Select value={form.signed_status} onValueChange={v => setForm({...form, signed_status: v})}>
                     <SelectTrigger className="h-12 bg-secondary/20 border-border/10 rounded-xl font-bold text-xs uppercase">
                       <SelectValue placeholder="Status" />
                     </SelectTrigger>
                     <SelectContent className="bg-white shadow-2xl border-border/10">
-                      <SelectItem value="draft" className="font-bold text-[10px] uppercase">Rascunho</SelectItem>
-                      <SelectItem value="pending" className="font-bold text-[10px] uppercase text-amber-500">Pendente</SelectItem>
-                      <SelectItem value="signed" className="font-bold text-[10px] uppercase text-emerald-500">Assinado</SelectItem>
+                      <SelectItem value="draft" className="font-bold text-[11px] uppercase">Rascunho</SelectItem>
+                      <SelectItem value="pending" className="font-bold text-[11px] uppercase text-amber-500">Pendente</SelectItem>
+                      <SelectItem value="signed" className="font-bold text-[11px] uppercase text-emerald-500">Assinado</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
               </div>
 
               <div className="space-y-2">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Projeto / Evento Relacionado</Label>
+                <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground ml-1">Projeto / Evento Relacionado</Label>
                 <Select
                   value={form.event_id}
                   onValueChange={v => {
@@ -362,14 +362,14 @@ export default function ContratosPage() {
                     {events
                       .filter((ev: any) => !form.client_id || ev.client_id === form.client_id)
                       .map((ev: any) => (
-                      <SelectItem key={ev.id} value={ev.id} className="font-bold text-[10px] uppercase">{ev.title}</SelectItem>
+                      <SelectItem key={ev.id} value={ev.id} className="font-bold text-[11px] uppercase">{ev.title}</SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
               </div>
 
               <div className="space-y-3">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Anexo do Contrato (PDF/Img)</Label>
+                <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground ml-1">Anexo do Contrato (PDF/Img)</Label>
                 <div className="flex gap-2">
                   <Input 
                     value={form.file_url} 
@@ -397,37 +397,37 @@ export default function ContratosPage() {
                     </Button>
                   </div>
                 </div>
-                <p className="text-[9px] text-muted-foreground ml-1 opacity-60 uppercase font-bold tracking-wider">
+                <p className="text-[11px] text-muted-foreground ml-1 opacity-60 uppercase font-bold tracking-wider">
                   {isUploading ? 'Enviando arquivo para o servidor...' : 'Clique no ícone para subir um arquivo local'}
                 </p>
               </div>
             </div>
             
             <div className="flex justify-between items-center pt-8 border-t border-border/10">
-              <Button variant="ghost" onClick={() => setDialogOpen(false)} className="text-[10px] font-black uppercase tracking-widest">Descartar</Button>
-              <Button onClick={() => saveMutation.mutate()} className="bg-gradient-gold text-white font-black h-12 px-12 rounded-xl shadow-gold uppercase text-[11px] tracking-[0.25em]">Salvar Contrato</Button>
+              <Button variant="ghost" onClick={() => setDialogOpen(false)} className="text-[11px] font-semibold uppercase tracking-wide">Descartar</Button>
+              <Button onClick={() => saveMutation.mutate()} className="bg-gradient-gold text-white font-semibold h-12 px-12 rounded-xl shadow-gold uppercase text-[11px] tracking-wide">Salvar Contrato</Button>
             </div>
           </div>
         </DialogContent>
       </Dialog>
 
       <Dialog open={isPreviewOpen} onOpenChange={setIsPreviewOpen}>
-        <DialogContent className="max-w-5xl h-[85vh] p-0 bg-slate-900 border-none overflow-hidden rounded-[32px] shadow-2xl">
+        <DialogContent className="max-w-5xl h-[85vh] p-0 bg-slate-900 border-none overflow-hidden rounded-xl shadow-2xl">
           <div className="flex flex-col h-full">
             <div className="flex items-center justify-between p-6 bg-slate-800 text-white">
               <div>
                 <h3 className="text-xl font-display uppercase tracking-tight">Visualização do Contrato</h3>
-                <p className="text-[10px] text-white/40 font-black uppercase tracking-[0.2em] mt-1">Conferência David Melo Hub</p>
+                <p className="text-[11px] text-white/40 font-semibold uppercase tracking-wide mt-1">Conferência David Melo Hub</p>
               </div>
               <div className="flex gap-4">
                 <Button 
                   variant="outline" 
                   onClick={() => previewUrl && handleDownload(previewUrl, 'contrato')}
-                  className="text-white border-white/20 hover:bg-white/10 font-bold uppercase text-[10px] tracking-widest h-10 px-6"
+                  className="text-white border-white/20 hover:bg-white/10 font-bold uppercase text-[11px] tracking-wide h-10 px-6"
                 >
                   <Download size={14} className="mr-2" /> Baixar PDF
                 </Button>
-                <Button variant="ghost" onClick={() => setIsPreviewOpen(false)} className="text-white hover:bg-white/10 font-bold uppercase text-[10px] tracking-widest h-10">Fechar</Button>
+                <Button variant="ghost" onClick={() => setIsPreviewOpen(false)} className="text-white hover:bg-white/10 font-bold uppercase text-[11px] tracking-wide h-10">Fechar</Button>
               </div>
             </div>
             <div className="flex-1 bg-slate-950 p-4 relative">

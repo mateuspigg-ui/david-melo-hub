@@ -213,15 +213,14 @@ export default function LeadFormDialog({ open, onOpenChange, lead, onLeadClosedC
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl h-[90vh] flex flex-col p-0 rounded-[28px] shadow-[0_25px_50px_-12px_rgba(218,165,32,0.15)] border-border/40 bg-background overflow-hidden font-body">
+      <DialogContent className="max-w-2xl h-[90vh] flex flex-col p-0 rounded-xl shadow-[0_25px_50px_-12px_rgba(218,165,32,0.15)] border-border/40 bg-background overflow-hidden font-body">
         {/* Header - Fixed */}
         <div className="bg-gradient-gold p-6 text-white flex-none relative">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16 blur-3xl opacity-50" />
           <DialogHeader>
             <DialogTitle className="text-2xl font-display text-white tracking-tight">
               {lead ? 'Refinar Oportunidade' : 'Novo Registro de Lead'}
             </DialogTitle>
-            <p className="text-white/80 text-[10px] font-black uppercase tracking-[0.2em] mt-1 italic">
+            <p className="text-white/80 text-[11px] font-semibold uppercase tracking-wide mt-1 italic">
               David Melo Hub • Gestão Comercial
             </p>
           </DialogHeader>
@@ -233,7 +232,7 @@ export default function LeadFormDialog({ open, onOpenChange, lead, onLeadClosedC
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               {/* ── Seção: Dados do Lead/Oportunidade ── */}
               <div className="sm:col-span-2 space-y-2">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Título da Oportunidade *</Label>
+                <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Título da Oportunidade *</Label>
                 <Input 
                   {...register('title', { required: true })} 
                   placeholder="Ex: Casamento João & Maria" 
@@ -243,7 +242,7 @@ export default function LeadFormDialog({ open, onOpenChange, lead, onLeadClosedC
 
               {!lead && (
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Data de Entrada do Lead</Label>
+                  <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Data de Entrada do Lead</Label>
                   <Input
                     type="date"
                     {...register('lead_entry_date')}
@@ -254,10 +253,10 @@ export default function LeadFormDialog({ open, onOpenChange, lead, onLeadClosedC
 
               {/* ── Seção: Dados Pessoais de Contato ── */}
               <div className="sm:col-span-2">
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50 mb-4 mt-2 border-b border-border/10 pb-2">Dados Pessoais do Contato</p>
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/50 mb-4 mt-2 border-b border-border/10 pb-2">Dados Pessoais do Contato</p>
               </div>
               <div className="space-y-2">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Nome</Label>
+                <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Nome</Label>
                 <Input 
                   {...register('first_name')} 
                   placeholder="Ex: João" 
@@ -265,7 +264,7 @@ export default function LeadFormDialog({ open, onOpenChange, lead, onLeadClosedC
                 />
               </div>
               <div className="space-y-2">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Sobrenome</Label>
+                <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Sobrenome</Label>
                 <Input 
                   {...register('last_name')} 
                   placeholder="Ex: Silva" 
@@ -273,7 +272,7 @@ export default function LeadFormDialog({ open, onOpenChange, lead, onLeadClosedC
                 />
               </div>
               <div className="sm:col-span-2 space-y-2">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Telefone / WhatsApp</Label>
+                <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Telefone / WhatsApp</Label>
                 <Input 
                   {...register('phone')} 
                   placeholder="(00) 00000-0000" 
@@ -283,19 +282,19 @@ export default function LeadFormDialog({ open, onOpenChange, lead, onLeadClosedC
 
               {/* ── Seção: Dados do Evento ── */}
               <div className="sm:col-span-2">
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50 mb-4 mt-2 border-b border-border/10 pb-2">Dados do Evento</p>
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/50 mb-4 mt-2 border-b border-border/10 pb-2">Dados do Evento</p>
               </div>
               {lead && (
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Cliente Vinculado</Label>
+                  <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Cliente Vinculado</Label>
                   <Select value={watch('client_id') || ""} onValueChange={v => setValue('client_id', v)}>
-                    <SelectTrigger className="h-11 bg-secondary/20 border-border/10 focus:ring-gold rounded-xl font-bold uppercase text-[10px] tracking-widest text-foreground shadow-sm">
+                    <SelectTrigger className="h-11 bg-secondary/20 border-border/10 focus:ring-gold rounded-xl font-bold uppercase text-[11px] tracking-wide text-foreground shadow-sm">
                       <SelectValue placeholder="Selecionar Cliente" />
                     </SelectTrigger>
                     <SelectContent className="bg-white border-border/40 shadow-2xl rounded-xl">
-                      <SelectItem value="none" className="font-bold text-[10px] uppercase tracking-widest opacity-40">-- Sem Vínculo --</SelectItem>
+                      <SelectItem value="none" className="font-bold text-[11px] uppercase tracking-wide opacity-40">-- Sem Vínculo --</SelectItem>
                       {clients?.map(c => (
-                        <SelectItem key={c.id} value={c.id} className="font-bold text-[10px] uppercase tracking-widest py-3">
+                        <SelectItem key={c.id} value={c.id} className="font-bold text-[11px] uppercase tracking-wide py-3">
                           {c.first_name} {c.last_name}
                         </SelectItem>
                       ))}
@@ -305,14 +304,14 @@ export default function LeadFormDialog({ open, onOpenChange, lead, onLeadClosedC
               )}
 
               <div className="space-y-2">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Estágio do Pipeline</Label>
+                <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Estágio do Pipeline</Label>
                 <Select value={watch('stage') || "novo_contato"} onValueChange={v => setValue('stage', v)}>
-                  <SelectTrigger className="h-11 bg-secondary/20 border-border/10 focus:ring-gold rounded-xl font-bold uppercase text-[10px] tracking-widest text-foreground shadow-sm">
+                  <SelectTrigger className="h-11 bg-secondary/20 border-border/10 focus:ring-gold rounded-xl font-bold uppercase text-[11px] tracking-wide text-foreground shadow-sm">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="bg-white border-border/40 shadow-2xl rounded-xl">
                     {stages?.map(s => (
-                      <SelectItem key={s.id} value={s.id} className="font-bold text-[10px] uppercase tracking-widest py-3">
+                      <SelectItem key={s.id} value={s.id} className="font-bold text-[11px] uppercase tracking-wide py-3">
                         {s.label}
                       </SelectItem>
                     ))}
@@ -321,14 +320,14 @@ export default function LeadFormDialog({ open, onOpenChange, lead, onLeadClosedC
               </div>
 
               <div className="space-y-2">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Tipo de Evento</Label>
+                <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Tipo de Evento</Label>
                 <Select value={watch('event_type') || ""} onValueChange={v => setValue('event_type', v)}>
-                  <SelectTrigger className="h-11 bg-secondary/20 border-border/10 focus:ring-gold rounded-xl font-bold uppercase text-[10px] tracking-widest text-foreground shadow-sm">
+                  <SelectTrigger className="h-11 bg-secondary/20 border-border/10 focus:ring-gold rounded-xl font-bold uppercase text-[11px] tracking-wide text-foreground shadow-sm">
                     <SelectValue placeholder="Tipo de projeto" />
                   </SelectTrigger>
                   <SelectContent className="bg-white border-border/40 shadow-2xl rounded-xl">
                     {eventTypes?.map(t => (
-                      <SelectItem key={t.value} value={t.value} className="font-bold text-[10px] uppercase tracking-widest py-3">
+                      <SelectItem key={t.value} value={t.value} className="font-bold text-[11px] uppercase tracking-wide py-3">
                         {t.label}
                       </SelectItem>
                     ))}
@@ -337,21 +336,21 @@ export default function LeadFormDialog({ open, onOpenChange, lead, onLeadClosedC
               </div>
 
               <div className="space-y-2">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Serviço</Label>
+                <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Serviço</Label>
                 <Select value={watch('service_type') || ""} onValueChange={v => setValue('service_type', v)}>
-                  <SelectTrigger className="h-11 bg-secondary/20 border-border/10 focus:ring-gold rounded-xl font-bold uppercase text-[10px] tracking-widest text-foreground shadow-sm">
+                  <SelectTrigger className="h-11 bg-secondary/20 border-border/10 focus:ring-gold rounded-xl font-bold uppercase text-[11px] tracking-wide text-foreground shadow-sm">
                     <SelectValue placeholder="Selecionar serviço" />
                   </SelectTrigger>
                   <SelectContent className="bg-white border-border/40 shadow-2xl rounded-xl">
-                    <SelectItem value="buffet_e_decoracao" className="font-bold text-[10px] uppercase tracking-widest py-3">Buffet e Decoração</SelectItem>
-                    <SelectItem value="buffet_e_servico" className="font-bold text-[10px] uppercase tracking-widest py-3">Buffet e Serviço</SelectItem>
-                    <SelectItem value="somente_decoracao" className="font-bold text-[10px] uppercase tracking-widest py-3">Somente Decoração</SelectItem>
+                    <SelectItem value="buffet_e_decoracao" className="font-bold text-[11px] uppercase tracking-wide py-3">Buffet e Decoração</SelectItem>
+                    <SelectItem value="buffet_e_servico" className="font-bold text-[11px] uppercase tracking-wide py-3">Buffet e Serviço</SelectItem>
+                    <SelectItem value="somente_decoracao" className="font-bold text-[11px] uppercase tracking-wide py-3">Somente Decoração</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               <div className="space-y-2">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Local Previsto</Label>
+                <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Local Previsto</Label>
                 <Input 
                   {...register('event_location')} 
                   placeholder="Salão, Buffet ou Cidade" 
@@ -360,22 +359,22 @@ export default function LeadFormDialog({ open, onOpenChange, lead, onLeadClosedC
               </div>
 
               <div className="space-y-2">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Data do Evento</Label>
+                <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Data do Evento</Label>
                 <Input type="date" {...register('event_date')} className="h-11 bg-secondary/20 border-border/10 focus:border-gold rounded-xl font-bold shadow-sm" />
               </div>
 
               <div className="space-y-2">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Horário</Label>
+                <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Horário</Label>
                 <Input type="time" {...register('event_time')} className="h-11 bg-secondary/20 border-border/10 focus:border-gold rounded-xl font-bold shadow-sm" />
               </div>
 
               <div className="space-y-2">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Nº de Convidados</Label>
+                <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Nº de Convidados</Label>
                 <Input type="number" {...register('guest_count')} placeholder="Qtd" className="h-11 bg-secondary/20 border-border/10 focus:border-gold rounded-xl font-bold shadow-sm" />
               </div>
 
               <div className="space-y-2">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Budget Estimado (R$)</Label>
+                <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Budget Estimado (R$)</Label>
                 <Input
                   type="text"
                   inputMode="numeric"
@@ -388,21 +387,21 @@ export default function LeadFormDialog({ open, onOpenChange, lead, onLeadClosedC
               </div>
 
               <div className="sm:col-span-2 space-y-2">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Consultor Responsável</Label>
+                <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Consultor Responsável</Label>
                 <Select value={watch('assigned_to') || ""} onValueChange={v => setValue('assigned_to', v)}>
-                  <SelectTrigger className="h-11 bg-secondary/20 border-border/10 focus:ring-gold rounded-xl font-bold uppercase text-[10px] tracking-widest text-foreground shadow-sm">
+                  <SelectTrigger className="h-11 bg-secondary/20 border-border/10 focus:ring-gold rounded-xl font-bold uppercase text-[11px] tracking-wide text-foreground shadow-sm">
                     <SelectValue placeholder="Selecionar Membro do Time" />
                   </SelectTrigger>
                   <SelectContent className="bg-white border-border/40 shadow-2xl rounded-xl">
                     {teamMembers?.map(m => (
-                      <SelectItem key={m.id} value={m.id} className="font-bold text-[10px] uppercase tracking-widest py-3">{m.full_name}</SelectItem>
+                      <SelectItem key={m.id} value={m.id} className="font-bold text-[11px] uppercase tracking-wide py-3">{m.full_name}</SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
               </div>
 
               <div className="sm:col-span-2 space-y-2">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Notas e Observações</Label>
+                <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Notas e Observações</Label>
                 <Textarea 
                   {...register('notes')} 
                   rows={3} 
@@ -413,14 +412,14 @@ export default function LeadFormDialog({ open, onOpenChange, lead, onLeadClosedC
 
               {!lead && (
                 <div className="sm:col-span-2 space-y-2">
-                  <Label className="text-[10px] font-black uppercase tracking-widest text-gold/80 ml-1">Anexos do Orçamento</Label>
+                  <Label className="text-[11px] font-semibold uppercase tracking-wide text-gold/80 ml-1">Anexos do Orçamento</Label>
                   <Input
                     type="file"
                     multiple
                     onChange={(e) => setLeadFiles(Array.from(e.target.files || []))}
-                    className="h-11 bg-secondary/20 border-border/10 focus:border-gold rounded-xl text-sm font-bold shadow-sm file:mr-3 file:rounded-lg file:border-0 file:bg-gold/10 file:px-3 file:py-1 file:text-[10px] file:font-black file:uppercase file:tracking-widest file:text-gold"
+                    className="h-11 bg-secondary/20 border-border/10 focus:border-gold rounded-xl text-sm font-bold shadow-sm file:mr-3 file:rounded-lg file:border-0 file:bg-gold/10 file:px-3 file:py-1 file:text-[11px] file:font-semibold file:uppercase file:tracking-wide file:text-gold"
                   />
-                  <p className="text-[10px] text-muted-foreground/70 font-bold ml-1">
+                  <p className="text-[11px] text-muted-foreground/70 font-bold ml-1">
                     {leadFiles.length > 0 ? `${leadFiles.length} arquivo(s) selecionado(s)` : 'Opcional: anexe proposta, orçamento ou briefing inicial.'}
                   </p>
                 </div>
@@ -431,14 +430,14 @@ export default function LeadFormDialog({ open, onOpenChange, lead, onLeadClosedC
 
         {/* Footer - Fixed */}
         <div className="p-6 bg-white border-t border-border/10 flex-none flex justify-between items-center gap-6">
-          <Button type="button" variant="ghost" onClick={() => onOpenChange(false)} className="h-11 px-8 text-muted-foreground font-black uppercase text-[10px] tracking-[0.2em] rounded-xl hover:bg-secondary/50 transition-all">
+          <Button type="button" variant="ghost" onClick={() => onOpenChange(false)} className="h-11 px-8 text-muted-foreground font-semibold uppercase text-[11px] tracking-wide rounded-xl hover:bg-secondary/50 transition-all">
             Descartar
           </Button>
           <Button 
             form="lead-form"
             type="submit" 
             disabled={mutation.isPending} 
-            className="bg-gradient-gold hover:opacity-90 text-white font-black h-11 px-12 rounded-xl shadow-gold uppercase text-[11px] tracking-[0.25em] transition-all duration-300"
+            className="bg-gradient-gold hover:opacity-90 text-white font-semibold h-11 px-12 rounded-xl shadow-gold uppercase text-[11px] tracking-wide transition-all duration-300"
           >
             {mutation.isPending ? 'Sincronizando...' : (lead ? 'Atualizar Lead' : 'Publicar Lead')}
           </Button>

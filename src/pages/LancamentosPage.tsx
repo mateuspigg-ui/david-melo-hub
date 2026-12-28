@@ -594,10 +594,10 @@ export default function LancamentosPage() {
           <span className="page-header-subtitle">David Melo Produções • Fluxo Financeiro Unificado</span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Button variant="outline" onClick={handleExportCsv} disabled={isExporting || isLoading} className="h-9 px-4 rounded-xl uppercase text-[10px] tracking-widest font-bold border-border/40 hover:bg-gold/5 hover:border-gold/30 hover:text-gold transition-all">
+          <Button variant="outline" onClick={handleExportCsv} disabled={isExporting || isLoading} className="h-9 px-4 rounded-xl uppercase text-[11px] tracking-wide font-bold border-border/40 hover:bg-gold/5 hover:border-gold/30 hover:text-gold transition-all">
             <FileSpreadsheet className="w-3.5 h-3.5 mr-1.5" /> CSV
           </Button>
-          <Button variant="outline" onClick={handleExportPdf} disabled={isExporting || isLoading} className="h-9 px-4 rounded-xl uppercase text-[10px] tracking-widest font-bold border-border/40 hover:bg-gold/5 hover:border-gold/30 hover:text-gold transition-all">
+          <Button variant="outline" onClick={handleExportPdf} disabled={isExporting || isLoading} className="h-9 px-4 rounded-xl uppercase text-[11px] tracking-wide font-bold border-border/40 hover:bg-gold/5 hover:border-gold/30 hover:text-gold transition-all">
             <FileText className="w-3.5 h-3.5 mr-1.5" /> PDF
           </Button>
         </div>
@@ -611,7 +611,7 @@ export default function LancamentosPage() {
               <ArrowDownCircle size={14} className="text-emerald-600" />
             </div>
             <div>
-              <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/60">Entradas</p>
+              <p className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground/60">Entradas</p>
               <p className="text-lg font-display tracking-tight text-emerald-700">{currencyFmt(totals.totalEntradas)}</p>
             </div>
           </div>
@@ -622,7 +622,7 @@ export default function LancamentosPage() {
               <ArrowUpCircle size={14} className="text-red-500" />
             </div>
             <div>
-              <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/60">Saidas</p>
+              <p className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground/60">Saidas</p>
               <p className="text-lg font-display tracking-tight text-red-600">{currencyFmt(totals.totalSaidas)}</p>
             </div>
           </div>
@@ -633,7 +633,7 @@ export default function LancamentosPage() {
               <DollarSign size={14} className="text-gold" />
             </div>
             <div>
-              <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/60">Baixado</p>
+              <p className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground/60">Baixado</p>
               <p className="text-lg font-display tracking-tight text-foreground">{currencyFmt(totals.totalBaixado)}</p>
             </div>
           </div>
@@ -644,7 +644,7 @@ export default function LancamentosPage() {
               <DollarSign size={14} className="text-amber-600" />
             </div>
             <div>
-              <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/60">Aberto</p>
+              <p className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground/60">Aberto</p>
               <p className="text-lg font-display tracking-tight text-amber-700">{currencyFmt(totals.totalAberto)}</p>
             </div>
           </div>
@@ -658,10 +658,10 @@ export default function LancamentosPage() {
             <div className="w-8 h-8 rounded-lg bg-gold/10 flex items-center justify-center border border-gold/20">
               <Filter size={14} className="text-gold" />
             </div>
-            <p className="text-[11px] font-black uppercase tracking-[0.15em] text-foreground/70">Filtros e Organizacao</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-foreground/70">Filtros e Organizacao</p>
           </div>
           {hasActiveFilters && (
-            <Button type="button" size="sm" variant="ghost" onClick={resetFilters} className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-gold h-8 rounded-lg">
+            <Button type="button" size="sm" variant="ghost" onClick={resetFilters} className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground hover:text-gold h-8 rounded-lg">
               Limpar filtros
             </Button>
           )}
@@ -672,7 +672,7 @@ export default function LancamentosPage() {
             <Input placeholder="Buscar..." value={search} onChange={(e) => setSearch(e.target.value)} className="pl-9 h-9 rounded-lg bg-white border-border/40 focus:border-gold/50 text-xs" />
           </div>
           <div className="space-y-1 xl:col-span-2">
-            <Label className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Tipo</Label>
+            <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Tipo</Label>
             <Select value={tipoFilter} onValueChange={(v: any) => setTipoFilter(v)}>
               <SelectTrigger className="h-9 rounded-lg bg-white border-border/40 text-xs"><SelectValue /></SelectTrigger>
               <SelectContent>
@@ -683,7 +683,7 @@ export default function LancamentosPage() {
             </Select>
           </div>
           <div className="space-y-1 xl:col-span-2">
-            <Label className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Status</Label>
+            <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Status</Label>
             <Select value={statusFilter} onValueChange={setStatusFilter}>
               <SelectTrigger className="h-9 rounded-lg bg-white border-border/40 text-xs"><SelectValue /></SelectTrigger>
               <SelectContent>
@@ -697,7 +697,7 @@ export default function LancamentosPage() {
           </div>
           {companies.length > 0 && (
             <div className="space-y-1 xl:col-span-2">
-              <Label className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Empresa</Label>
+              <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Empresa</Label>
               <Select value={companyFilter} onValueChange={setCompanyFilter}>
                 <SelectTrigger className="h-9 rounded-lg bg-white border-border/40 text-xs"><SelectValue /></SelectTrigger>
                 <SelectContent>
@@ -710,11 +710,11 @@ export default function LancamentosPage() {
             </div>
           )}
           <div className="space-y-1 xl:col-span-1">
-            <Label className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">De</Label>
+            <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">De</Label>
             <Input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} className="h-9 rounded-lg bg-white border-border/40 text-xs" />
           </div>
           <div className="space-y-1 xl:col-span-1">
-            <Label className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Ate</Label>
+            <Label className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Ate</Label>
             <Input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} className="h-9 rounded-lg bg-white border-border/40 text-xs" />
           </div>
         </div>
@@ -725,7 +725,7 @@ export default function LancamentosPage() {
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-12 gap-3">
             <Loader2 className="w-8 h-8 text-gold animate-spin" />
-            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-gold animate-pulse">Carregando lancamentos...</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-gold animate-pulse">Carregando lancamentos...</p>
           </div>
         ) : filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-12 gap-3">
@@ -743,20 +743,20 @@ export default function LancamentosPage() {
               <table className="w-full">
                 <thead>
                   <tr className="border-b border-border/30 bg-gradient-to-r from-secondary/30 via-secondary/20 to-secondary/30">
-                    <th className="text-left py-2.5 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/60 w-[100px]">Tipo</th>
-                    <th className="text-left py-2.5 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/60 min-w-[180px]">Cliente / Fornecedor</th>
-                    <th className="text-left py-2.5 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/60 min-w-[160px]">Descricao</th>
-                    <th className="text-left py-2.5 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/60 hidden xl:table-cell">Centro de Custo</th>
-                    <th className="text-left py-2.5 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/60 hidden lg:table-cell">Documento</th>
-                    <th className="text-left py-2.5 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/60 w-[120px]">Status</th>
-                    <th className="text-left py-2.5 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/60 cursor-pointer hover:text-gold transition-colors w-[120px]" onClick={() => handleSort("vencimento")}>
+                    <th className="text-left py-2.5 px-5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/60 w-[100px]">Tipo</th>
+                    <th className="text-left py-2.5 px-5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/60 min-w-[180px]">Cliente / Fornecedor</th>
+                    <th className="text-left py-2.5 px-5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/60 min-w-[160px]">Descricao</th>
+                    <th className="text-left py-2.5 px-5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/60 hidden xl:table-cell">Centro de Custo</th>
+                    <th className="text-left py-2.5 px-5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/60 hidden lg:table-cell">Documento</th>
+                    <th className="text-left py-2.5 px-5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/60 w-[120px]">Status</th>
+                    <th className="text-left py-2.5 px-5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/60 cursor-pointer hover:text-gold transition-colors w-[120px]" onClick={() => handleSort("vencimento")}>
                       <span className="flex items-center gap-1.5">Vencimento <ArrowUpDown size={10} className="opacity-40" /></span>
                     </th>
-                    <th className="text-right py-2.5 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/60 cursor-pointer hover:text-gold transition-colors w-[130px]" onClick={() => handleSort("valor")}>
+                    <th className="text-right py-2.5 px-5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/60 cursor-pointer hover:text-gold transition-colors w-[130px]" onClick={() => handleSort("valor")}>
                       <span className="flex items-center justify-end gap-1.5">Valor <ArrowUpDown size={10} className="opacity-40" /></span>
                     </th>
-                    <th className="text-right py-2.5 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/60 hidden md:table-cell w-[130px]">Baixado</th>
-                    <th className="text-right py-2.5 px-5 text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/60 hidden md:table-cell w-[130px]">Em Aberto</th>
+                    <th className="text-right py-2.5 px-5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/60 hidden md:table-cell w-[130px]">Baixado</th>
+                    <th className="text-right py-2.5 px-5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/60 hidden md:table-cell w-[130px]">Em Aberto</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/15">
@@ -771,7 +771,7 @@ export default function LancamentosPage() {
                     return (
                     <tr key={l.id} className={cn("group hover:bg-gold/[0.02] transition-all duration-200", idx % 2 === 0 ? "bg-white" : "bg-secondary/[0.08]")}>
                       <td className="py-2.5 px-5">
-                        <div className={cn("inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest border", l.tipo === "entrada" ? "bg-emerald-50/80 text-emerald-700 border-emerald-200/50" : "bg-red-50/80 text-red-600 border-red-200/50")}>
+                        <div className={cn("inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold uppercase tracking-wide border", l.tipo === "entrada" ? "bg-emerald-50/80 text-emerald-700 border-emerald-200/50" : "bg-red-50/80 text-red-600 border-red-200/50")}>
                           {l.tipo === "entrada" ? <ArrowDownCircle size={11} /> : <ArrowUpCircle size={11} />}
                           {l.tipo === "entrada" ? "Entrada" : "Saida"}
                         </div>
@@ -789,7 +789,7 @@ export default function LancamentosPage() {
                         <span className="text-[12px] text-muted-foreground font-medium">{l.documento || <span className="text-muted-foreground/40">-</span>}</span>
                       </td>
                       <td className="py-2.5 px-5">
-                        <span className={cn("inline-flex items-center rounded-lg px-2.5 py-1 text-[9px] font-black uppercase tracking-widest", getStatusStyle(l.status))}>
+                        <span className={cn("inline-flex items-center rounded-lg px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide", getStatusStyle(l.status))}>
                           {getStatusLabel(l.status)}
                         </span>
                       </td>
@@ -820,7 +820,7 @@ export default function LancamentosPage() {
                   Mostrando {Math.min(visibleCount, filtered.length)} de {filtered.length} lancamentos
                 </span>
                 <Button type="button" variant="ghost" size="sm" onClick={() => setVisibleCount((prev) => prev + 10)}
-                  className="h-8 px-4 rounded-lg text-[10px] font-bold uppercase tracking-widest text-gold hover:bg-gold/10">
+                  className="h-8 px-4 rounded-lg text-[11px] font-bold uppercase tracking-wide text-gold hover:bg-gold/10">
                   Mostrar mais
                 </Button>
               </div>
@@ -835,25 +835,25 @@ export default function LancamentosPage() {
                 <div className="flex flex-wrap items-center gap-5">
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full bg-emerald-500" />
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Entradas:</span>
+                    <span className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Entradas:</span>
                     <span className="text-[12px] font-bold text-emerald-700 font-display tabular-nums">{currencyFmt(totals.totalEntradas)}</span>
                   </div>
                   <div className="w-px h-4 bg-border/40" />
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full bg-red-500" />
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Saidas:</span>
+                    <span className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Saidas:</span>
                     <span className="text-[12px] font-bold text-red-600 font-display tabular-nums">{currencyFmt(totals.totalSaidas)}</span>
                   </div>
                   <div className="w-px h-4 bg-border/40" />
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full bg-gold" />
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Baixado:</span>
+                    <span className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Baixado:</span>
                     <span className="text-[12px] font-bold text-foreground font-display tabular-nums">{currencyFmt(totals.totalBaixado)}</span>
                   </div>
                   <div className="w-px h-4 bg-border/40" />
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full bg-amber-500" />
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Aberto:</span>
+                    <span className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Aberto:</span>
                     <span className="text-[12px] font-bold text-amber-600 font-display tabular-nums">{currencyFmt(totals.totalAberto)}</span>
                   </div>
                 </div>

@@ -230,13 +230,13 @@ export default function DocumentosPage() {
           />
         </div>
         <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-          <SelectTrigger className="w-[200px] h-12 bg-white border-border/40 rounded-xl font-bold uppercase text-[10px] tracking-widest text-gold premium-shadow">
+          <SelectTrigger className="w-[200px] h-12 bg-white border-border/40 rounded-xl font-bold uppercase text-[11px] tracking-wide text-gold premium-shadow">
             <SelectValue placeholder="Categoria" />
           </SelectTrigger>
           <SelectContent className="bg-white shadow-2xl border-border/10">
-            <SelectItem value="all" className="font-bold text-[10px] uppercase">Todas as Categorias</SelectItem>
+            <SelectItem value="all" className="font-bold text-[11px] uppercase">Todas as Categorias</SelectItem>
             {CATEGORIES.map(cat => (
-              <SelectItem key={cat.id} value={cat.id} className="font-bold text-[10px] uppercase">{cat.label}</SelectItem>
+              <SelectItem key={cat.id} value={cat.id} className="font-bold text-[11px] uppercase">{cat.label}</SelectItem>
             ))}
           </SelectContent>
         </Select>
@@ -246,7 +246,7 @@ export default function DocumentosPage() {
             variant="ghost"
             onClick={() => setViewMode('cards')}
             className={cn(
-              "h-10 px-4 rounded-xl font-black uppercase text-[10px] tracking-widest transition-all",
+              "h-10 px-4 rounded-xl font-semibold uppercase text-[11px] tracking-wide transition-all",
               viewMode === 'cards' ? 'bg-white text-gold shadow-sm border border-gold/10' : 'text-muted-foreground/60 hover:text-gold hover:bg-gold/5'
             )}
           >
@@ -257,7 +257,7 @@ export default function DocumentosPage() {
             variant="ghost"
             onClick={() => setViewMode('list')}
             className={cn(
-              "h-10 px-4 rounded-xl font-black uppercase text-[10px] tracking-widest transition-all",
+              "h-10 px-4 rounded-xl font-semibold uppercase text-[11px] tracking-wide transition-all",
               viewMode === 'list' ? 'bg-white text-gold shadow-sm border border-gold/10' : 'text-muted-foreground/60 hover:text-gold hover:bg-gold/5'
             )}
           >
@@ -275,17 +275,17 @@ export default function DocumentosPage() {
       {viewMode === 'cards' ? (
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
         {isLoading ? (
-          <div className="col-span-full h-32 flex items-center justify-center text-gold animate-pulse text-[10px] font-black uppercase tracking-[0.4em]">Indexando Arquivos...</div>
+          <div className="col-span-full h-32 flex items-center justify-center text-gold animate-pulse text-[11px] font-semibold uppercase tracking-wide">Indexando Arquivos...</div>
         ) : filtered.map((doc: any) => {
           const category = CATEGORIES.find(c => c.id === doc.category) || CATEGORIES[CATEGORIES.length - 1];
           return (
-            <div key={doc.id} className="bg-white premium-shadow rounded-[32px] border border-border/40 p-8 hover:border-gold/30 transition-all duration-500 group flex flex-col justify-between">
+            <div key={doc.id} className="bg-white premium-shadow rounded-xl border border-border/40 p-8 hover:border-gold/30 transition-all duration-500 group flex flex-col justify-between">
               <div className="space-y-6">
                 <div className="flex items-start justify-between">
                   <div className={cn("w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-500 shadow-sm", category.color)}>
                     <Folder size={28} />
                   </div>
-                  <span className={cn("px-3 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest", category.color)}>
+                  <span className={cn("px-3 py-1 rounded-lg text-[11px] font-semibold uppercase tracking-wide", category.color)}>
                     {category.label}
                   </span>
                 </div>
@@ -332,10 +332,10 @@ export default function DocumentosPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="bg-secondary/10 border-b border-border/20">
-                  <th className="text-left py-4 px-6 text-muted-foreground font-black text-[10px] uppercase tracking-[0.2em]">Documento</th>
-                  <th className="text-left py-4 px-6 text-muted-foreground font-black text-[10px] uppercase tracking-[0.2em]">Categoria</th>
-                  <th className="text-left py-4 px-6 text-muted-foreground font-black text-[10px] uppercase tracking-[0.2em]">Descrição</th>
-                  <th className="text-right py-4 px-6 text-muted-foreground font-black text-[10px] uppercase tracking-[0.2em]">Ações</th>
+                  <th className="text-left py-4 px-6 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Documento</th>
+                  <th className="text-left py-4 px-6 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Categoria</th>
+                  <th className="text-left py-4 px-6 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Descrição</th>
+                  <th className="text-right py-4 px-6 text-muted-foreground font-semibold text-[11px] uppercase tracking-wide">Ações</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/10">
@@ -345,7 +345,7 @@ export default function DocumentosPage() {
                     <tr key={doc.id} className="hover:bg-secondary/5 transition-colors">
                       <td className="py-4 px-6 font-bold">{doc.title}</td>
                       <td className="py-4 px-6">
-                        <span className={cn("px-2 py-1 rounded-md text-[9px] font-black uppercase tracking-widest", category.color)}>{category.label}</span>
+                        <span className={cn("px-2 py-1 rounded-md text-[11px] font-semibold uppercase tracking-wide", category.color)}>{category.label}</span>
                       </td>
                       <td className="py-4 px-6 text-xs text-muted-foreground">{doc.description || 'Sem descrição'}</td>
                       <td className="py-4 px-6">
@@ -376,36 +376,36 @@ export default function DocumentosPage() {
       )}
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="bg-white border-border/40 text-foreground max-w-lg max-h-[90vh] rounded-[32px] p-0 overflow-hidden shadow-2xl font-body flex flex-col">
+        <DialogContent className="bg-white border-border/40 text-foreground max-w-lg max-h-[90vh] rounded-xl p-0 overflow-hidden shadow-2xl font-body flex flex-col">
           <div className="bg-gradient-gold p-10 text-white">
             <DialogHeader>
               <DialogTitle className="text-3xl font-display text-white tracking-tight">Registro de Documento</DialogTitle>
-              <p className="text-white/80 text-[10px] font-black uppercase tracking-[0.2em] mt-2">Base de Conhecimento David Melo Hub</p>
+              <p className="text-white/80 text-[11px] font-semibold uppercase tracking-wide mt-2">Base de Conhecimento David Melo Hub</p>
             </DialogHeader>
           </div>
           <div className="p-6 md:p-10 space-y-6 overflow-y-auto min-h-0">
             <div className="grid grid-cols-1 gap-6">
               <div className="space-y-2">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Título do Documento</Label>
+                <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground ml-1">Título do Documento</Label>
                 <Input value={form.title} onChange={e => setForm({...form, title: e.target.value})} className="h-12 bg-secondary/20 border-border/10 rounded-xl font-bold" />
               </div>
               
               <div className="space-y-2">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Categoria Operacional</Label>
+                <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground ml-1">Categoria Operacional</Label>
                 <Select value={form.category} onValueChange={v => setForm({...form, category: v})}>
                   <SelectTrigger className="h-12 bg-secondary/20 border-border/10 rounded-xl font-bold text-xs uppercase">
                     <SelectValue placeholder="Selecionar Categoria" />
                   </SelectTrigger>
                   <SelectContent className="bg-white shadow-2xl border-border/10">
                     {CATEGORIES.map(cat => (
-                      <SelectItem key={cat.id} value={cat.id} className="font-bold text-[10px] uppercase">{cat.label}</SelectItem>
+                      <SelectItem key={cat.id} value={cat.id} className="font-bold text-[11px] uppercase">{cat.label}</SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
               </div>
 
               <div className="space-y-2">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Descrição / Contexto</Label>
+                <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground ml-1">Descrição / Contexto</Label>
                 <textarea 
                   value={form.description} 
                   onChange={e => setForm({...form, description: e.target.value})} 
@@ -415,7 +415,7 @@ export default function DocumentosPage() {
               </div>
 
               <div className="space-y-2">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">URL de Acesso</Label>
+                <Label className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground ml-1">URL de Acesso</Label>
                 <Input value={form.file_url} onChange={e => setForm({...form, file_url: e.target.value})} placeholder="Link do arquivo no Storage" className="h-12 bg-secondary/20 border-border/10 rounded-xl font-medium text-xs" />
                 <div className="flex items-center gap-2">
                   <input
@@ -433,41 +433,41 @@ export default function DocumentosPage() {
                     variant="outline"
                     onClick={() => document.getElementById('document-upload')?.click()}
                     disabled={uploadingFile}
-                    className="h-10 rounded-xl font-black uppercase text-[10px] tracking-widest"
+                    className="h-10 rounded-xl font-semibold uppercase text-[11px] tracking-wide"
                   >
                     {uploadingFile ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Upload className="w-4 h-4 mr-2" />}
                     Upload do computador
                   </Button>
-                  {form.file_url && <span className="text-[10px] font-bold text-emerald-600">Arquivo vinculado</span>}
+                  {form.file_url && <span className="text-[11px] font-bold text-emerald-600">Arquivo vinculado</span>}
                 </div>
               </div>
             </div>
             
             <div className="flex justify-between items-center pt-8 border-t border-border/10">
-              <Button variant="ghost" onClick={() => setDialogOpen(false)} className="text-[10px] font-black uppercase tracking-widest">Cancelar</Button>
-              <Button onClick={() => saveMutation.mutate()} className="bg-gradient-gold text-white font-black h-12 px-12 rounded-xl shadow-gold uppercase text-[11px] tracking-[0.25em]">Registrar Arquivo</Button>
+              <Button variant="ghost" onClick={() => setDialogOpen(false)} className="text-[11px] font-semibold uppercase tracking-wide">Cancelar</Button>
+              <Button onClick={() => saveMutation.mutate()} className="bg-gradient-gold text-white font-semibold h-12 px-12 rounded-xl shadow-gold uppercase text-[11px] tracking-wide">Registrar Arquivo</Button>
             </div>
           </div>
         </DialogContent>
       </Dialog>
 
       <Dialog open={isPreviewOpen} onOpenChange={setIsPreviewOpen}>
-        <DialogContent className="max-w-5xl h-[85vh] p-0 bg-slate-900 border-none overflow-hidden rounded-[32px] shadow-2xl">
+        <DialogContent className="max-w-5xl h-[85vh] p-0 bg-slate-900 border-none overflow-hidden rounded-xl shadow-2xl">
           <div className="flex flex-col h-full">
             <div className="flex items-center justify-between p-6 bg-slate-800 text-white">
               <div>
                 <h3 className="text-xl font-display uppercase tracking-tight">Visualização do Documento</h3>
-                <p className="text-[10px] text-white/40 font-black uppercase tracking-[0.2em] mt-1">Repositório David Melo Hub</p>
+                <p className="text-[11px] text-white/40 font-semibold uppercase tracking-wide mt-1">Repositório David Melo Hub</p>
               </div>
               <div className="flex gap-4">
                 <Button
                   variant="outline"
                   onClick={() => previewUrl && window.open(previewUrl, '_blank')}
-                  className="text-white border-white/20 hover:bg-white/10 font-bold uppercase text-[10px] tracking-widest h-10 px-6"
+                  className="text-white border-white/20 hover:bg-white/10 font-bold uppercase text-[11px] tracking-wide h-10 px-6"
                 >
                   <Download size={14} className="mr-2" /> Abrir arquivo
                 </Button>
-                <Button variant="ghost" onClick={() => setIsPreviewOpen(false)} className="text-white hover:bg-white/10 font-bold uppercase text-[10px] tracking-widest h-10">Fechar</Button>
+                <Button variant="ghost" onClick={() => setIsPreviewOpen(false)} className="text-white hover:bg-white/10 font-bold uppercase text-[11px] tracking-wide h-10">Fechar</Button>
               </div>
             </div>
             <div className="flex-1 bg-slate-950 p-4 relative">

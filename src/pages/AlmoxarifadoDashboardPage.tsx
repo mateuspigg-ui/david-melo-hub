@@ -95,9 +95,9 @@ const AlmoxarifadoDashboardPage = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 px-2">
         {cards.map((card) => (
-          <div key={card.label} className="bg-white rounded-[30px] border border-border/30 p-6 premium-shadow">
+          <div key={card.label} className="bg-white rounded-xl border border-border/30 p-6 premium-shadow">
             <div className="flex items-center justify-between mb-6">
-              <div className="text-[10px] font-black tracking-[0.16em] uppercase text-muted-foreground/60">{card.label}</div>
+              <div className="text-[11px] font-semibold tracking-wide uppercase text-muted-foreground/60">{card.label}</div>
               <div className="w-10 h-10 rounded-xl bg-gold/10 text-gold flex items-center justify-center">
                 <card.icon size={18} />
               </div>
@@ -108,7 +108,7 @@ const AlmoxarifadoDashboardPage = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 px-2">
-        <div className="bg-white rounded-[32px] border border-border/30 p-8 premium-shadow">
+        <div className="bg-white rounded-xl border border-border/30 p-8 premium-shadow">
           <h3 className="text-xl font-display mb-6">Estoque por categoria</h3>
           <div className="h-[320px]">
             <ResponsiveContainer width="100%" height="100%">
@@ -124,7 +124,7 @@ const AlmoxarifadoDashboardPage = () => {
           </div>
         </div>
 
-        <div className="lg:col-span-2 bg-white rounded-[32px] border border-border/30 p-8 premium-shadow">
+        <div className="lg:col-span-2 bg-white rounded-xl border border-border/30 p-8 premium-shadow">
           <h3 className="text-xl font-display mb-6">Itens mais usados em eventos</h3>
           <div className="h-[320px]">
             <ResponsiveContainer width="100%" height="100%">
@@ -141,7 +141,7 @@ const AlmoxarifadoDashboardPage = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 px-2">
-        <div className="bg-white rounded-[32px] border border-border/30 p-8 premium-shadow">
+        <div className="bg-white rounded-xl border border-border/30 p-8 premium-shadow">
           <h3 className="text-xl font-display mb-6">Alertas de estoque baixo</h3>
           <div className="space-y-3">
             {items.filter((item) => item.status === 'low_stock').slice(0, 7).map((item) => (
@@ -161,14 +161,14 @@ const AlmoxarifadoDashboardPage = () => {
           </div>
         </div>
 
-        <div className="bg-white rounded-[32px] border border-border/30 p-8 premium-shadow">
+        <div className="bg-white rounded-xl border border-border/30 p-8 premium-shadow">
           <h3 className="text-xl font-display mb-6">Próximos eventos com reserva</h3>
           <div className="space-y-3">
             {upcomingEvents.map((reservation) => (
               <div key={reservation.id} className="rounded-xl border border-border/50 bg-white p-4">
                 <div className="flex items-center justify-between gap-3">
                   <p className="font-semibold text-sm">{reservation.events?.title || 'Evento sem título'}</p>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-gold">{reservation.reservation_status}</span>
+                  <span className="text-[11px] font-bold uppercase tracking-wide text-gold">{reservation.reservation_status}</span>
                 </div>
                 <p className="text-xs text-muted-foreground mt-1">
                   {reservation.events?.event_date ? formatEventDate(reservation.events.event_date) : 'Sem data'} • {reservation.events?.location || 'Local pendente'}
